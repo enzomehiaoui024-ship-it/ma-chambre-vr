@@ -40,7 +40,7 @@ const lin=v=>Math.pow(v,2.2);
 const {meshes:all}=collect();const batches=[],dyn=[];const groups=new Map();
 const mkey=mt=>[mt.map?(mt.map.__id||(mt.map.__id=Math.random())):0,mt.map?mt.map.repeat.x+','+mt.map.repeat.y:'',mt.color.getHex(),mt.emissive.getHex(),mt.emissiveIntensity.toFixed(3),mt.roughness,mt.metalness,mt.transparent,mt.opacity,mt.side,mt.blending,mt.basic,mt.depthWrite,mt.noSun||0].join('|');
 function xf(m,x,y,z){return[m[0]*x+m[4]*y+m[8]*z+m[12],m[1]*x+m[5]*y+m[9]*z+m[13],m[2]*x+m[6]*y+m[10]*z+m[14]]}
-for(const[o,m]of all){if(o.userData&&(o.userData.dynamic))continue;const mt=o.material;
+for(const[o,m]of all){if(o.userData&&(o.userData.dynamic||o.userData.removed))continue;const mt=o.material;
  if(dynamicSet.has(o)){dyn.push(o);continue}
  const isDynMat=dynamicSet.has(mt);const g=o.geometry,p=g.pos;let cx=0,cz=0;for(let i=0;i<p.length;i+=3){const w=xf(m,p[i],p[i+1],p[i+2]);cx+=w[0];cz+=w[2]}cx/=p.length/3;cz/=p.length/3;
  let big=p.length===18;if(big){const W=[0,1,2,3,4,5].map(k=>xf(m,p[k*3],p[k*3+1],p[k*3+2]));const sp=Math.max(...[0,1,2].map(a=>Math.max(...W.map(q=>q[a]))-Math.min(...W.map(q=>q[a]))));if(sp<=150)big=false}const cell=big?'big'+Math.random():(Math.floor(cx/90)+','+Math.floor(cz/90));

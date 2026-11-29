@@ -424,3 +424,12 @@ Anciennes vues (pièce 3,60 × 3,60, gardées pour comparer ; la n° 6 montre le
 - Score : 68,25 → 68,5/70 (plan 3D 9,5 → 9,75), aucun critère en baisse ; liste et chambre inchangées.
 - Voir : https://enzomehiaoui024-ship-it.github.io/ma-chambre-vr/evolution.html
 - À décider : attendre que l'écran 32" repasse sous 600 € ? Prix de la tour à confirmer ; 4e pothos, lampadaire arc de remplacement, chargeur Qi2.
+
+## 2026-11-29 — Séance 39 : version C (chambre allégée, demande d'Enzo)
+- Demande d'Enzo : « faire baisser l'addition, je préfère mettre mon temps et mon argent pour m'améliorer ». 3 versions proposées (A 5 034 €, B 3 937 €, C 3 007 €), **C choisie**.
+- Liste : 34 articles passés en « Plus tard » avec une note qui commence par « RETIRÉ le 29/11/2026 » (hors du total, réversibles) : tous les bonus + lattes2, lattes, echo, cadres2, tv, barre, ledtv, support, psvr2, stationvr, supvr, rangecable, platine, enceintes, nowplaying, brosse, arc, casque. Posters 9 → 4 (un par cadre RÖDALM au-dessus du Kallax). Chaise : Sihoo Doro C300 309,99 € → **IKEA MARKUS 199 €** (ikea.fr, relevé le 29/11). Total 5 891,61 → **3 058,42 €**.
+- `room.js` (fin) : tout article « RETIRÉ » est caché automatiquement : maillages dont le centre est dans une boîte de `catalog.js` (article principal retiré) et dont la boîte déborde de 15 cm max, + zones `EXTRA` (lattes2, nowplaying, tv, casque, bougies, flottantes, pothos, arc ; 'c' = centre seul pour le tube de l'arc). Lumières éteintes pour de bon (getter 0) : tv, tvs, candle×3, bed ; halos bedLed/tvLed et pads Ambilight cachés. Sans l'arc, `pend` reçoit 0,6 × la lumière et l'émission de l'arc. `R.removed`, `R.hiddenCount` (509 maillages), `CATALOG` filtré. Objets cachés marqués `userData.removed` → ignorés par les lots statiques de `vrgl.js`.
+- `plan_gl.html` : bouton taille TV et vue « TV Ambilight » cachés quand la TV est retirée.
+- Vues de contrôle : les zones retirées sont vides et propres (aucun reste flottant après 3 passes), le reste identique ; cosy un peu plus clair grâce à la suspension. Plan 3D sans erreur JS. VR : 0 erreur, **345 lots, ~150 k triangles** (avant 453 / ~189 k).
+- Scores : inchangés à **68,5/70** (changement de contenu demandé par Enzo, aucun critère en baisse). Petite incohérence connue : la chaise du plan est encore la Sihoo (la liste dit MARKUS).
+- Ensuite : modéliser la chaise MARKUS ; refaire la vidéo (elle montre encore la TV et le PS VR2).

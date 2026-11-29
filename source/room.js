@@ -632,5 +632,39 @@ sc.children.forEach(o=>{const d=ZOFF[(o.userData||{})._z];if(d&&(d[0]||d[1])){o.
 // portant GRÅFJÄLLET tourné d'un quart de tour contre le mur ouest, entre la porte et les sneakers (x 2-38, z 99-189), face à l'est
 {const PG=new THREE.Group();PG.position.set(20,0,144);PG.rotation.y=Math.PI/2;sc.children.filter(o=>(o.userData||{})._z==='port').forEach(o=>{sc.remove(o);o.position.x-=213;o.position.z-=20;PG.add(o)});ZN='fix';sc.add(PG);R.portant=PG}
 if(R.setTvSize)R.setTvSize(R.tvSize);
+// ---------- version C (29/11/2026) : les articles « RETIRÉ » de la liste d'achat disparaissent de la chambre ----------
+// Un objet est caché si le centre de sa boîte (repère de la pièce) tombe dans une zone de catalog.js dont l'article principal est retiré.
+// Ses lumières sont éteintes pour de bon. Pour remettre un article : repasse-le en E/I/B dans la liste et relance tools/build.py.
+{const W=typeof window!=='undefined'?window:{};const IT=W.ITEMS||[],CAT=W.CATALOG||[];
+ const rm=new Set(IT.filter(d=>d[5]==='L'&&/^RETIRÉ/.test(d[9]||'')).map(d=>d[0]));R.removed=rm;
+ if(rm.size){// zones en plus (objets qui débordent un peu des boîtes de catalog.js) ; 'c' = seul le centre compte (tube du lampadaire arc)
+  const EXTRA={lattes2:[[2,6,25,205,235,465]],nowplaying:[[349,366,84,123,219,259]],tv:[[357,361,74,107,357,361]],casque:[[348,360,48,62,28,52]],
+   bougies:[[20,40,55,80,245,268],[334,357,74,95,320,345],[190,225,85,115,445,470]],flottantes:[[105,255,84,97,450,486]],
+   arc:[[285,315,0,15,423,453],[240,275,90,160,380,420,'c']],pothos:[[128,163,68,114,452,474],[212,236,120,216,0,36],[322,346,110,196,0,40]]};
+  const boxes=CAT.filter(c=>rm.has(c[1][0])).map(c=>c[0]);for(const id in EXTRA)if(rm.has(id))boxes.push(...EXTRA[id]);
+  const mul=(a,b)=>{const o=new Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+r]*b[c*4+k];o[c*4+r]=s}return o};
+  const cmp=o=>{const{x,y,z}=o.rotation,cx=Math.cos(x),sx=Math.sin(x),cy=Math.cos(y),sy=Math.sin(y),cz=Math.cos(z),sz=Math.sin(z),s=o.scale,p=o.position;
+   const m=[cy*cz,cx*sz+sx*sy*cz,sx*sz-cx*sy*cz,0,-cy*sz,cx*cz-sx*sy*sz,sx*cz+cx*sy*sz,0,sy,-sx*cy,cx*cy,0];
+   return[m[0]*s.x,m[1]*s.x,m[2]*s.x,0,m[4]*s.y,m[5]*s.y,m[6]*s.y,0,m[8]*s.z,m[9]*s.z,m[10]*s.z,0,p.x,p.y,p.z,1]};
+  let nh=0;(function walk(o,pm){const m=pm?mul(pm,cmp(o)):cmp(o);
+   if(o.isMesh&&o.geometry&&o.geometry.pos){const P=o.geometry.pos;let a=[1e9,1e9,1e9],b=[-1e9,-1e9,-1e9];
+    for(let i=0;i<P.length;i+=3){const X=P[i],Y=P[i+1],Z=P[i+2];const w=[m[0]*X+m[4]*Y+m[8]*Z+m[12],m[1]*X+m[5]*Y+m[9]*Z+m[13],m[2]*X+m[6]*Y+m[10]*Z+m[14]];for(let k=0;k<3;k++){if(w[k]<a[k])a[k]=w[k];if(w[k]>b[k])b[k]=w[k]}}
+    const c=[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2];
+    const T=15,inB=B=>c[0]>=B[0]&&c[0]<=B[1]&&c[1]>=B[2]&&c[1]<=B[3]&&c[2]>=B[4]&&c[2]<=B[5]&&(B[6]==='c'||a[0]>=B[0]-T&&b[0]<=B[1]+T&&a[1]>=B[2]-T&&b[1]<=B[3]+T&&a[2]>=B[4]-T&&b[2]<=B[5]+T);
+    if(boxes.some(inB)){o.visible=false;o.userData.removed=true;nh++}else if(W.__DBG&&boxes.some(B=>c[0]>=B[0]-25&&c[0]<=B[1]+25&&c[1]>=B[2]-25&&c[1]<=B[3]+25&&c[2]>=B[4]-25&&c[2]<=B[5]+25))W.__DBG.push([c.map(Math.round),a.map(Math.round),b.map(Math.round)])}
+   o.children.forEach(ch=>walk(ch,m))})(sc,null);
+  const LOFF={tv:['tv','tvs'],bougies:['candle','candle2','candle3'],led:['bed'],lightbar:[]};
+  for(const id in LOFF)if(rm.has(id))LOFF[id].forEach(n=>{const l=R.L[n];if(l)Object.defineProperty(l,'intensity',{get:()=>0,set:()=>{},configurable:true})});
+  // sans le lampadaire arc, la suspension reprend une partie de sa lumière (même ambiance, moins de coins sombres)
+  if(rm.has('arc')&&R.L.pend){let pv=R.L.pend.intensity,av=0;const P=R.L.pend;
+   Object.defineProperty(R.L.arc,'intensity',{get:()=>0,set:v=>{av=v},configurable:true});
+   Object.defineProperty(P,'intensity',{get:()=>pv+.6*av,set:v=>{pv=v},configurable:true})
+   if(R.pend&&R.arcBulb){let pe=R.pend.emissiveIntensity,ae=0;Object.defineProperty(R.arcBulb,'emissiveIntensity',{get:()=>0,set:v=>{ae=v},configurable:true});
+    Object.defineProperty(R.pend,'emissiveIntensity',{get:()=>pe+.6*ae,set:v=>{pe=v},configurable:true})}}
+  if(rm.has('led')&&R.G.bedLed)[].concat(R.G.bedLed).forEach(g=>{g.visible=false;g.userData.removed=true});
+  if(rm.has('tv')&&R.G.tvLed)[].concat(R.G.tvLed).forEach(g=>{g.visible=false;g.userData.removed=true});
+  if(rm.has('tv')&&R.ambiPads)Object.values(R.ambiPads).forEach(p=>{p.visible=false;p.userData.removed=true});
+  if(W.CATALOG)W.CATALOG=CAT.filter(c=>!rm.has(c[1][0])).map(c=>[c[0],c[1].filter(i=>!rm.has(i))]);
+  R.hiddenCount=nh}}
 return R}
 if(typeof module!=='undefined')module.exports=buildRoom;

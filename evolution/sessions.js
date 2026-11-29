@@ -3,6 +3,22 @@
 window.SESSIONS = [
   {
     date: "2026-11-29",
+    titre: "Séance 39 — version C : la chambre allégée (3 058 € au lieu de 5 892 €)",
+    avant: 68.5, apres: 68.5,
+    scores: { meubles: [10, 10], eclairage: [10, 10], coherence: [9.75, 9.75], liste: [9.75, 9.75], vr: [9.5, 9.5], plan: [9.75, 9.75], video: [9.75, 9.75] },
+    changements: [
+      "Choix d'Enzo : mettre son temps et son argent dans le sport, le bureau et l'essentiel. La liste passe de 5 891,61 € à 3 058,42 € (-2 833 €)",
+      "Retirés de la liste (gardés en « Plus tard », hors du total) : TV 75\", barre de son, support et LED de TV, PS VR2 et ses accessoires, platine et enceintes, lampadaire arc, mur en lattes du lit et du bureau, Echo Show, casque gaming, grands cadres du lit et tous les « bonus » (barre lumineuse, boîtes à sneakers, bougies, plantes grasses, pothos…)",
+      "Chaise : IKEA MARKUS à 199 € (ikea.fr) au lieu de la Sihoo à 309,99 € ; posters : 4 au lieu de 9 (un par cadre au-dessus du Kallax)",
+      "Gardés : lit, matelas, literie, bureau + écran 32\" 4K, tour de traction, portant, commode, Kallax et vinyles, rideaux, plantes, lumières connectées",
+      "Plan 3D et VR : les objets retirés disparaissent tout seuls de la chambre (et leurs lumières s'éteignent) ; sans le lampadaire arc, la suspension éclaire un peu plus en ambiance cosy",
+      "VR plus légère : 345 lots et ~150 k triangles au lieu de 453 et ~189 k"
+    ],
+    images: [["vc_tv", "Mur TV : plus de TV ni de platine, la commode et le Kallax restent"], ["vc_lit", "Coin lit sans le mur en lattes ni les grands cadres"], ["vc_bureau", "Bureau sans le PS VR2 ni le pan de lattes"], ["vc_cosy", "Nuit cosy : la suspension prend le relais du lampadaire arc"], ["vc_soir", "Soirée : la pièce respire, plus de place devant la fenêtre"]],
+    ensuite: "La chaise du plan 3D est encore la Sihoo : la remodeler en MARKUS. Remettre un article retiré se fait en le repassant en E/I/B dans la liste."
+  },
+  {
+    date: "2026-11-29",
     titre: "Séance 38 — bug du plan 3D corrigé : le casque PS VR2 et le cadre de la chaise ne disparaissent plus",
     avant: 68.25, apres: 68.5,
     scores: { meubles: [10, 10], eclairage: [10, 10], coherence: [9.75, 9.75], liste: [9.75, 9.75], vr: [9.5, 9.5], plan: [9.5, 9.75], video: [9.75, 9.75] },
