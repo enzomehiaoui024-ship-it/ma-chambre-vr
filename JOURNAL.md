@@ -416,6 +416,7 @@ Anciennes vues (pièce 3,60 × 3,60, gardées pour comparer ; la n° 6 montre le
 - Nouvelles vues de contrôle pour la pièce 3,60 × 4,60 (en tête du journal), anciennes gardées.
 - Vues : casque PS VR2 et cadre de la chaise visibles (anciennes vues 5 et 6, nouvelle vue bureau) ; coins du mur de la fenêtre (nouvelles vues lit et fenêtre) ; le reste identique (écart moyen < 2/255 = grain). Plan 3D sans erreur JS. VR : 0 erreur, 453 lots, ~189 k triangles.
 - Scores : plan 3D 9,5 → 9,75 → **68,25 → 68,5/70** (aucun critère en baisse).
+- Publication : plan 3D (v51 : gl2.js) et VR (v45) republiés ; liste inchangée.
 - Ensuite : la vidéo v6 a été rendue avec ce bug (cadre de la chaise absent de près) → la refaire (la machine de cette nuit n'a que 2 cœurs : ~1 h 30 par vidéo) ; prix de la tour sur Amazon.fr.
 
 ### Compte rendu (pour 7h20)
