@@ -615,6 +615,57 @@ ZN='fix';
  RB(-24,24,128,140,9,15,3,foam,g,2);RB(-21,21,129,139,15,16,1,st,g,1);// dossier
  RB(-24,24,18,24,16.5,20.5,1,st,g,1);RB(-14,14,19.2,22.8,20.4,20.6,.2,M(0x9a9a9a,{metalness:.6}),g,1);// traverse basse + plaque
  [-1,1].forEach(sd=>{tb([[sd*36,12,50],[sd*46,12,50]],1.6,st);tb([[sd*39,12,50],[sd*46,12,50]],2.2,foam)})}// poignées de pompes
+// ---------- coin sport (demande d'Enzo du 30/11/2026) : banc YOLEO, haltères RE:SPORT 40 kg, rangement sport ----------
+// Horizontal cylinder helper (axe 'x' ou 'z')
+const HC=(ax,x,y,z,r,len,c,seg,p)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,seg||24),mat(c));m.position.set(x,y,z);if(ax==='x')m.rotation.z=Math.PI/2;else m.rotation.x=Math.PI/2;return add(m,p)};
+const sportSt=M(0x1b1b1d,{metalness:.55,roughness:.38}),sportRub=M(0x141414,{roughness:.95});
+// Banc réglable YOLEO Classic (~120 x 32 x 45 cm), au milieu de la pièce sous la suspension (x 110-230, z 158-190) :
+// 80 cm libres vers la tour (nord), le lit (sud) et le portant (ouest) ; dossier côté est, rouleaux pour les jambes côté ouest.
+{const pad=M(0x252321,{roughness:.55,metalness:.05}),seam=M(0x0c0c0c,{roughness:.9}),zc=174;
+ RB(112,147,39,46,159,189,2.6,pad,null,3);RB(150,229,39,46,158,190,2.6,pad,null,3);// assise + dossier (simili cuir)
+ B(113,146,37.4,39,160.5,187.5,seam);B(151,228,37.4,39,159.5,188.5,seam);// planches sous les coussins
+ RB(116,226,30,35,zc-2.5,zc+2.5,.8,sportSt,null,1);// longeron central
+ [[124,152,196],[221,152,196]].forEach(([x,z0,z1])=>{RB(x-3,x+3,0,5.5,z0,z1,1,sportSt,null,1);[z0+2,z1-2].forEach(z=>RB(x-3.5,x+3.5,0,1.2,z-2.5,z+2.5,.4,sportRub,null,1));RB(x-2.5,x+2.5,5.5,31,zc-2.5,zc+2.5,.8,sportSt,null,1)});// pieds + stabilisateurs
+ RB(150,200,33.6,37.4,zc-6,zc+6,.6,sportSt,null,1);RB(120,146,33.6,37.4,zc-6,zc+6,.6,sportSt,null,1);// supports des coussins
+ {const lad=RB(178,206,27,30.5,zc-3,zc+3,.5,sportSt,null,1);lad.rotation.z=.18;for(let k=0;k<6;k++)B(180+k*4.4,181.6+k*4.4,30,31.8+k*.8,zc-3,zc+3,sportSt)}// crémaillère du dossier
+ RB(116,121,10,26,zc-2,zc+2,.6,sportSt,null,1);HC('z',118.5,20,zc,1.4,36,chrome,12);// tige des rouleaux
+ [zc-12,zc+12].forEach(z=>HC('z',118.5,20,z,5.6,11,M(0x161616,{roughness:1}),22));// rouleaux en mousse
+ [[221,154],[221,194]].forEach(([x,z])=>HC('z',x+5,4,z,3,2.4,sportRub,16));// roulettes de transport
+ B(229,229.4,40.5,44.5,166,182,M(0x6E7547,{roughness:.7}));// petit liseré olive au bout du dossier
+}
+// 2 haltères RE:SPORT (set 40 kg : disques ciment gainés, barre filetée, écrous étoile) posés au sol sous le dossier, en travers
+{const disc=M(0x151515,{roughness:.55}),ring=M(0x2a2a2a,{roughness:.4}),bar=M(0xb9babc,{metalness:.9,roughness:.25});
+ [162,198].forEach(x=>{const z=174;HC('z',x,10.6,z,1.5,40,bar,14);HC('z',x,10.6,z,1.9,13,M(0x2b2b2b,{roughness:.8}),14);// barre + poignée moletée
+  [-1,1].forEach(sd=>{[[8.3,10.6,3.1],[11.6,10.6,3.1],[14.6,8.6,2.4]].forEach(([d,r,t])=>{HC('z',x,10.6,z+sd*d,r,t,disc,30);HC('z',x,10.6,z+sd*(d+t/2+.05),r*.55,.15,ring,24)});
+   HC('z',x,10.6,z+sd*17.2,2.6,2.2,M(0x1e1e1e,{roughness:.5}),8)})})}// écrous étoile
+// Rangement sport : KALLAX 77x77 brun noir contre le mur est, entre le bureau et le Kallax des vinyles (x 321-360, z 112-189)
+{const X0=321,X1=360,Z0=112,Z1=189,o=3.2,t=1.6,kx=bnV,zm=(Z0+Z1)/2;
+ RB(X0,X1,0,o,Z0,Z1,.6,kx);RB(X0,X1,77-o,77,Z0,Z1,.6,kx);RB(X0,X1,0,77,Z0,Z0+o,.6,kx);RB(X0,X1,0,77,Z1-o,Z1,.6,kx);
+ B(X0+.5,X1,38.5-t/2,38.5+t/2,Z0+o,Z1-o,kx);B(X0+.5,X1,o,77-o,zm-t/2,zm+t/2,kx);B(X1-.6,X1,o,77-o,Z0+o,Z1-o,M(0x231e1b));
+ const yT=38.5+t/2,yB=o;
+ // case en haut à gauche : nourriture (whey, flocons d'avoine, beurre de cacahuète)
+ {const lab=T(256,128,(g,w,h)=>{g.fillStyle='#161515';g.fillRect(0,0,w,h);g.fillStyle='#6E7547';g.fillRect(0,h*.58,w,h*.22);g.fillStyle='#EDE5D3';g.font='bold 40px sans-serif';g.textAlign='center';g.fillText('WHEY',w/2,h*.45);g.fillStyle='#D8A42C';g.font='bold 18px sans-serif';g.fillText('1 kg · chocolat',w/2,h*.74)},3,1);
+  Lathe(343,yT,123.5,[[0,0],[7.2,0],[7.5,.6],[7.5,17.5],[7.1,18],[0,18]],M(0xffffff,{map:lab,roughness:.45}),28);Lathe(343,yT+18,123.5,[[0,0],[7.6,0],[7.6,2.6],[7.2,3],[0,3]],M(0x161515,{roughness:.4}),28);
+  const oat=T(128,256,(g,w,h)=>{g.fillStyle='#E8D9B5';g.fillRect(0,0,w,h);g.fillStyle='#B5562E';g.fillRect(0,h*.08,w,h*.16);g.fillStyle='#c9b48a';for(let i=0;i<40;i++){const a=i*2.4,r=4+i*1.3;g.beginPath();g.ellipse(w/2+Math.cos(a)*r*.8,h*.6+Math.sin(a)*r*.6,5,3,a,0,7);g.fill()}});
+  RB(325,332,yT,yT+25,133,147,.4,M(0xffffff,{map:oat,roughness:.8}),null,1);// boîte de flocons d'avoine
+  Lathe(350,yT,141,[[0,0],[4.4,0],[4.6,.5],[4.6,9],[4.2,9.4],[0,9.4]],M(0x8a5a2b,{transparent:true,opacity:.92,roughness:.2}),20);Lathe(350,yT+9.4,141,[[0,0],[4.6,0],[4.6,2],[0,2]],M(C.jaune,{roughness:.5}),20)}// pot de beurre de cacahuète
+ // case en haut à droite : boîte DRÖNA noire (barres protéinées, collations)
+ const drona=(y0,z0)=>{const dm=M(0x1c1b1a,{roughness:.95});RB(X0+1.5,X1-.5,y0,y0+33,z0,z0+33,1.2,dm,null,2);RB(X0+1.2,X0+1.6,y0+24,y0+28,z0+12,z0+21,.8,M(0x080808,{roughness:1}),null,1);return dm};
+ drona(yT+.2,zm+t/2+.7);
+ // case en bas à gauche : disques en plus (lourd = en bas), barre de liaison et poignée kettlebell
+ {const disc=M(0x151515,{roughness:.55});for(let k=0;k<4;k++){const r=k<2?10.6:8.6;Cy(341,131.5,yB+k*3.1,yB+k*3.1+2.9,r,disc,null,30);Cy(341,131.5,yB+k*3.1+2.9,yB+k*3.1+3.05,r*.55,M(0x2a2a2a,{roughness:.4}),null,22)}
+  const by=yB+12.6;HC('z',336,by+1.6,132,1.6,31,M(0xb9babc,{metalness:.9,roughness:.25}),14);
+  const V=(x,y,z)=>new THREE.Vector3(x,y,z);add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(V(345,by+4,124),V(345,by+26,132),V(345,by+4,140)),18,1.5,10),M(0x161616,{roughness:.45})));
+  RB(342,348,by+3.2,by+5.2,123,141,.6,M(0x1e1e1e,{roughness:.5}),null,1)}
+ // case en bas à droite : boîte DRÖNA avec les élastiques Fokky qui dépassent + serviette pliée
+ drona(yB+.2,zm+t/2+.7);
+ [[0xB5562E,156],[0x161515,161],[0x6E3F8A,166],[0x3F7A3A,171]].forEach(([c,z],i)=>{const m=M(c,{roughness:.8});RB(X0+.6,X0+1.8,yB+18-i*2.2,yB+34.6,z,z+3.2,.5,m,null,1);RB(X0+1.6,X0+10,yB+33.4,yB+34.8,z,z+3.2,.5,m,null,1)});
+ // dessus : enceinte Bluetooth (JBL Go 4 : 9,3 x 7,5 x 4,2 cm), shaker, gourde, serviette roulée
+ {const sp=M(0x1a1a1b,{roughness:.95});RB(334,338.2,77,84.5,118,127.3,1.6,sp,null,3);RB(333.7,334.1,78.2,83.3,119,126.3,1.2,M(0x101010,{roughness:1}),null,2);Cy(333.8,122.65,80.4,80.5,1.2,M(0x2c2c2e,{roughness:.5}),null,16).rotation.z=Math.PI/2;
+  Lathe(340,77,142,[[0,0],[4.2,0],[4.6,.8],[4.9,15],[4.9,16.5],[0,16.5]],M(0xd9dde0,{transparent:true,opacity:.55,roughness:.12}),24);Lathe(340,93.5,142,[[0,0],[5,0],[5,3.2],[4.2,4],[1.6,4.4],[1.6,6],[0,6]],M(0x161515,{roughness:.4}),24);// shaker
+  Cy(349,151,77,100,3.5,M(C.olive,{roughness:.6}),null,22);Cy(349,151,100,103,2.2,M(0x161515,{roughness:.4}),null,16);// gourde
+  HC('x',340,82.4,174,5.2,30,M(0xD9CDB4,{roughness:1}),24);[329,351].forEach(x=>HC('x',x,82.4,174,5.25,1.6,M(C.olive,{roughness:1}),24));HC('x',325.1,82.4,174,3.6,.3,M(0xb8ab90,{roughness:1}),24)}// serviette roulée (liserés olive)
+}
 // ---------- lights ----------
 const amb=new THREE.HemisphereLight(0xfff6ea,0x9a8068,.6);sc.add(amb);R.amb=amb;
 const sun=new THREE.DirectionalLight(0xfff0dc,1);sun.position.set(180+150,180+420,180+500);sun.target.position.set(RX/2,0,RZ/2);sc.add(sun);sc.add(sun.target);R.sun=sun;

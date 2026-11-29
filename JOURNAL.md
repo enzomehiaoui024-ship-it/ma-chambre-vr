@@ -433,3 +433,12 @@ Anciennes vues (pièce 3,60 × 3,60, gardées pour comparer ; la n° 6 montre le
 - Vues de contrôle : les zones retirées sont vides et propres (aucun reste flottant après 3 passes), le reste identique ; cosy un peu plus clair grâce à la suspension. Plan 3D sans erreur JS. VR : 0 erreur, **345 lots, ~150 k triangles** (avant 453 / ~189 k).
 - Scores : inchangés à **68,5/70** (changement de contenu demandé par Enzo, aucun critère en baisse). Petite incohérence connue : la chaise du plan est encore la Sihoo (la liste dit MARKUS).
 - Ensuite : modéliser la chaise MARKUS ; refaire la vidéo (elle montre encore la TV et le PS VR2).
+
+## 2026-11-30 — Demande d'Enzo : coin sport complet (banc, haltères, rangement sport)
+- Matériel déjà commandé par Enzo (budget sport 245,70 €) : banc YOLEO Classic, haltères RE:SPORT 40 kg + poignée kettlebell, élastiques Fokky (+ la tour, déjà dans le plan).
+- `room.js` (après la tour, coordonnées finales) : banc ~120 x 32 x 45 cm en (x 110-230, z 158-190), assise + dossier en simili cuir, longeron, 2 pieds/stabilisateurs, crémaillère, rouleaux de jambes, roulettes ; 2 haltères montés au sol sous le dossier (barre + 3 disques par côté + écrous étoile) ; 2e KALLAX 77x77 brun noir (x 321-360, z 112-189) : whey (étiquette inventée), flocons d'avoine, beurre de cacahuète, 2 boîtes DRÖNA, 4 disques + barre de liaison + poignée kettlebell, élastiques qui dépassent, enceinte (forme Go 4, sans logo), shaker, gourde olive, serviette roulée. Helper `HC()` (cylindre horizontal).
+- Passages : banc ↔ tour 80 cm, banc ↔ lit 81 cm, banc ↔ portant 70 cm (zone d'accès, pas un couloir), banc ↔ rangement 91 cm ; le banc ne touche pas la chaise (x 242+).
+- `catalog.js` (banc, haltères, rangement, boîtes, élastiques, enceinte), `mesures.js` (passages autour du banc, rangement), `app_vr.js` BLOCK (banc + rangement).
+- Liste : banc, halteres, elastiques à 0 € (déjà payés) ; kallax2 49,99 € (même prix et lien que le Kallax des vinyles) ; drona ×2 4,99 € (prix ikea.com BE/NL/DE, ikea.fr à vérifier) ; enceinte JBL Go 4 39,90 € en bonus (Klarna/Amazon ~38-40 €, à vérifier). Total 3 058,42 → **3 158,29 €**.
+- Vues de contrôle : seules celles qui voient le centre ou le mur est changent ; aucune régression. Plan 3D sans erreur JS. VR : 0 erreur, 401 lots, ~163 k triangles.
+- Scores inchangés (demande d'Enzo) → **68,5/70**.

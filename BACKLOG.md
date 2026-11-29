@@ -29,6 +29,7 @@
 - Musique libre de droits pour les vidéos (si Enzo en fournit une).
 
 ## À demander à Enzo
+- Coin sport : banc toujours au milieu, ou replié contre un mur après la séance ? Garder l'enceinte JBL Go 4 (bonus, 39,90 €) ? Prix ikea.fr des boîtes DRÖNA à vérifier.
 - Pothos : 4 dans la 3D (2 étagères du bureau, haut du portant, fenêtre) pour 3 dans la liste → en acheter un 4e (+12,99 €) ou en retirer un de la 3D ?
 - Nouvelle pièce : où sont l'interrupteur et les prises (quels murs) ? → nombre de multiprises (zone TV/Kallax : TV, barre de son, platine, enceintes, FADO = 5 prises, aucune multiprise prévue).
 - Murs en placo ou en béton ? → chevilles pour le support TV (65 kg) et les étagères.

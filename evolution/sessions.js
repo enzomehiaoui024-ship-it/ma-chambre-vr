@@ -2,6 +2,21 @@
 // Images : evolution/<date>/avant_<nom>.jpg et apres_<nom>.jpg
 window.SESSIONS = [
   {
+    date: "2026-11-30",
+    titre: "Demande d'Enzo — coin sport complet : banc, haltères et rangement sport",
+    avant: 68.5, apres: 68.5,
+    scores: { meubles: [10, 10], eclairage: [10, 10], coherence: [9.75, 9.75], liste: [9.75, 9.75], vr: [9.5, 9.5], plan: [9.75, 9.75], video: [9.75, 9.75] },
+    changements: [
+      "Banc réglable YOLEO (déjà commandé) au milieu de la pièce, sous la suspension : 80 cm libres vers la tour, le lit, le portant et le rangement",
+      "Les 2 haltères RE:SPORT montés posés au sol sous le banc ; disques en plus, barre de liaison et poignée kettlebell en bas du rangement (le lourd toujours en bas)",
+      "Nouveau rangement sport : un 2e KALLAX brun noir entre le bureau et celui des vinyles. Dessus : enceinte Bluetooth, shaker, gourde, serviette. En haut : whey, flocons d'avoine, beurre de cacahuète, boîte de collations. En bas : disques et boîte avec les élastiques",
+      "Liste : banc, haltères et élastiques ajoutés à 0 € (déjà payés avec le budget sport) ; Kallax 49,99 €, 2 boîtes DRÖNA 9,98 € et enceinte JBL Go 4 39,90 € (bonus) en plus",
+      "Plan 3D et VR : objets cliquables avec leur fiche, nouvelles cotes dans « Mesures », téléportation impossible sur le banc et le rangement"
+    ],
+    images: [["sport_cosy", "Nuit cosy : le banc et les haltères devant la tour"], ["sport_rangement", "Le nouveau rangement sport à côté du Kallax des vinyles"], ["sport_dessus", "Vue de dessus : la zone d'entraînement au milieu de la pièce"], ["sport_gaming", "Ambiance gaming : le rangement sport près du bureau"], ["sport_porte", "En entrant : la tour, puis le banc"]],
+    ensuite: "Le banc peut aussi se replier contre le mur après la séance si Enzo veut plus de place. Prix ikea.fr des boîtes DRÖNA et de l'enceinte à confirmer."
+  },
+  {
     date: "2026-11-29",
     titre: "Séance 39 — version C : la chambre allégée (3 058 € au lieu de 5 892 €)",
     avant: 68.5, apres: 68.5,

@@ -50,6 +50,12 @@ window.CATALOG = [
   [[0, 40, 0, 176, 99, 189], ["portant", "cintres"]],
   [[18, 56, 125, 200, 99, 131], ["pothos", "pots"]],
   [[100, 186, 0, 212, 0, 78], ["tour"]],
+  [[110, 230, 0, 47, 152, 196], ["banc", "halteres"]],
+  [[146, 214, 0, 22, 152, 196], ["halteres", "banc"]],
+  [[321, 360, 0, 77, 112, 189], ["kallax2", "drona", "halteres", "elastiques"]],
+  [[321, 360, 39, 74, 150, 189], ["drona", "kallax2"]],
+  [[321, 360, 3, 37, 150, 189], ["elastiques", "drona", "kallax2"]],
+  [[332, 340, 77, 86, 117, 128], ["enceinte", "kallax2"]],
   // coin vinyles
   [[321, 360, 0, 77, 200, 277], ["kallax", "brosse"]],
   [[323, 358, 77, 90, 220, 258], ["platine"]],
