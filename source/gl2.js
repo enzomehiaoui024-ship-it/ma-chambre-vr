@@ -43,7 +43,7 @@ if(uHasMap==1&&tx.a<uAT)discard;if(uBasic==1){gl_FragColor=vec4(base,uOp*tx.a);r
 base=lin(base);vec3 n=normalize(vN);if(uDbl==1&&!gl_FrontFacing)n=-n;vec3 V=normalize(uCam-vW);
 float ao=topAO();ao=mix(1.,ao,uAO);
 float dx=min(vW.x,360.-vW.x),dz=min(vW.z,460.-vW.z),dw=min(dx,dz),dy=min(vW.y,250.-vW.y);
-float inR=step(-1.,vW.x)*step(vW.x,361.)*step(-1.,vW.z)*step(vW.z,361.);
+float inR=step(-1.,vW.x)*step(vW.x,361.)*step(-1.,vW.z)*step(vW.z,461.);
 float aoc=1.-inR*(.32*(1.-smoothstep(0.,40.,dw))*(1.-smoothstep(0.,40.,dy))+.22*(1.-smoothstep(0.,45.,dx))*(1.-smoothstep(0.,45.,dz)));
 vec3 amb=lin(mix(uGnd,uSky,.5*n.y+.5))*uHI*ao*aoc;
 float sh=4.+(1.-uRough)*(1.-uRough)*180.;float ks=mix(.04,1.,uMetal)*(1.-uRough)*(1.-uRough)*1.6;
@@ -79,6 +79,8 @@ const qb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,qb);gl.bufferData(gl.AR
 function quad(P,dst,tex,set){for(let i=0;i<8;i++)gl.disableVertexAttribArray(i);gl.bindFramebuffer(gl.FRAMEBUFFER,dst?dst.f:null);gl.viewport(0,0,dst?dst.w:W,dst?dst.h:H);gl.useProgram(P.p);gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.disable(gl.CULL_FACE);
 tex.forEach((t,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t)});set(P.U);const a=gl.getAttribLocation(P.p,'aQ');gl.bindBuffer(gl.ARRAY_BUFFER,qb);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,6);gl.disableVertexAttribArray(a)}
 const bufs=new Map(),texs=new Map();
+// texture blanche 1x1 : l'unité 0 ne doit jamais garder F0.t (cible du rendu) sinon WebGL refuse les dessins (boucle de rétroaction) des objets sans texture
+const WT=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,WT);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([255,255,255,255]));
 function geo(g){if(bufs.has(g))return bufs.get(g);const mk=a=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);return b};const o={p:mk(g.pos),n:mk(g.nor),u:mk(g.uv),c:g.pos.length/3};bufs.set(g,o);return o}
 const pot=n=>(n&(n-1))==0;
 function tex(t){if(texs.has(t)){const r=texs.get(t);if(t.ver&&r.v!==t.ver){gl.bindTexture(gl.TEXTURE_2D,r.o);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,t.image);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);r.v=t.ver}return r}const o=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,o);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,t.image);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
@@ -101,7 +103,7 @@ lights.forEach((lp,sl)=>{const o=lp.userData.shO||[0,0,0];const L=[lp.position.x
  for(let fi=0;fi<6;fi++){const[a,ua,va]=AX[fi>>1],sg=fi%2?-1:1;const row=(c,k)=>{const r=[0,0,0,0];r[c]=k;r[3]=-L[c]*k;return r};
   const r0=row(ua,CK),r1=row(va,CK),r3=row(a,sg),r2=r3.map((v,i)=>v*A+(i==3?B:0));const M=new Float32Array(16);[r0,r1,r2,r3].forEach((r,ri)=>{for(let c=0;c<4;c++)M[c*4+ri]=r[c]});
   const col=fi%3,rw=sl*2+Math.floor(fi/3);gl.viewport(col*CTS,rw*CTS,CTS,CTS);gl.scissor(col*CTS,rw*CTS,CTS,CTS);gl.uniformMatrix4fv(PCS.U.uL,false,M);
-  for(const[o,m]of cast){const g=geo(o.geometry),mt=o.material;gl.uniformMatrix4fv(PCS.U.uM,false,m);if(mt.alphaTest>0&&mt.map){const T=tex(mt.map);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,T.o);gl.uniform1i(PCS.U.uMap,0);gl.uniform1f(PCS.U.uAT,mt.alphaTest);gl.uniform2f(PCS.U.uRep,mt.map.repeat.x,mt.map.repeat.y)}else gl.uniform1f(PCS.U.uAT,0);bindGeo(PCS,g,false);const aU=gl.getAttribLocation(PCS.p,'aU');gl.bindBuffer(gl.ARRAY_BUFFER,g.u);gl.enableVertexAttribArray(aU);gl.vertexAttribPointer(aU,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,g.c)}}});
+  for(const[o,m]of cast){const g=geo(o.geometry),mt=o.material;gl.uniformMatrix4fv(PCS.U.uM,false,m);if(mt.alphaTest>0&&mt.map){gl.activeTexture(gl.TEXTURE0);const T=tex(mt.map);gl.bindTexture(gl.TEXTURE_2D,T.o);gl.uniform1i(PCS.U.uMap,0);gl.uniform1f(PCS.U.uAT,mt.alphaTest);gl.uniform2f(PCS.U.uRep,mt.map.repeat.x,mt.map.repeat.y)}else gl.uniform1f(PCS.U.uAT,0);bindGeo(PCS,g,false);const aU=gl.getAttribLocation(PCS.p,'aU');gl.bindBuffer(gl.ARRAY_BUFFER,g.u);gl.enableVertexAttribArray(aU);gl.vertexAttribPointer(aU,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,g.c)}}});
 gl.disable(gl.SCISSOR_TEST);for(let i=0;i<8;i++)gl.disableVertexAttribArray(i)}
 const api={};
 api.updateShadows=function(scene,sunDir){const {meshes}=collect(scene);const c={x:180,y:90,z:230};const e={x:c.x+sunDir[0]*700,y:c.y+sunDir[1]*700,z:c.z+sunDir[2]*700};
@@ -118,13 +120,13 @@ const act=pts.filter(p=>p.intensity>.02&&(p.color.r+p.color.g+p.color.b)>.01).ma
 const shL=post.noPtSh?[]:pts.filter(p=>p.userData&&p.userData.sh).slice(0,NCS);cubePass(meshes,shL);gl.bindFramebuffer(gl.FRAMEBUFFER,F0.f);gl.viewport(0,0,W,H);gl.useProgram(PM.p);gl.enable(gl.DEPTH_TEST);
 act.forEach(a=>{a.sl=-1;a.so=[0,0,0]});pts.filter(p=>p.intensity>.02&&(p.color.r+p.color.g+p.color.b)>.01).forEach((p,k)=>{const si=shL.indexOf(p);if(si>=0){act[k].sl=si;act[k].so=p.userData.shO||[0,0,0]}});
 let lastKey=null;function setLights(sel){const key=sel.join(',');if(key===lastKey)return;lastKey=key;gl.uniform1i(U.uNL,sel.length);sel.forEach((k,i)=>{const p=act[k];gl.uniform3f(U[`uPP[${i}]`],p.x,p.y,p.z);gl.uniform3f(U[`uPC[${i}]`],p.c[0],p.c[1],p.c[2]);gl.uniform1f(U[`uPD[${i}]`],p.d);gl.uniform1f(U[`uPDec[${i}]`],p.dec);gl.uniform4f(U[`uPS[${i}]`],p.s[0],p.s[1],p.s[2],p.s[3]);gl.uniform1f(U[`uPSh[${i}]`],p.sl);gl.uniform3f(U[`uPO[${i}]`],p.so[0],p.so[1],p.so[2])})}
-gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,SM.t);gl.uniform1i(U.uSM,1);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,TM.t);gl.uniform1i(U.uTM,2);gl.uniform1i(U.uMap,0);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,CM.t);gl.uniform1i(U.uCM,3);
+gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,SM.t);gl.uniform1i(U.uSM,1);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,TM.t);gl.uniform1i(U.uTM,2);gl.uniform1i(U.uMap,0);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,CM.t);gl.uniform1i(U.uCM,3);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,WT);
 const cp=cam.position;const op=[],tr=[];for(const e of meshes)(e[0].material.transparent?tr:op).push(e);
 const dist=e=>{const m=e[1];return (m[12]-cp.x)**2+(m[13]-cp.y)**2+(m[14]-cp.z)**2};tr.sort((a,b)=>((a[0].renderOrder||0)-(b[0].renderOrder||0))||(dist(b)-dist(a)));op.sort((a,b)=>dist(a)-dist(b));
 for(const[o,m]of op.concat(tr)){const mt=o.material;if(mt.transparent&&mt.opacity<=0.001)continue;if(mt.blending===2&&mt.color.r+mt.color.g+mt.color.b<.003)continue;const g=geo(o.geometry);gl.uniformMatrix4fv(U.uM,false,m);gl.uniformMatrix3fv(U.uNM,false,nmat(m));
 gl.uniform3f(U.uCol,mt.color.r,mt.color.g,mt.color.b);const ei=mt.emissiveIntensity;gl.uniform3f(U.uEm,mt.emissive.r*ei,mt.emissive.g*ei,mt.emissive.b*ei);gl.uniform1f(U.uOp,mt.opacity);gl.uniform1i(U.uBasic,mt.basic?1:0);gl.uniform1i(U.uDbl,mt.side===2?1:0);
 gl.uniform1f(U.uRough,mt.roughness);gl.uniform1f(U.uAT,mt.alphaTest||0);if(!mt.basic){const b=bsph(o,m);const sel=[];act.forEach((p,k)=>{if(Math.hypot(p.x-b.x,p.y-b.y,p.z-b.z)<p.d+b.r)sel.push(k)});setLights(sel.slice(0,NPL))}gl.uniform1i(U.uSpec,mt.roughness<.75?1:0);gl.uniform1f(U.uMetal,mt.metalness);
-if(mt.map){const T=tex(mt.map);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,T.o);gl.uniform1i(U.uHasMap,1);gl.uniform1i(U.uFract,T.P2?0:1);gl.uniform2f(U.uRep,mt.map.repeat.x,mt.map.repeat.y)}else gl.uniform1i(U.uHasMap,0);
+if(mt.map){gl.activeTexture(gl.TEXTURE0);const T=tex(mt.map);gl.bindTexture(gl.TEXTURE_2D,T.o);gl.uniform1i(U.uHasMap,1);gl.uniform1i(U.uFract,T.P2?0:1);gl.uniform2f(U.uRep,mt.map.repeat.x,mt.map.repeat.y)}else gl.uniform1i(U.uHasMap,0);
 if(mt.side===2)gl.disable(gl.CULL_FACE);else gl.enable(gl.CULL_FACE);
 if(mt.transparent){gl.enable(gl.BLEND);if(mt.blending===2)gl.blendFunc(gl.SRC_ALPHA,gl.ONE);else gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(mt.depthWrite&&mt.blending!==2)}else{gl.disable(gl.BLEND);gl.depthMask(true)}
 bindGeo(PM,g,true);gl.drawArrays(gl.TRIANGLES,0,g.c)}gl.depthMask(true);if(post.skipPost)return;

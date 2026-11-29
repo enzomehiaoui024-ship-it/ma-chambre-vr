@@ -2,6 +2,21 @@
 // Images : evolution/<date>/avant_<nom>.jpg et apres_<nom>.jpg
 window.SESSIONS = [
   {
+    date: "2026-11-29",
+    titre: "Séance 38 — bug du plan 3D corrigé : le casque PS VR2 et le cadre de la chaise ne disparaissent plus",
+    avant: 68.25, apres: 68.5,
+    scores: { meubles: [10, 10], eclairage: [10, 10], coherence: [9.75, 9.75], liste: [9.75, 9.75], vr: [9.5, 9.5], plan: [9.5, 9.75], video: [9.75, 9.75] },
+    changements: [
+      "Bug trouvé dans le moteur du plan 3D : les objets sans texture les plus proches de la caméra n'étaient pas dessinés (l'image précédente restait « branchée » pendant le dessin et le navigateur refusait de les afficher)",
+      "Le casque PS VR2 sur son support est maintenant visible sous tous les angles",
+      "La chaise Sihoo a enfin son cadre noir autour du dossier filet quand on la regarde de près (avant : juste un voile gris)",
+      "Les coins du mur de la fenêtre ont la même ombre douce que le reste de la pièce (le plan 3D s'arrêtait encore à l'ancienne longueur de 3,60 m ; la VR était déjà juste)",
+      "Nouvelles vues de contrôle adaptées à ta chambre 3,60 × 4,60 m (lit, mur TV, bureau, coin sport, fenêtre, nuit cosy, gaming, soir)"
+    ],
+    images: [["casque", "Casque PS VR2 sur son support : avant il disparaissait sous cet angle"], ["chaise", "Chaise vue de près : avant, le cadre du dossier n'était pas dessiné"], ["bureau", "Bureau : le dossier de la chaise a de nouveau son cadre"], ["fenetre", "Mur de la fenêtre : ombre douce dans les coins, comme dans le reste de la pièce"]],
+    ensuite: "La vidéo de visite a été faite avec ce bug (chaise sans cadre de près) : la refaire quand une machine plus rapide est dispo ; nouvelles vues de contrôle à utiliser désormais."
+  },
+  {
     date: "2026-11-28",
     titre: "Séance 37 — vidéo de visite v6 dans la nouvelle chambre (coin sport), prix après le Black Friday",
     avant: 67.75, apres: 68.25,

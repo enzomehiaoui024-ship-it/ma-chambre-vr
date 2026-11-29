@@ -15,7 +15,10 @@ Règle : **chaque version doit être meilleure que la précédente.** Chaque sé
 6. Plan 3D téléphone (lisibilité, boutons, fluidité)
 7. Vidéo de visite (qualité image, mouvements, titres) — si refaite
 
-Vues de contrôle fixes (tools/preview.py) :
+Vues de contrôle fixes (tools/preview.py), pièce 3,60 × 4,60 depuis la séance 38 (lit, mur TV, bureau, coin sport/porte, fenêtre, nuit cosy, gaming, soir) :
+`[["jour",null,[300,150,170],[70,70,350]],["jour",null,[130,130,330],[355,100,320]],["jour",null,[250,140,210],[270,90,30]],["jour",null,[260,140,260],[60,100,70]],["jour",null,[190,140,180],[180,120,460]],["cosy",null,[320,170,430],[70,80,60]],["gaming",null,[200,150,250],[290,90,30]],["soir",null,[80,150,120],[300,100,380]]]`
+
+Anciennes vues (pièce 3,60 × 3,60, gardées pour comparer ; la n° 6 montre le casque PS VR2 de près) :
 `[["jour",null,[290,150,60],[90,70,260]],["jour",null,[200,130,200],[20,70,120]],["jour",null,[230,120,250],[345,80,259]],["jour",null,[175,130,175],[80,90,30]],["jour",null,[230,130,140],[350,70,138]],["jour",null,[230,140,150],[210,90,10]],["cosy",null,[250,150,90],[60,70,260]],["jour","dessus",null,null]]`
 
 ---
@@ -405,3 +408,18 @@ Vues de contrôle fixes (tools/preview.py) :
 - Score : 67,75 → 68,25/70 (vidéo 9,25 → 9,75), aucun critère en baisse.
 - Voir : https://enzomehiaoui024-ship-it.github.io/ma-chambre-vr/evolution.html
 - À décider : attendre que l'écran 32" redescende sous 600 € ? Prix de la tour à confirmer sur Amazon.fr ; 4e pothos, lampadaire arc de remplacement, chargeur Qi2.
+
+## 2026-11-29 — Séance 38 : bug du moteur du plan 3D (objets proches qui disparaissaient), AO des coins
+- **Cause trouvée** du bug noté aux séances 34 (« objets à moins de ~75 % de la distance caméra → cible coupés ») et 37 (casque PS VR2 invisible) : à la fin de chaque image, la passe finale (`COMP`) laisse la texture F0 (cible du rendu principal) sur l'unité 0 ; l'image suivante dessine dans F0 avec `uMap` = unité 0 → boucle de rétroaction, WebGL refuse en silence (INVALID_OPERATION) tous les dessins **sans texture** jusqu'au premier objet texturé. Comme les objets opaques sont triés du plus proche au plus loin, ce sont les objets proches sans texture qui disparaissaient (casque PS VR2, cadre du dossier de la chaise, etc.), alors que leur ombre restait. Diagnostic : maillage forcé en rouge, sans test de profondeur ni culling, coordonnées écran valides → toujours rien ; arrêt de la boucle juste après lui → écran vide.
+- `gl2.js` : texture blanche 1×1 (`WT`) liée à l'unité 0 au début du rendu principal ; `activeTexture(TEXTURE0)` **avant** `tex()` (sinon une texture mise à jour, ex. écran de l'Echo Show, pouvait remplacer l'atlas des ombres de lampes sur l'unité 3) ; pareil dans `cubePass` et dans `vrgl.js` (la VR n'avait pas la boucle de rétroaction, seulement l'ordre des unités).
+- `gl2.js` : AO des coins (`inR`) encore limité à z 361 (ancienne pièce) → 461 comme dans `vrgl.js` : les coins du mur de la fenêtre ont la même ombre douce que les autres.
+- Nouvelles vues de contrôle pour la pièce 3,60 × 4,60 (en tête du journal), anciennes gardées.
+- Vues : casque PS VR2 et cadre de la chaise visibles (anciennes vues 5 et 6, nouvelle vue bureau) ; coins du mur de la fenêtre (nouvelles vues lit et fenêtre) ; le reste identique (écart moyen < 2/255 = grain). Plan 3D sans erreur JS. VR : 0 erreur, 453 lots, ~189 k triangles.
+- Scores : plan 3D 9,5 → 9,75 → **68,25 → 68,5/70** (aucun critère en baisse).
+- Ensuite : la vidéo v6 a été rendue avec ce bug (cadre de la chaise absent de près) → la refaire (la machine de cette nuit n'a que 2 cœurs : ~1 h 30 par vidéo) ; prix de la tour sur Amazon.fr.
+
+### Compte rendu (pour 7h20)
+- Mieux : bug du plan 3D corrigé — les objets proches sans texture n'étaient pas dessinés ; le casque PS VR2 et le cadre de la chaise restent visibles sous tous les angles, et les coins du mur de la fenêtre ont leur ombre douce.
+- Score : 68,25 → 68,5/70 (plan 3D 9,5 → 9,75), aucun critère en baisse ; liste et chambre inchangées.
+- Voir : https://enzomehiaoui024-ship-it.github.io/ma-chambre-vr/evolution.html
+- À décider : attendre que l'écran 32" repasse sous 600 € ? Prix de la tour à confirmer ; 4e pothos, lampadaire arc de remplacement, chargeur Qi2.

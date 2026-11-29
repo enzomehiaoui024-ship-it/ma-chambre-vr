@@ -1,8 +1,6 @@
 # Idées d'amélioration (à piocher, une ou deux par séance)
 
 ## Plan 3D
-- Bug gl2 (séance 37) : le casque PS VR2 (groupe `h`, matériau blanc) disparaît depuis certains angles (caméra au nord-est du bureau, vue de contrôle n° 6), son ombre reste. Pas le culling ni l'ombre des lampes : chercher dans `collect()`/`compose()` ou le tri des lots.
-- Nouvelles vues de contrôle pour la pièce 3,60 × 4,60 (les actuelles visent parfois un mur ou la porte).
 - Fiche du plan 3D : bouton pour ajouter/retirer l'article de « J'ai acheté » sans ouvrir la liste (à voir avec la liste qui garde son état en local).
 - Étagères flottantes Action : les modéliser ou retirer de la liste (à vérifier).
 
@@ -26,6 +24,7 @@
 - Tester sur le vrai Quest 2 et noter les images/s affichées dans le menu (demander à Enzo).
 
 ## Vidéo
+- Refaire la vidéo v6 (normale + verticale) : elle a été rendue avec le bug corrigé à la séance 38 (cadre du dossier de la chaise absent dans les plans rapprochés). Prévoir ~1 h 30 par vidéo sur une machine 2 cœurs.
 - Vidéo : refaire la visite avec les fiches produit et la chaise Sihoo dans toutes les scènes.
 - Vidéo verticale : sur le plan TV (15-20 s), la TV 75" touche les bords de l'image → caméra un peu plus reculée en vertical seulement.
 - Musique libre de droits pour les vidéos (si Enzo en fournit une).
