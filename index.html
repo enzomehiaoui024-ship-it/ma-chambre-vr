@@ -70,8 +70,8 @@ window.CATALOG0 = [
   [[300, 328, 174, 183, 5, 17], ["succulentes", "etbureau"]],
   [[215, 230, 160, 206, 4, 22], ["pothos", "etbureau"]],
   [[324, 342, 140, 184, 4, 24], ["pothos", "etbureau"]],
-  [[242, 298, 0, 75, 76, 134], ["chaise2"]],
-  [[246, 294, 75, 124, 120, 138], ["chaise2"]],
+  [[240, 300, 0, 75, 76, 136], ["chaise2"]],
+  [[246, 294, 75, 137, 121, 145], ["chaise2"]],
   [[196, 232, 0, 50, 40, 76], ["linge"]],
   [[318, 342, 0, 27, 33, 57], ["poubelle"]],
   // portant (mur ouest, à côté de la porte) + coin sport
@@ -150,8 +150,8 @@ window.CATALOG = [
   [[5, 17, 174, 183, 317, 345], ["succulentes", "etbureau"]],
   [[4, 22, 160, 206, 415, 430], ["pothos", "etbureau"]],
   [[4, 24, 140, 184, 303, 321], ["pothos", "etbureau"]],
-  [[76, 134, 0, 75, 347, 403], ["chaise2"]],
-  [[120, 138, 75, 124, 351, 399], ["chaise2"]],
+  [[76, 136, 0, 75, 345, 405], ["chaise2"]],
+  [[121, 145, 75, 137, 351, 399], ["chaise2"]],
   [[40, 76, 0, 50, 413, 449], ["linge"]],
   [[33, 57, 0, 27, 303, 327], ["poubelle"]],
   [[328, 355, 77, 103, 201, 218], ["enceintes"]],
@@ -189,7 +189,7 @@ window.MESURES = [
   [240, 3, 378, 322, 3, 378, "Tour de traction"],
   [55, 3, 160, 204, 3, 160, "Passage"],
   [281, 3, 199, 281, 3, 383, "Coin sport"],
-  [138, 3, 370, 321, 3, 370, "Passage"],
+  [146, 3, 370, 321, 3, 370, "Passage"],
   [4, 3, 15, 4, 3, 95, "Porte"]
 ];
 
@@ -540,24 +540,56 @@ function pothos(x,y,z,vines){const vm=M(0x4b7b37,{roughness:.8});
  vines.forEach(([dx,dz,drop])=>{const P=t=>{const u=1-t;return[u*u*x+2*u*t*(x+dx)+t*t*(x+dx*1.25),u*u*y+2*u*t*(y+4)+t*t*(y-drop),u*u*z+2*u*t*(z+dz)+t*t*(z+dz*1.25)]};
   const cv=new THREE.QuadraticBezierCurve3(new THREE.Vector3(x,y,z),new THREE.Vector3(x+dx,y+4,z+dz),new THREE.Vector3(x+dx*1.25,y-drop,z+dz*1.25));add(new THREE.Mesh(new THREE.TubeGeometry(cv,14,.28,5),vm));
   const n=Math.max(4,Math.round(drop/4.5));for(let k=1;k<=n;k++){const [px,py,pz]=P(.15+.85*k/n);const g=Grp(px,py,pz,Math.atan2(dx,dz)+(k%2?.9:-.9));g.rotation.x=2.1+r2()*.7;const s=4.5+r2()*2;leafPlane(s,s*1.1,pothosT,g).position.y=s*.5}})}
-// chair Sihoo Doro C300 (mesh back with lumbar curve, waterfall seat, 3D armrests) facing north
-{const ch=Grp(80,0,106,0);const cm=M(0x1a1a1b,{roughness:.6}),cmet=M(0x2a2a2c,{metalness:.7,roughness:.3}),fr=M(0x141415,{roughness:.4});
- const meshT=T(64,64,(g,w,h)=>{g.fillStyle='#17171a';g.fillRect(0,0,w,h);g.fillStyle='#34343b';for(let y=0;y<h;y+=4)for(let x=(y/4%2)*2;x<w;x+=4)g.fillRect(x,y,2,2)},9,12);
- const seatT=T(64,64,(g,w,h)=>{g.fillStyle='#1d1d20';g.fillRect(0,0,w,h);g.fillStyle='#26262b';for(let y=0;y<h;y+=3)g.fillRect(0,y,w,1)},5,5);
- for(let i=0;i<5;i++){const a=i/5*Math.PI*2;const lg=Grp(0,0,0,a,ch);RB(-1.8,1.8,5,9,0,29,1.2,cmet,lg);const w=Cy(0,30,0,6,3,cm,null,14,lg);w.rotation.z=Math.PI/2;w.position.y=3;RB(-2,2,6,9,27,31,.8,cmet,lg)}
- Lathe(0,7,0,[[0,0],[5,0],[5,2],[2.6,4],[2.6,36],[0,36]],cmet,20,ch);
- RB(-11,11,41,45,-12,13,1.5,cmet,ch);
- RB(-25,25,45,52,-19,22,4,cm,ch,3);RB(-23,23,51.4,53.6,-17,20.5,3,M(0xffffff,{map:seatT,roughness:1}),ch,3);
- {const wf=Cy(0,0,-25,25,4.2,cm,null,18,ch);wf.rotation.z=Math.PI/2;wf.position.set(0,49,-19)}
- RB(-4,4,44,60,19,25,1.5,cmet,ch);
- const back=Grp(0,58,25,0,ch);back.rotation.x=.12;
- const meshB=new THREE.MeshStandardMaterial({color:0xffffff,map:meshT,transparent:true,opacity:.86,roughness:.9});
- const seg=(y0,h,rx,dz)=>{const s=Grp(0,y0,dz,0,back);s.rotation.x=rx;
-  RB(-24,-21,0,h,-1.6,1.6,1.2,fr,s,2);RB(21,24,0,h,-1.6,1.6,1.2,fr,s,2);RB(-21,21,0,h,-.35,.35,.3,meshB,s,1);return s};
- const lo=seg(2,26,-.1,0),up=seg(27.5,36,.1,-.2);
- RB(-24,24,0,3,-1.8,1.8,1.4,fr,lo,2);RB(-25,25,33,36.5,-2.2,2,1.6,fr,up,2);
- RB(-14,14,7,17,-1.6,-.5,3,M(0x2b2b2e,{roughness:.7}),lo,2);RB(-4,4,0,24,1.6,4.5,1.6,fr,lo,2);
- [-27,27].forEach(x=>{RB(x-1.8,x+1.8,50,68,6,10,1,cmet,ch);RB(x-1.4,x+1.4,44,52,4,10,.8,cmet,ch);RB(x-4,x+4,68,71.5,-9,17,1.6,cm,ch,2);RB(x-3.4,x+3.4,71.3,72,-8,16,1.2,M(0x26262a,{roughness:1}),ch,1)})}
+// chaise IKEA MARKUS, Vissle gris foncé (ikea.fr 702.611.50 : l 62 x p 60 x h 129-140 cm, assise 49 x 47 cm, hauteur d'assise 47-57 cm), face au nord
+// dossier haut en maille noire (courbe lombaire, enveloppant), appui-tête intégré en tissu, accoudoirs en boucle, piétement 5 branches
+{const ch=Grp(80,0,106,0);const blk=M(0x161617,{roughness:.55}),pl=M(0x202022,{roughness:.45,metalness:.2}),cmet=M(0x2a2a2c,{metalness:.7,roughness:.3});
+ const fabT=T(64,64,(g,w,h)=>{let s=11;const rr=()=>(s=(s*16807)%2147483647)/2147483647;g.fillStyle='#3a3b3e';g.fillRect(0,0,w,h);for(let i=0;i<900;i++){const c=rr();g.fillStyle=c<.4?'#2c2d30':c<.8?'#47484c':'#55565a';g.fillRect(rr()*w,rr()*h,1+rr()*2,1)}},4,4);
+ const fab=M(0xffffff,{map:fabT,roughness:1});
+ const meshT=T(64,64,(g,w,h)=>{g.fillStyle='#141416';g.fillRect(0,0,w,h);g.fillStyle='#2e2e34';for(let y=0;y<h;y+=4)for(let x=(y/4%2)*2;x<w;x+=4)g.fillRect(x,y,2,2)},7,9);
+ const mesh=M(0xffffff,{map:meshT,roughness:.9,transparent:true,opacity:.8});
+ const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+ // courbe Catmull-Rom (pour les tubes) : le moteur n'a que la courbe de Bézier
+ const CR=pts=>({getPoint(t){const n=pts.length-1,f=Math.min(t*n,n-1e-6),i=Math.floor(f),u=f-i,p0=pts[Math.max(i-1,0)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(i+2,n)];
+  const k=(a,b,c,d)=>.5*(2*b+(-a+c)*u+(2*a-5*b+4*c-d)*u*u+(-a+3*b-3*c+d)*u*u*u);return V(k(p0[0],p1[0],p2[0],p3[0]),k(p0[1],p1[1],p2[1],p3[1]),k(p0[2],p1[2],p2[2],p3[2]))}});
+ const tube=(pts,r,m,n)=>add(new THREE.Mesh(new THREE.TubeGeometry(CR(pts),n||24,r,8),m),ch);
+ // surface épaisse S(u,v) (u -1..1 en largeur, v 0..1 en hauteur), épaisseur t vers l'arrière, bords fermés
+ const slab=(S,v0,v1,t,m,NU,NV)=>{const P=[],N=[],U=[];const nrm=(u,v)=>{const e=.01,a=S(u+e,v),b=S(u-e,v),c=S(u,v+e),d=S(u,v-e),du=[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dv=[c[0]-d[0],c[1]-d[1],c[2]-d[2]];
+   let n=[du[1]*dv[2]-du[2]*dv[1],du[2]*dv[0]-du[0]*dv[2],du[0]*dv[1]-du[1]*dv[0]];const l=Math.hypot(...n);n=n.map(q=>q/l);if(n[2]>0)n=n.map(q=>-q);return n};
+  const pt=(u,v,back)=>{const p=S(u,v),n=nrm(u,v);return back?[[p[0]-n[0]*t,p[1]-n[1]*t,p[2]-n[2]*t],n.map(q=>-q),[(u+1)/2,v]]:[p,n,[(u+1)/2,v]]};
+  const quad=(a,b,c,d)=>{for(const q of[a,b,c,a,c,d]){P.push(...q[0]);N.push(...q[1]);U.push(...q[2])}};
+  const us=i=>-1+2*i/NU,vs=k=>v0+(v1-v0)*k/NV;
+  for(let i=0;i<NU;i++)for(let k=0;k<NV;k++){quad(pt(us(i),vs(k)),pt(us(i+1),vs(k)),pt(us(i+1),vs(k+1)),pt(us(i),vs(k+1)));quad(pt(us(i),vs(k),1),pt(us(i),vs(k+1),1),pt(us(i+1),vs(k+1),1),pt(us(i+1),vs(k),1))}
+  const edge=(a,b,a2,b2,on)=>{const f=a[0],g=b[0],fb=a2[0],gb=b2[0];const n=on;const q=(p)=>[p,n,[0,0]];quad(q(f),q(fb),q(gb),q(g))};
+  const side=(uu,vv,o)=>{const p=S(uu,vv),q=pt(uu,vv,1)[0];return[p,q]};
+  for(let k=0;k<NV;k++)[-1,1].forEach(s=>{const[a,ab]=side(s,vs(k)),[b,bb]=side(s,vs(k+1));const n=[s,0,0];if(s>0)quad([a,n,[0,0]],[ab,n,[0,0]],[bb,n,[0,0]],[b,n,[0,0]]);else quad([a,n,[0,0]],[b,n,[0,0]],[bb,n,[0,0]],[ab,n,[0,0]])});
+  for(let i=0;i<NU;i++)[[v0,-1],[v1,1]].forEach(([vv,s])=>{const[a,ab]=side(us(i),vv),[b,bb]=side(us(i+1),vv);const n=[0,s,0];if(s>0)quad([a,n,[0,0]],[b,n,[0,0]],[bb,n,[0,0]],[ab,n,[0,0]]);else quad([a,n,[0,0]],[ab,n,[0,0]],[bb,n,[0,0]],[b,n,[0,0]])});
+  return add(new THREE.Mesh({pos:new Float32Array(P),nor:new Float32Array(N),uv:new Float32Array(U)},m),ch)};
+ // piétement : 5 branches en plastique noir, roulettes doubles, vérin + cache
+ for(let i=0;i<5;i++){const a=i/5*Math.PI*2+Math.PI/10;const lg=Grp(0,0,0,a,ch);RB(-2.4,2.4,6.5,10,2,28,1.5,pl,lg,3);RB(-1.6,1.6,9.6,11.2,4,26,.7,pl,lg,2);
+  RB(-2.6,2.6,5.4,8,25,30,1.2,pl,lg,2);[-1.6,1.6].forEach(dx=>{const w=Cy(0,0,-1.3,1.3,2.7,blk,null,14,lg);w.rotation.z=Math.PI/2;w.position.set(dx,2.7,29.5)})}
+ Lathe(0,6,0,[[0,0],[6,0],[6,2.5],[4,5],[3.2,6],[0,6]],pl,24,ch);
+ Lathe(0,11,0,[[0,0],[3.4,0],[3.4,14],[2.4,15],[2.4,24],[2.1,24],[2.1,34],[0,34]],blk,20,ch);
+ // mécanisme sous l'assise + levier de réglage (droite) + molette de basculement
+ RB(-12,12,41,46,-13,14,1.5,pl,ch,2);RB(13,22,42.5,44,-6,-3,.6,pl,ch,1);Lathe(0,42,-14,[[0,0],[3.2,0],[3.2,3],[0,3]],pl,16,ch).rotation.x=Math.PI/2;
+ // assise : coque noire + coussin tissu Vissle gris foncé, bord avant arrondi en cascade (49 x 47 cm, dessus à 52 cm)
+ RB(-24.5,24.5,45.5,48.5,-22,23,2.5,pl,ch,3);RB(-24.5,24.5,47.5,53,-21.5,23.5,4.2,fab,ch,4);
+ {const wf=Cy(0,0,-23.4,23.4,3.6,fab,null,18,ch);wf.rotation.z=Math.PI/2;wf.position.set(0,49.8,-20)}
+ // dossier haut : profil en S (soutien lombaire), légèrement incliné, enveloppant sur les côtés
+ const yb=v=>57+v*79,zb=v=>23.5+12*v*v-2.6*Math.sin(Math.PI*Math.min(v/.5,1)),hw=v=>v<.45?22.5+4*Math.sin(v/.45*Math.PI/2):v<.8?26.5-3.5*(v-.45)/.35:23-4*(v-.8)/.2;
+ const S=(u,v)=>{const x=u*hw(v);return[x,yb(v),zb(v)-4.5*u*u]};
+ slab(S,.02,.76,.7,mesh,10,12);
+ // appui-tête intégré : coussin en tissu (comme l'assise) dans le haut du cadre
+ slab((u,v)=>{const p=S(u*.97,v);return[p[0],p[1],p[2]-1.2]},.78,.99,3.2,fab,8,4);
+ // cadre noir du dossier (tour du dossier + traverse sous l'appui-tête)
+ const fp=[];for(let k=0;k<=14;k++){const v=k/14;const p=S(-1,v);fp.push([p[0]-.4,p[1],p[2]+.8])}
+ const fq=fp.map(p=>[-p[0],p[1],p[2]]);
+ tube(fp,1.3,pl,30);tube(fq,1.3,pl,30);
+ [0,.77,1].forEach(v=>{const r=[];for(let i=0;i<=8;i++){const p=S(-1+i/4,v);r.push([p[0],p[1]+(v===1?.6:0),p[2]+.9])}tube(r,v===.77?1:1.3,pl,24)});
+ // support du dossier : barre en J depuis le mécanisme
+ tube([[0,44,10],[0,45.5,22],[0,50,30],[0,62,31],[0,72,30.5]],2,pl,20);RB(-5,5,60,74,28,33,2,pl,ch,2);
+ // accoudoirs en boucle (plastique noir), fixés sous l'assise et au dossier
+ [-1,1].forEach(s=>{const x=s*28.5;tube([[s*20,46,-4],[x,48,-10],[x,58,-16],[x,66,-11],[x,66.5,2],[x,64,14],[s*25.5,60,22],[s*23,58,24.5]],1.5,pl,36);
+  RB(x-3,x+3,65.8,68.4,-13,9,1.2,blk,ch,2)})}
 const _l0=sc.children.length;
 // LACK shelf brun noir 110x26 at 157 + books, pothos, 2 frames above
 RB(25,135,157,162,0,26,.8,bnV);

@@ -5,7 +5,8 @@
 - Étagères flottantes Action : les modéliser ou retirer de la liste (à vérifier).
 
 ## Meubles 3D
-- Version C : remodeler la chaise en IKEA MARKUS (dossier maille noir haut avec appui-tête, assise tissu gris foncé) à la place de la Sihoo.
+- Chaise MARKUS : la poser un peu tournée (comme si on venait de se lever) pour un rendu plus vivant ; ajouter la molette de hauteur visible sous l'assise.
+- Monstera : ses feuilles frôlent l'accoudoir droit de la chaise → la reculer de 10 cm vers la fenêtre (à proposer à Enzo, c'est son placement).
 - Proposer à Enzo une goulotte sous le bureau (achat, ~10 €) : les câbles sont pour l'instant tenus par des attaches.
 
 ## Éclairage
@@ -22,11 +23,10 @@
 - Tester sur le vrai Quest 2 et noter les images/s affichées dans le menu (demander à Enzo).
 
 ## Vidéo
-- Plan 5 (30/11) : la visite du plan 3D (`app_gl.js`, chemin de caméra) et les vidéos suivent encore l'ancien plan → refaire le parcours puis les vidéos.
+- Visite du plan 3D refaite pour le plan 5 (séance 40) → refaire les vidéos normale + verticale avec `tools/render_video.py` (~1 h 30 chacune sur 2 cœurs) ; vérifier les cadrages en vertical (plan chaise à 29-31 s, plan sport).
 - Version C : la vidéo v6 montre encore la TV, le PS VR2, le lampadaire arc et les lattes → la refaire avec la chambre allégée.
 - Refaire la vidéo v6 (normale + verticale) : elle a été rendue avec le bug corrigé à la séance 38 (cadre du dossier de la chaise absent dans les plans rapprochés). Prévoir ~1 h 30 par vidéo sur une machine 2 cœurs.
 - Vidéo : refaire la visite avec les fiches produit et la chaise Sihoo dans toutes les scènes.
-- Vidéo verticale : sur le plan TV (15-20 s), la TV 75" touche les bords de l'image → caméra un peu plus reculée en vertical seulement.
 - Musique libre de droits pour les vidéos (si Enzo en fournit une).
 
 ## À demander à Enzo

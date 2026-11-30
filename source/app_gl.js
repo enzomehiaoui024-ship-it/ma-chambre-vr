@@ -35,11 +35,11 @@ const COSY=st({night:1,moon:1,cand:1,sunI:.42,sunC:hex(0x9fb2ff),elev:24,az:6,am
 const CINE=st({night:1,moon:.7,cand:.5,sunI:.18,sunC:hex(0x9fb2ff),elev:24,az:6,ambI:.035,skyC:hex(0x55669e),gndC:hex(0x2a1a14),sky:hex(0x1c2238),expo:1.0,tv:.62,mon:0,ambi:1,
  L:{arc:[hex(0xffb877),.06],candle:[hex(0xff9a40),.2],candle2:[hex(0xff9a40),.16],candle3:[hex(0xff9a40),.12]},em:{arc:.2,pend:.02,fado:.05}});
 function blend(a,b,t){if(t<=0)return a;if(t>=1)return b;const s=st({});for(const k in a){if(k=='L'){for(const n of LN)s.L[n]=[mixc(a.L[n][0],b.L[n][0],t),mix(a.L[n][1],b.L[n][1],t)]}else if(k=='G'){for(const n of GN)s.G[n]=mixc(a.G[n],b.G[n],t)}else if(k=='em'){for(const n in a.em)s.em[n]=mix(a.em[n],b.em[n],t)}else if(Array.isArray(a[k]))s[k]=mixc(a[k],b[k],t);else s[k]=mix(a[k],b[k],t)}return s}
-const SCHED=[[0,'DAY'],[33,'DAY'],[37,'GOLD'],[40.5,'EVE'],[43,'EVE'],[45.2,'COSY'],[50.5,'COSY'],[51.8,'CINE'],[57,'CINE'],[58.3,'GAME'],[61.3,'GAME'],[62.4,'FETE'],[65.4,'FETE'],[67,'EVE']];
+const SCHED=[[0,'DAY'],[35.8,'DAY'],[38,'GOLD'],[40.5,'EVE'],[43,'EVE'],[45.2,'COSY'],[50.5,'COSY'],[51.8,'GAME'],[57,'GAME'],[58.3,'FETE'],[63.4,'FETE'],[65.4,'EVE']];
 const getS=(n,t)=>n=='DAY'?DAY:n=='GOLD'?GOLD:n=='EVE'?EVE:n=='GAME'?GAME:n=='COSY'?COSY:n=='CINE'?CINE:FETE(t);
 function stateAt0(t){for(let i=0;i<SCHED.length-1;i++){const[a,na]=SCHED[i],[b,nb]=SCHED[i+1];if(t<b)return blend(getS(na,t),getS(nb,t),ss(0,1,(t-a)/(b-a)))}return getS(SCHED[SCHED.length-1][1],t)}
-// pendant le plan sur la TV (vers 15-20 s), la TV s'allume
-function stateAt(t){const s=stateAt0(t);const k=ss(14.6,15.8,t)*(1-ss(19.6,20.8,t));if(k>0){const o=Object.assign({},s);o.tv=Math.max(s.tv||0,.9*k);return o}return s}
+// plan 5 / version C : plus de TV, plus de plan TV dans la visite
+function stateAt(t){return stateAt0(t)}
 
 const setC=(c,v)=>{c.r=v[0];c.g=v[1];c.b=v[2]};
 function apply(s,t){const e=s.elev*Math.PI/180,a=s.az*Math.PI/180;const sd=[Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e)];
@@ -70,28 +70,29 @@ return s}
 let lastSun='';
 // ---------- camera path ----------
 const K=[
-[0,[-110,160,38],[200,118,170],50],
-[2.2,[58,159,44],[230,112,190],51],
-[3.5,[95,158,92],[130,80,330],52],
-[7,[288,154,158],[110,80,368],56],
-[10.5,[215,142,218],[12,126,368],52],
-[14,[205,118,305],[350,48,359],50],
-[17.5,[196,140,352],[354,142,359],58],
-[21,[228,132,252],[350,72,238],50],
-[24.5,[300,142,190],[268,98,30],52],
-[28,[298,140,150],[268,98,22],46],
-[31,[268,146,156],[220,86,46],48],
-[33.4,[214,146,262],[120,108,50],56],
-[35.6,[188,140,236],[110,104,40],54],
-[38.5,[260,150,210],[150,75,430],56],
-[42,[285,140,170],[110,80,370],58],
-[45.5,[300,150,180],[160,125,435],54],
-[49,[250,140,240],[150,110,440],50],
-[52.5,[60,128,350],[355,128,359],58],
-[56,[45,135,359],[355,125,359],56],
-[59.5,[300,148,215],[262,100,35],54],
-[63,[305,168,148],[130,60,350],60],
-[66.5,[205,330,245],[180,0,240],58],
+// visite du plan 5 (30/11/2026) : entrée par la porte ouest, lit au nord-est, Kallax 2x4 à l'est, coin sport au sud-est, bureau au sud-ouest, armoire à l'ouest
+[0,[-110,160,55],[200,118,150],50],
+[2.2,[40,158,58],[230,100,150],51],
+[3.5,[95,156,140],[290,60,80],52],
+[7,[120,150,280],[285,55,95],56],
+[10.5,[215,135,235],[265,85,20],52],
+[14,[190,135,250],[350,95,290],52],
+[17.5,[210,150,280],[300,100,430],54],
+[21,[170,140,320],[310,90,420],52],
+[24.5,[230,150,320],[30,95,380],52],
+[28,[210,140,310],[60,90,390],48],
+[31,[40,155,290],[118,72,385],58],
+[33.4,[230,150,300],[10,110,190],56],
+[35.6,[220,150,260],[10,105,150],54],
+[38.5,[300,150,240],[120,90,430],56],
+[42,[290,145,260],[100,85,400],58],
+[45.5,[180,155,400],[300,70,80],54],
+[49,[150,145,320],[290,60,90],50],
+[52.5,[200,140,300],[40,100,400],56],
+[56,[190,135,330],[30,95,390],54],
+[59.5,[300,175,230],[80,70,380],58],
+[63,[290,165,300],[90,60,150],60],
+[66.5,[235,330,265],[180,0,240],58],
 [70,[181,720,231],[180,0,230],52],
 [72.5,[181,750,231],[180,0,230],52]];
 const TOTAL=72.5;window.__TOTAL=TOTAL;
@@ -100,20 +101,18 @@ function camAt(t){let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const a=K[Math.max
 if(i==0)u=u*u*(3-2*u)*.5+u*.5;const p=cr(a[1],b[1],c[1],d[1],u),q=cr(a[2],b[2],c[2],d[2],u),f=mix(b[3],c[3],ss(0,1,u));
 const hh=t<65?1:1-ss(65,67,t);p[0]+=Math.sin(t*1.3)*.6*hh;p[1]+=Math.sin(t*1.7+1)*.45*hh;q[0]+=Math.sin(t*.9)*.8*hh;return{p,q,f}}
 const CAP=[
-[3.4,8.6,'01 · LE LIT','MALM brun noir','Housse olive, coussins beige et moutarde, mur en lattes noyer'],
-[9.4,12.0,'02 · AU-DESSUS DU LIT','Trois affiches sur les lattes','Cadres noirs, LED derrière la tête de lit'],
-[12.9,15.6,'03 · COMMODE ET SON','Barre Samsung 2.1 + caisson sans fil','Commode 6 tiroirs bois foncé · sansevière dans le coin'],
-[16.4,19.1,'04 · TV','TCL 75" Mini LED au mur','144 Hz · support inclinable · rétroéclairage'],
-[19.9,22.6,'05 · VINYLES','Kallax + platine AT-LP60X','Enceintes Edifier R1280DB'],
-[23.4,29.4,'06 · BUREAU GAMING','Écran OLED 32" 4K AOC AGON PRO','PS5 · chaise Sihoo Doro C300 · lampe à ampoule apparente'],
-[29.9,31.2,'07 · LE COIN VR','PS VR2 rangé sur son support','Station de charge des manettes · câble caché sous le bureau'],
-[32.2,35.8,'08 · COIN SPORT','Tour de traction DH FitLife','Traction, dips, pompes · portant contre le mur, près de la porte'],
-[37.6,43.6,'09 · AMBIANCE','Coucher de soleil → soir chaud','Lampadaire, chevet, FADO, LED ambrées'],
-[44.6,50.0,'10 · NUIT COSY','La lune par la fenêtre','Bougies, lumières de la ville, murs blancs'],
-[51.6,57.0,'11 · CINÉ AMBILIGHT','La TV déborde sur le mur','Les couleurs de l\'image éclairent la chambre'],
-[58.6,61.6,'12 · MODE GAMING','Néon violet et cyan','LED du lit, de la TV et du bureau synchronisées'],
-[62.2,65.4,'13 · MODE FÊTE','Couleurs qui tournent',''],
-[67.0,70.0,'14 · LE PLAN','Cotes et passages','3,60 × 4,60 m · passages de 120 à 194 cm']];
+[3.4,8.6,'01 · LE LIT','MALM 140 × 190 brun noir','Housse olive, coussins moutarde · tête contre le mur'],
+[9.4,12.0,'02 · LE CHEVET','GRÅFJÄLLET + lampe FADO','Ruban LED derrière la tête de lit · tapis berbère'],
+[12.9,15.6,'03 · KALLAX 2x4','Vinyles en haut, sport en bas','Kallax brun noir couché · 4 cadres RÖDALM au-dessus'],
+[16.4,22.6,'04 · COIN SPORT','Tour de traction DH FitLife','Banc YOLEO plié dans le coin · haltères 40 kg au sol'],
+[23.4,29.4,'05 · BUREAU GAMING','Écran OLED 32" 4K AOC AGON PRO','TROTTEN 160 cm · PS5 · lampe à ampoule apparente'],
+[29.9,31.6,'06 · LA CHAISE','IKEA MARKUS','Dossier haut en maille · appui-tête · tissu gris foncé'],
+[32.2,35.8,'07 · ARMOIRE ET SNEAKERS','RAKKESTAD 3 portes brun-noir','Étagères à sneakers éclairées, à côté du bureau'],
+[37.6,43.6,'08 · AMBIANCE','Coucher de soleil → soir chaud','Lampe de chevet, suspension, LED ambrées'],
+[44.6,50.0,'09 · NUIT COSY','La lune par la fenêtre','Lumières de la ville, LED douces, murs blancs'],
+[51.6,57.0,'10 · MODE GAMING','Néon violet et cyan','LED du lit, du bureau et des sneakers synchronisées'],
+[58.6,63.4,'11 · MODE FÊTE','Couleurs qui tournent','Ampoules connectées et rubans LED'],
+[67.0,70.0,'12 · LE PLAN','Cotes et passages','3,60 × 4,60 m · passages de 149 à 184 cm']];
 
 
 // ---------- touch / mouse orbit ----------

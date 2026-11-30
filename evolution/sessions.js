@@ -3,6 +3,21 @@
 window.SESSIONS = [
   {
     date: "2026-11-30",
+    titre: "Séance 40 — la vraie chaise IKEA MARKUS et une visite refaite pour le plan 5",
+    avant: 68.5, apres: 69,
+    scores: { meubles: [10, 10], eclairage: [10, 10], coherence: [9.75, 10], liste: [9.75, 9.75], vr: [9.5, 9.5], plan: [9.75, 10], video: [9.75, 9.75] },
+    changements: [
+      "La chaise du plan 3D et de la VR est maintenant la IKEA MARKUS de ta liste (avant, c'était encore la Sihoo) : vraies mesures IKEA (62 x 60 cm, 135 cm de haut), assise en tissu gris foncé, dossier haut en maille noire un peu transparente, appui-tête en tissu, accoudoirs en boucle, pied 5 branches",
+      "Le dossier a la forme en S de la vraie chaise (creux pour le bas du dos) et s'enroule un peu sur les côtés",
+      "La visite automatique du plan 3D (bouton « Lancer la visite ») suit enfin le plan 5 : lit, chevet, Kallax 2x4, coin sport, bureau, chaise, armoire et sneakers, chacun avec le bon titre",
+      "Plus de plan « Ciné Ambilight » tout noir ni de titres sur la TV ou le PS VR2 retirés ; la caméra ne traverse plus aucun meuble",
+      "Mesures : passage chaise ↔ Kallax 175 cm (la MARKUS est un peu plus profonde) ; la fiche de la chaise s'ouvre sur toute sa hauteur"
+    ],
+    images: [["markus_face", "La chaise MARKUS vue de face (avant : Sihoo)"], ["markus_dos", "Dossier en maille et appui-tête, vus de derrière"], ["markus_soir", "Le bureau le soir avec la nouvelle chaise"], ["visite_lit", "Visite, plan 1 : le titre « Le lit » montre enfin le lit"], ["visite_chaise", "Visite : nouveau plan sur la chaise"], ["visite_gaming", "Visite : le plan Ciné tout noir remplacé par le mode gaming"]],
+    ensuite: "Refaire la vidéo (normale + téléphone) à partir de la nouvelle visite ; vérifier sur ikea.fr les prix de l'armoire RAKKESTAD et du Kallax 2x4."
+  },
+  {
+    date: "2026-11-30",
     titre: "Demande d'Enzo — plan 5 : armoire, Kallax 2x4 et vrai coin sport",
     avant: 68.5, apres: 68.5,
     scores: { meubles: [10, 10], eclairage: [10, 10], coherence: [9.75, 9.75], liste: [9.75, 9.75], vr: [9.5, 9.5], plan: [9.75, 9.75], video: [9.75, 9.75] },

@@ -451,3 +451,19 @@ Anciennes vues (pièce 3,60 × 3,60, gardées pour comparer ; la n° 6 montre le
 - Liste : armoire 149 € (ikea.com DE, ikea.fr à vérifier), Kallax 77x147 brun noir 69,99 € (BE/NL, à vérifier), kallax2 supprimé (fusionné), commode, champi (FADO de la commode), portant → RETIRÉ ; mini-plan de la liste redessiné. Total 3 158,29 → **2 991,33 €**.
 - Vérifs : plan 3D sans erreur JS ; VR 0 erreur, 374 lots, ~129 k triangles ; passages lit ↔ armoire 149 cm, coin sport lit ↔ tour 184 cm, chaise ↔ Kallax 183 cm.
 - Scores inchangés (demande d'Enzo) → **68,5/70**. À refaire : la visite du plan 3D et les vidéos (caméras de l'ancien plan).
+
+## 2026-11-30 — Séance 40 : chaise IKEA MARKUS modélisée, visite du plan 3D refaite pour le plan 5
+- Constat : la chaise du plan 3D/VR était encore la Sihoo Doro C300 (la liste dit MARKUS depuis la version C) ; la visite automatique suivait l'ancien plan (titre « Le lit » sur le bureau, « Coin VR » sur le lit, plan « Ciné Ambilight » tout noir car la TV est retirée, titres TV / PS VR2 / commode).
+- `room.js` : chaise IKEA MARKUS Vissle gris foncé (ikea.fr 702.611.50 : 62 x 60 x 129-140 cm, assise 49 x 47, hauteur 47-57) à la place de la Sihoo, même position : piétement 5 branches plastique + roulettes doubles, vérin, mécanisme + levier, assise tissu chiné (bord avant en cascade, dessus à 53 cm), dossier haut 57-136 cm en maille noire semi-transparente (surface épaisse sur mesure : profil en S lombaire, inclinaison, enveloppant), appui-tête intégré en tissu, cadre en tubes, barre en J vers le mécanisme, accoudoirs en boucle + manchettes. Nouveaux helpers locaux : courbe Catmull-Rom pour `TubeGeometry`, `slab()` (surface épaisse paramétrique avec bords fermés).
+- `catalog.js` : boîtes de la chaise (plan 5 et ancien plan) à la nouvelle taille ; `mesures.js` : passage chaise ↔ Kallax 175 cm.
+- `app_gl.js` : visite du plan 5 (même durée 72,5 s, mêmes fins) : entrée par la porte, 01 lit, 02 chevet, 03 Kallax 2x4, 04 coin sport, 05 bureau, 06 chaise MARKUS (vue 3/4 avant depuis le dessus du bureau), 07 armoire + sneakers, 08 coucher → soir, 09 nuit cosy, 10 gaming (au lieu du ciné), 11 fête, 12 plan (« passages de 149 à 184 cm ») ; plus d'allumage de TV ; caméra hors des meubles (vérifié image par image, la suspension se voit d'en haut pendant la montée finale).
+- Vues de contrôle : vues 1-3, 5-6 identiques (écart < 2,4/255 = grain) ; vues qui voient la chaise (0, 4, 7, 8-11) changées comme prévu, aucune régression. Plan 3D sans erreur JS. VR : 0 erreur, 368 lots, ~133 k triangles (avant ~129 k).
+- Scores : cohérence 9,75 → 10 (chaise = liste), plan 3D 9,75 → 10 (visite juste) → **68,5 → 69/70**, aucun critère en baisse.
+- Proposition (non appliquée, choix d'Enzo) : reculer un peu la monstera, ses feuilles frôlent l'accoudoir de la chaise.
+- Ensuite : refaire les vidéos depuis la nouvelle visite ; prix ikea.fr de l'armoire RAKKESTAD et du Kallax 2x4.
+
+### Compte rendu (pour 7h20)
+- Mieux : la chaise du plan 3D et de la VR est enfin ta IKEA MARKUS (vraies mesures, dossier maille avec appui-tête, assise gris foncé) ; la visite du plan 3D suit ton plan 5, avec les bons titres et un plan sur la chaise.
+- Score : 68,5 → 69/70 (cohérence et plan 3D à 10), aucun critère en baisse ; liste et prix inchangés.
+- Voir : https://enzomehiaoui024-ship-it.github.io/ma-chambre-vr/evolution.html
+- À décider : reculer la monstera de 10 cm (elle touche la chaise) ? Prix ikea.fr de l'armoire et du Kallax 2x4 ; vidéo à refaire avec la nouvelle visite.
