@@ -461,6 +461,7 @@ Anciennes vues (pièce 3,60 × 3,60, gardées pour comparer ; la n° 6 montre le
 - Scores : cohérence 9,75 → 10 (chaise = liste), plan 3D 9,75 → 10 (visite juste) → **68,5 → 69/70**, aucun critère en baisse.
 - Proposition (non appliquée, choix d'Enzo) : reculer un peu la monstera, ses feuilles frôlent l'accoudoir de la chaise.
 - Ensuite : refaire les vidéos depuis la nouvelle visite ; prix ikea.fr de l'armoire RAKKESTAD et du Kallax 2x4.
+- Publication : plan 3D (v55 : room.js, app_gl.js, catalog.js, mesures.js) et VR (v49) republiés ; liste inchangée.
 
 ### Compte rendu (pour 7h20)
 - Mieux : la chaise du plan 3D et de la VR est enfin ta IKEA MARKUS (vraies mesures, dossier maille avec appui-tête, assise gris foncé) ; la visite du plan 3D suit ton plan 5, avec les bons titres et un plan sur la chaise.
