@@ -3,6 +3,22 @@
 window.SESSIONS = [
   {
     date: "2026-11-30",
+    titre: "Demande d'Enzo — plan 5 : armoire, Kallax 2x4 et vrai coin sport",
+    avant: 68.5, apres: 68.5,
+    scores: { meubles: [10, 10], eclairage: [10, 10], coherence: [9.75, 9.75], liste: [9.75, 9.75], vr: [9.5, 9.5], plan: [9.75, 9.75], video: [9.75, 9.75] },
+    changements: [
+      "Nouvelle disposition (plan 5 choisi par Enzo, armoire et bureau échangés) : lit dans le coin en haut à droite, tête contre le mur, chevet à sa gauche, tapis berbère à côté du lit",
+      "Armoire IKEA RAKKESTAD 3 portes brun-noir (117 x 55 x 176 cm) juste après la porte, à la place de la commode et du portant",
+      "Bureau contre le mur de gauche, près de la fenêtre ; mur à sneakers entre l'armoire et le bureau",
+      "Coin sport en bas à droite : tour de traction contre le mur de la fenêtre, banc YOLEO rangé plié dans le coin, haltères au sol, 1,84 m libres entre le lit et la tour pour la séance",
+      "Un seul Kallax 2x4 couché (vinyles + affaires de sport) au lieu de deux Kallax 2x2 ; sansevière près de la porte, monstera à côté du bureau",
+      "Liste : commode, lampe de la commode et portant retirés, armoire ajoutée ; total 3 158,29 → 2 991,33 €"
+    ],
+    images: [["p5_dessus", "Vue de dessus : avant / plan 5"], ["p5_soir", "Le coin sport : tour, banc replié, Kallax"], ["p5_cosy", "Nuit cosy : lit au fond, armoire à côté de la porte"], ["p5_porte", "En entrant : l'armoire et le lit"], ["p5_gaming", "Ambiance gaming côté lit"]],
+    ensuite: "Refaire la visite et la vidéo dans le plan 5 ; vérifier sur ikea.fr les prix de l'armoire RAKKESTAD et du Kallax 2x4 brun noir."
+  },
+  {
+    date: "2026-11-30",
     titre: "Demande d'Enzo — coin sport complet : banc, haltères et rangement sport",
     avant: 68.5, apres: 68.5,
     scores: { meubles: [10, 10], eclairage: [10, 10], coherence: [9.75, 9.75], liste: [9.75, 9.75], vr: [9.5, 9.5], plan: [9.75, 9.75], video: [9.75, 9.75] },

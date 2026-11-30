@@ -22,6 +22,7 @@
 - Tester sur le vrai Quest 2 et noter les images/s affichées dans le menu (demander à Enzo).
 
 ## Vidéo
+- Plan 5 (30/11) : la visite du plan 3D (`app_gl.js`, chemin de caméra) et les vidéos suivent encore l'ancien plan → refaire le parcours puis les vidéos.
 - Version C : la vidéo v6 montre encore la TV, le PS VR2, le lampadaire arc et les lattes → la refaire avec la chambre allégée.
 - Refaire la vidéo v6 (normale + verticale) : elle a été rendue avec le bug corrigé à la séance 38 (cadre du dossier de la chaise absent dans les plans rapprochés). Prévoir ~1 h 30 par vidéo sur une machine 2 cœurs.
 - Vidéo : refaire la visite avec les fiches produit et la chaise Sihoo dans toutes les scènes.
@@ -29,7 +30,7 @@
 - Musique libre de droits pour les vidéos (si Enzo en fournit une).
 
 ## À demander à Enzo
-- Coin sport : banc toujours au milieu, ou replié contre un mur après la séance ? Garder l'enceinte JBL Go 4 (bonus, 39,90 €) ? Prix ikea.fr des boîtes DRÖNA à vérifier.
+- Prix ikea.fr de l'armoire RAKKESTAD 3 portes brun-noir et du Kallax 77x147 brun noir. Garder l'enceinte JBL Go 4 (bonus, 39,90 €) ? Prix ikea.fr des boîtes DRÖNA à vérifier.
 - Pothos : 4 dans la 3D (2 étagères du bureau, haut du portant, fenêtre) pour 3 dans la liste → en acheter un 4e (+12,99 €) ou en retirer un de la 3D ?
 - Nouvelle pièce : où sont l'interrupteur et les prises (quels murs) ? → nombre de multiprises (zone TV/Kallax : TV, barre de son, platine, enceintes, FADO = 5 prises, aucune multiprise prévue).
 - Murs en placo ou en béton ? → chevilles pour le support TV (65 kg) et les étagères.

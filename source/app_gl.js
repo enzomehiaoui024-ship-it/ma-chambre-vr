@@ -137,7 +137,7 @@ const cap=document.getElementById('cap'),capT=document.getElementById('capT'),ca
 function setMode(m){from=cur;mode=m;blendT=0;if(R.echoSet)R.echoSet(m);document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===m))}
 let auto=false,autoT=0;const KEYS=['cosy','jour','coucher','soir','gaming','fete','cine'];const autoB=document.getElementById('auto');function setAuto(on){auto=on;autoT=0;autoB.classList.toggle('on',on);autoB.textContent=on?'Arrêter le défilé':'Défilé de toutes les ambiances'}autoB.onclick=()=>{stopTour();setAuto(!auto);if(auto)setMode(KEYS[(KEYS.indexOf(mode)+1)%7])};
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{stopTour();setAuto(false);setMode(b.dataset.mode)});
-const VIEWS={ambi:[[35,140,359],[355,125,359]],fenetre:[[300,155,150],[160,120,430]],ens:[[560,500,780],[180,70,230]],lit:[[300,150,220],[60,60,368]],tv:[[200,135,340],[352,80,359]],vinyle:[[230,130,252],[350,72,238]],bureau:[[300,150,215],[262,92,30]],dessus:[[181,720,233],[180,0,230]],porte:[[270,150,330],[10,95,60]]};
+const VIEWS={ambi:[[35,140,359],[355,125,359]],fenetre:[[250,155,150],[160,120,430]],ens:[[560,500,780],[180,70,230]],lit:[[110,150,290],[290,55,90]],tv:[[130,150,200],[300,80,410]],vinyle:[[190,130,290],[345,50,290]],bureau:[[230,150,330],[30,95,375]],dessus:[[181,720,233],[180,0,230]],porte:[[270,150,300],[10,95,60]]};
 function flyTo(k){stopTour();const v=VIEWS[k];fly={t:0,p0:cam.position.clone(),q0:tgt.clone(),p1:new THREE.Vector3(...v[0]),q1:new THREE.Vector3(...v[1])}}
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>flyTo(b.dataset.view));
 const playB=document.getElementById('play');

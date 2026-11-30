@@ -442,3 +442,12 @@ Anciennes vues (pièce 3,60 × 3,60, gardées pour comparer ; la n° 6 montre le
 - Liste : banc, halteres, elastiques à 0 € (déjà payés) ; kallax2 49,99 € (même prix et lien que le Kallax des vinyles) ; drona ×2 4,99 € (prix ikea.com BE/NL/DE, ikea.fr à vérifier) ; enceinte JBL Go 4 39,90 € en bonus (Klarna/Amazon ~38-40 €, à vérifier). Total 3 058,42 → **3 158,29 €**.
 - Vues de contrôle : seules celles qui voient le centre ou le mur est changent ; aucune régression. Plan 3D sans erreur JS. VR : 0 erreur, 401 lots, ~163 k triangles.
 - Scores inchangés (demande d'Enzo) → **68,5/70**.
+
+## 2026-11-30 — Demande d'Enzo : plan 5 (armoire et bureau échangés), coin sport regroupé
+- 10 puis 5 schémas proposés ; Enzo choisit le 5 en échangeant l'armoire et le bureau. Le banc est pliant : rangé replié, il ne gêne pas hors séance.
+- `room.js` : nouveau bloc zone `p5` (coordonnées finales, ignoré par le masquage version C) : armoire RAKKESTAD 3 portes (x 0-55, z 110-227), Kallax 2x4 couché (x 321-360, z 215-362 : vinyles au nord, sport au sud, enceinte/shaker/gourde/serviette dessus), banc YOLEO replié debout (x 326-358, z 424-458), 2 haltères au sol (z 375 et 399).
+- Bloc « plan 5 » à la fin (après le masquage version C, qui utilise maintenant `CATALOG0` = boîtes de l'ancien plan) : déplacement par zone (rotation Y + translation dans un `Group`, lumières et cônes de spot recalculés) : lit (−90°, +631 x) tête au nord, chevet (−90°, +427 x), tapis berbère (−116, −213), bureau/chaise/poubelle (+90°, +645 z) contre le mur ouest, mur à sneakers (+41 z), sansevière près de la porte, monstera à côté du bureau, cadres recentrés sur le Kallax (+51 z), tour en (281, 0, 458) tournée de 180°. Commode + déco, ancien Kallax 77x77 et portant cachés ; lumière FADO éteinte.
+- `catalog.js` : `CATALOG0` (ancien plan, masquage) + `CATALOG` (plan 5, clics) ; `mesures.js` refait ; VR : BLOCK et point de départ (130, 190) ; vues du plan 3D (Lit, Coin sport, Kallax, Bureau, Porte, Fenêtre).
+- Liste : armoire 149 € (ikea.com DE, ikea.fr à vérifier), Kallax 77x147 brun noir 69,99 € (BE/NL, à vérifier), kallax2 supprimé (fusionné), commode, champi (FADO de la commode), portant → RETIRÉ ; mini-plan de la liste redessiné. Total 3 158,29 → **2 991,33 €**.
+- Vérifs : plan 3D sans erreur JS ; VR 0 erreur, 374 lots, ~129 k triangles ; passages lit ↔ armoire 149 cm, coin sport lit ↔ tour 184 cm, chaise ↔ Kallax 183 cm.
+- Scores inchangés (demande d'Enzo) → **68,5/70**. À refaire : la visite du plan 3D et les vidéos (caméras de l'ancien plan).

@@ -53,7 +53,7 @@ const arcDots=[...Array(26)].map(()=>{const m=new THREE.Mesh(new THREE.SphereGeo
 const ring=new THREE.Mesh(new THREE.CylinderGeometry(16,16,.5,28),new THREE.MeshBasicMaterial({color:0xA4AE6E,transparent:true,opacity:.65,depthWrite:false}));ring.visible=false;ring.renderOrder=12;sc.add(ring);
 const vigT=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');const gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(.36,'rgba(0,0,0,0)');gr.addColorStop(.72,'rgba(0,0,0,.9)');gr.addColorStop(1,'rgba(0,0,0,1)');g.fillStyle=gr;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();
 const vig=new THREE.Mesh(new THREE.PlaneGeometry(32,32),new THREE.MeshBasicMaterial({color:0xffffff,map:vigT,transparent:true,opacity:0,depthWrite:false}));vig.visible=false;vig.renderOrder=20;sc.add(vig);let vigA=0,vigOn=true,turnK=0;
-const tele={on:false,hit:null,ok:false};const BLOCK=[[0,205,265,433],[185,355,0,84],[314,360,293,425],[314,360,196,281],[98,188,0,80],[0,42,96,192],[0,40,218,272],[0,86,8,26],[106,234,150,198],[316,360,108,193]];window.__tele=tele;let seat=false,yBase=0,fpsS=72,fpsT=0;
+const tele={on:false,hit:null,ok:false};const BLOCK=[[200,360,0,204],[155,207,0,40],[0,84,291,460],[70,142,343,408],[0,60,106,231],[0,40,228,268],[316,360,211,366],[236,326,379,460],[321,360,416,460],[316,360,362,412],[78,142,404,460],[88,118,5,35],[0,86,8,26]];window.__tele=tele;let seat=false,yBase=0,fpsS=72,fpsT=0;
 window.__menuRef=()=>menu;const menu={open:false,hover:null,C:[0,0,0],N:[0,0,1],Rx:[1,0,0],btns:[]};
 (function(){const B=[];const names=['Nuit cosy','Jour','Coucher de soleil','Soir chaud','Gaming','Fête','Ciné Ambilight'];names.forEach((n,i)=>B.push({id:'m'+i,x:48+(i%2)*474,y:150+Math.floor(i/2)*100,w:454,h:84,t:n}));
  B.push({id:'auto',x:522,y:450,w:454,h:84,t:'Défilé auto'});B.push({id:'home',x:48,y:566,w:454,h:84,t:'Revenir au départ'});B.push({id:'seat',x:522,y:566,w:454,h:84,t:'Mode assis'});B.push({id:'close',x:48,y:672,w:454,h:84,t:'Fermer le menu'});B.push({id:'vig',x:522,y:672,w:454,h:84,t:'Confort : oui'});B.push({id:'mes',x:48,y:778,w:454,h:84,t:'Afficher les mesures'});B.push({id:'tvs',x:522,y:778,w:454,h:84,t:'TV : 65 pouces'});menu.btns=B})();
@@ -169,7 +169,7 @@ const T4=(x,y,z)=>new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1]),S4=k=>new 
 let yOff=0;const W2M=()=>m4mul(S4(.01),m4mul(Ry(-th),T4(-P.x,-yOff,-P.z))),M2W=()=>m4mul(T4(P.x,yOff,P.z),m4mul(Ry(th),S4(100)));
 const rot=(v)=>{const c=Math.cos(th),s=Math.sin(th);return[c*v[0]+s*v[2],v[1],-s*v[0]+c*v[2]]};
 const toRoom=p=>{const r=rot([p.x*100,p.y*100,p.z*100]);return[P.x+r[0],r[1]+yOff,P.z+r[2]]};
-function resetPos(){P.x=240;P.z=170;th=Math.atan2(120,-170)}
+function resetPos(){P.x=130;P.z=190;th=Math.atan2(150,120)}
 // ---------- XR ----------
 let session=null,ref=null;const prevB={left:[],right:[]};let snapLatch=false;
 async function enterVR(){try{session=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor']});

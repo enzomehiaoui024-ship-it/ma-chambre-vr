@@ -1,7 +1,7 @@
 // Zones cliquables du plan 3D : [x0,x1, y0,y1, z0,z1] en cm (repère de room.js, pièce 3,60 x 4,60 m) → articles de la liste d'achat.
 // Le premier id est l'article principal, les suivants s'affichent en « aussi ici ».
 // Quand un meuble bouge dans room.js, mets sa boîte à jour ici (tools/check_catalog.py vérifie les ids).
-window.CATALOG = [
+window.CATALOG0 = [
   // coin lit
   [[0, 199, 0, 46, 271, 427], ["lit", "boites", "led"]],
   [[0, 8, 46, 100, 271, 427], ["lit", "ledtete"]],
@@ -52,10 +52,10 @@ window.CATALOG = [
   [[100, 186, 0, 212, 0, 78], ["tour"]],
   [[110, 230, 0, 47, 152, 196], ["banc", "halteres"]],
   [[146, 214, 0, 22, 152, 196], ["halteres", "banc"]],
-  [[321, 360, 0, 77, 112, 189], ["kallax2", "drona", "halteres", "elastiques"]],
-  [[321, 360, 39, 74, 150, 189], ["drona", "kallax2"]],
-  [[321, 360, 3, 37, 150, 189], ["elastiques", "drona", "kallax2"]],
-  [[332, 340, 77, 86, 117, 128], ["enceinte", "kallax2"]],
+  [[321, 360, 0, 77, 112, 189], ["kallax", "drona", "halteres", "elastiques"]],
+  [[321, 360, 39, 74, 150, 189], ["drona", "kallax"]],
+  [[321, 360, 3, 37, 150, 189], ["elastiques", "drona", "kallax"]],
+  [[332, 340, 77, 86, 117, 128], ["enceinte", "kallax"]],
   // coin vinyles
   [[321, 360, 0, 77, 200, 277], ["kallax", "brosse"]],
   [[323, 358, 77, 90, 220, 258], ["platine"]],
@@ -83,4 +83,66 @@ window.CATALOG = [
   [[198, 254, 0, 112, 408, 460], ["monstera", "spots", "pots"]],
   // porte
   [[3, 83, 0, 205, 14, 22], ["pateres", "crochets"]]
+];
+// Plan 5 (30/11/2026) : lit au nord-est, bureau contre le mur ouest, armoire, Kallax 2x4, coin sport au sud-est.
+// CATALOG0 (au-dessus) = boîtes de l'ancien plan, servent seulement à cacher les articles retirés avant le déplacement.
+window.CATALOG = [
+  [[204, 360, 0, 46, 0, 199], ["lit", "boites", "led"]],
+  [[204, 360, 46, 100, 0, 8], ["lit", "ledtete"]],
+  [[181, 381, 0, 240, 0, 3.4], ["lattes2"]],
+  [[204, 360, 46, 62, 8, 199], ["housse", "couette", "matelas", "drap", "protege"]],
+  [[209, 353, 55, 92, 6, 55], ["oreillers", "coussins", "coussins2"]],
+  [[206, 358, 48, 64, 155, 196], ["plaid"]],
+  [[198, 366, 110, 184, 0, 7], ["cadres2", "posters"]],
+  [[159, 204, 0, 59, 0, 36], ["chevet", "multi"]],
+  [[167, 196, 59, 88, 4, 32], ["lchevet", "ampoules"]],
+  [[159, 173, 59, 69, 7, 23], ["echo", "prises"]],
+  [[0, 36, 0, 92, 232, 264], ["boitesneak"]],
+  [[0, 26, 118, 200, 230, 291], ["sneakers", "ledsneak"]],
+  [[0, 80, 71, 75.5, 295, 455], ["bureau", "ledbureau", "cables"]],
+  [[34, 46, 0, 71, 448, 455], ["bureau", "cables"]],
+  [[34, 46, 0, 71, 295, 302], ["bureau", "cables"]],
+  [[2, 78, 0, 4, 447, 455], ["bureau"]],
+  [[2, 78, 0, 4, 295, 303], ["bureau"]],
+  [[8, 21, 95, 139, 321, 393], ["ecran", "ledecran"]],
+  [[9, 19, 137, 141, 331, 383], ["lightbar"]],
+  [[5, 33, 75.5, 117, 435, 451], ["ps5", "psvr2"]],
+  [[40, 72, 75.5, 107, 414, 436], ["psvr2", "supvr"]],
+  [[24, 34, 75.5, 91, 399, 416], ["stationvr", "psvr2"]],
+  [[2, 18, 62, 71, 379, 449], ["rangecable", "psvr2"]],
+  [[0, 6, 75.5, 80, 416, 437], ["aimants", "psvr2"]],
+  [[0, 9, 71, 104, 323, 331], ["bras", "cables"]],
+  [[0, 3, 75, 192, 357, 417], ["lattes", "ledecran"]],
+  [[34, 74, 75, 79.5, 325, 415], ["periph"]],
+  [[5, 23, 75, 110, 398, 418], ["lbureau", "ampe14", "prises"]],
+  [[33, 47, 46, 74, 287, 301], ["casque"]],
+  [[0, 24, 189, 196, 374, 431], ["etbureau", "ledbureau", "prise5"]],
+  [[0, 24, 167, 174, 306, 363], ["etbureau", "ledbureau", "prise5"]],
+  [[5, 17, 196, 205, 377, 403], ["succulentes", "etbureau"]],
+  [[5, 17, 174, 183, 317, 345], ["succulentes", "etbureau"]],
+  [[4, 22, 160, 206, 415, 430], ["pothos", "etbureau"]],
+  [[4, 24, 140, 184, 303, 321], ["pothos", "etbureau"]],
+  [[76, 134, 0, 75, 347, 403], ["chaise2"]],
+  [[120, 138, 75, 124, 351, 399], ["chaise2"]],
+  [[40, 76, 0, 50, 413, 449], ["linge"]],
+  [[33, 57, 0, 27, 303, 327], ["poubelle"]],
+  [[328, 355, 77, 103, 201, 218], ["enceintes"]],
+  [[328, 355, 77, 103, 259, 276], ["enceintes"]],
+  [[356, 360, 108, 198, 253, 323], ["cadres", "posters"]],
+  [[350, 358, 104, 190, 286, 432], ["tv", "support", "ledtv"]],
+  [[84, 204, 0, 2, 45, 215], ["tapis"]],
+  [[156, 204, 176, 228, 206, 254], ["suspension", "ampcouleur"]],
+  [[60, 300, 0, 240, 440, 458], ["rideaux", "tringle"]],
+  [[138, 163, 88, 114, 446, 474], ["pothos", "pots"]],
+  [[89, 119, 0, 95, 6, 36], ["ficus", "spots", "pots"]],
+  [[82, 138, 0, 112, 408, 460], ["monstera", "spots", "pots"]],
+  [[3, 83, 0, 205, 14, 22], ["pateres", "crochets"]],
+  [[0, 55, 0, 176, 110, 227], ["armoire", "cintres"]],
+  [[321, 360, 0, 77, 215, 289], ["kallax"]],
+  [[321, 360, 39, 77, 289, 362], ["drona", "kallax"]],
+  [[321, 360, 0, 39, 289, 362], ["elastiques", "halteres", "drona", "kallax"]],
+  [[332, 340, 77, 86, 291, 303], ["enceinte", "kallax"]],
+  [[240, 322, 0, 212, 383, 460], ["tour"]],
+  [[324, 360, 0, 120, 422, 460], ["banc"]],
+  [[318, 360, 0, 22, 362, 412], ["halteres"]]
 ];
