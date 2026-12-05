@@ -567,3 +567,7 @@ Anciennes vues (pièce 3,60 × 3,60, gardées pour comparer ; la n° 6 montre le
 - Option setup : `R.setup` lu dans localStorage `setup2` (« ps5 » par défaut / « pc ») au chargement ; bouton « 🖥️ Setup » dans le plan 3D et dans le menu VR (ancien bouton taille TV) → recharge la page. Setup PC (photo d'Enzo) : panneaux PVC 3D blancs derrière le bureau, 2e écran 27" QHD au-dessus de l'OLED (couleur liée à l'écran principal), grande étagère blanche + casque accroché, tour Fractal North sur étagère chêne contre le mur est (x 315-360, z 86-134, y 73-120) avec vitre et lueur `pc`. PS5, petites étagères, pan de lattes et petite plante cachés en mode PC.
 - Liste : 13e champ `d[12]` = « pc » / « ps5 » ; boutons « Setup PS5 / Setup PC 2028 » (même clé localStorage) ; total et cartes filtrés. Composants PC = projection 2028 hypothétique d'Enzo (prix non vérifiés, notés comme tels).
 - Totaux : setup PS5 **4 523,72 €**, setup PC **7 264,66 €**. VR 0 erreur (302 lots, 77 k triangles).
+
+## 2026-12-05 — Demande d'Enzo : setup PC = seulement la disposition des écrans
+- Setup PC simplifié : panneaux 3D, grande étagère + casque, étagère bois de la tour retirés (3D + liste) ; le bureau garde sa déco (étagère de droite remontée de 30 cm au-dessus du 2e écran). Ajout de l'écran vertical 27" à gauche (tourné vers la chaise, sur son bras `bras3`) ; `ecran2` passe à 2 écrans. Tour Fractal North au sol sous le bureau à droite, façade bois vers la chambre.
+- Totaux : PS5 4 523,72 € ; PC **7 354,70 €**. VR 0 erreur.

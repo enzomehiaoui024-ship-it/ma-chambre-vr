@@ -852,6 +852,7 @@ if(R.setTvSize)R.setTvSize(R.tvSize);
  // setup du bureau (05/12/2026) : « ps5 » (de base) ou « pc » (setup PC 2028 façon photo d'Enzo), choisi par le bouton Setup (localStorage setup2, la page se recharge)
  R.setup=(()=>{try{return (typeof localStorage!=='undefined'&&localStorage.getItem('setup2'))||'ps5'}catch(e){return 'ps5'}})();
  const ps5M=pick(['bur'],c=>c[0]>194&&c[0]<226&&c[2]<40&&c[1]>70&&c[1]<125);move(ps5M,0,10,0);// la PS5 (cachée en setup PC)
+ const deskHiR=move(pick(['bur','pb'],c=>c[1]>165&&c[0]>280),0,10,0);// étagère de droite (remontée de 30 cm en setup PC, au-dessus du 2e écran)
  const deskHi=pick(['bur','pb'],c=>c[1]>165);move(deskHi,0,10,0);// 2 petites étagères + déco au-dessus des écrans (remplacées en setup PC)
  pick(['bur'],c=>c[0]>230&&c[0]<241&&c[2]>11&&c[2]<23&&c[1]>76&&c[1]<95).forEach(hideAll);// petite plante du bureau (plus de plantes)
  const deskLat=pick(['bur'],c=>c[2]<3&&c[0]>226&&c[0]<290&&c[1]>120&&c[1]<145);move(deskLat,0,10,0);// pan de lattes derrière l'écran (remplacé par les panneaux 3D en setup PC)
@@ -967,37 +968,27 @@ if(R.setTvSize)R.setTvSize(R.tvSize);
    live(R.L.ns,'intensity');if(R.L.ns){R.L.ns.position.set(345,115,366);if(R.L.ns.userData)R.L.ns.userData.spot=null}}
   // ruban LED Tapo derrière la tête de lit : halo sur le mur ; lumière = « head », halo = headLed
   {R.G.headLed=[mkGlow(150,70,359.3,112,366,-Math.PI/2)];strip(352,353,107.6,108.4,296,436,'headLed');live(R.L.head,'intensity');if(R.L.head){R.L.head.position.set(350,112,366);if(R.L.head.userData)R.L.head.userData.spot=null}}}
- // ---------- setup PC 2028 (façon photo d'Enzo) : panneaux 3D blancs, 2 écrans l'un au-dessus de l'autre, grande étagère blanche + casque, tour sur étagère bois ----------
- if(R.setup==='pc'){ps5M.concat(deskHi,deskLat).forEach(hideAll);
-  const wh=M(0xF4F3EF,{roughness:.45}),blk=M(0x151515,{roughness:.45,metalness:.4});
-  // panneaux muraux PVC 3D 50 x 50 (motif diamant) sur le mur du bureau : x 200-358, y 76-196
-  {const tile=T(256,256,(g,w,h)=>{const P=[[0,0],[w/2,h/2],[w,0],[w,h],[0,h]];const tri=(a,b,c,l)=>{g.fillStyle=`rgb(${l},${l},${l-4})`;g.beginPath();g.moveTo(...a);g.lineTo(...b);g.lineTo(...c);g.fill()};
-    const c=[w/2,h/2];tri([0,0],c,[w,0],246);tri([w,0],c,[w,h],222);tri([w,h],c,[0,h],205);tri([0,h],c,[0,0],236);
-    const q=[w/4,h/4];tri([0,0],q,[w/2,0],252);tri([0,0],q,[0,h/2],230)},3.16,2.4);
-   B(200,358,76,196,0,1.4,M(0xffffff,{map:tile,roughness:.7}))}
-  // grande étagère blanche 140 x 25 à 1,95 m + crochet et casque noir dessous + 2 objets noirs dessus
-  {RB(210,355,195,198,0,25,.6,wh,null,2);const hx=345;RB(hx-4,hx+4,192,195,8,16,.6,blk,null,1);tb([[hx,192,12],[hx,186,12],[hx,184,16]],.6,blk);
-   tb([[hx-9,170,12],[hx-10,180,12],[hx-6,187,12],[hx,189,12],[hx+6,187,12],[hx+10,180,12],[hx+9,170,12]],1.3,blk);
-   [hx-10.5,hx+10.5].forEach(x=>RB(x-2.5,x+2.5,161,175,6,18,2.4,blk,null,2));
-   RB(222,244,198,208,4,20,.8,M(0x1c1c1c,{roughness:.6}),null,1);RB(300,312,198,214,6,18,.8,M(0x262626,{roughness:.5}),null,1)}
-  // 2e écran 27" QHD (61,4 x 36,8 cm) au-dessus de l'OLED, légèrement penché vers l'avant, sur le 2e bras (mât rallongé)
-  {const g=Grp(298,155.5,15,0);g.rotation.x=.12;RB(-30.7,30.7,-18.4,18.4,-1.6,0,.5,blk,g,2);
-   const scr=T(512,300,(c,w,h)=>{const gr=c.createLinearGradient(0,0,w,h);gr.addColorStop(0,'#1a1430');gr.addColorStop(1,'#3a1d12');c.fillStyle=gr;c.fillRect(0,0,w,h);
-    [[.3,.5,'rgba(255,150,60,.55)',120],[.72,.42,'rgba(120,90,255,.45)',110]].forEach(([x,y,col,r])=>{const rg=c.createRadialGradient(w*x,h*y,4,w*x,h*y,r);rg.addColorStop(0,col);rg.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=rg;c.fillRect(0,0,w,h)});
-    c.fillStyle='rgba(255,255,255,.12)';c.fillRect(0,h-22,w,22)},1,1);
-   const sm2=MB(0xe6e6e6,{map:scr});if(R.screens.mon&&R.screens.mon.material)sm2.color=R.screens.mon.material.color;noShadow(P(60.2,35.6,sm2,0,0,.08,0,0,g));RB(-6,6,-6,6,-4,-1.6,.5,blk,g,2)}
+ // ---------- setup PC 2028 : même disposition d'écrans que la photo d'Enzo (écran vertical à gauche, OLED au centre, 2e écran au-dessus) ; le reste du bureau ne change pas ----------
+ if(R.setup==='pc'){ps5M.forEach(hideAll);if(deskHiR)deskHiR.position.y+=30;
+  const blk=M(0x151515,{roughness:.45,metalness:.4});
+  const scrT=(seed,a,b)=>T(512,300,(c,w,h)=>{let s=seed;const rr=()=>(s=(s*16807)%2147483647)/2147483647;const gr=c.createLinearGradient(0,0,w,h);gr.addColorStop(0,a);gr.addColorStop(1,b);c.fillStyle=gr;c.fillRect(0,0,w,h);
+    for(let i=0;i<3;i++){const x=rr()*w,y=rr()*h,r=80+rr()*90;const rg=c.createRadialGradient(x,y,4,x,y,r);rg.addColorStop(0,i%2?'rgba(120,90,255,.45)':'rgba(255,150,60,.55)');rg.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=rg;c.fillRect(0,0,w,h)}
+    c.fillStyle='rgba(255,255,255,.12)';c.fillRect(0,h-20,w,20)},1,1);
+  const mon=(g,w,h,tex)=>{RB(-w/2,w/2,-h/2,h/2,-1.6,0,.5,blk,g,2);const m=MB(0xe6e6e6,{map:tex});if(R.screens.mon&&R.screens.mon.material)m.color=R.screens.mon.material.color;noShadow(P(w-1.2,h-1.2,m,0,0,.08,0,0,g));RB(-6,6,-6,6,-4,-1.6,.5,blk,g,2)};
+  // 2e écran 27" QHD (61,4 x 36,8 cm) au-dessus de l'OLED, penché vers l'avant, sur le 2e bras (mât rallongé)
+  {const g=Grp(298,155.5,15,0);g.rotation.x=.12;mon(g,61.4,36.8,scrT(7,'#1a1430','#3a1d12'))}
   Cy(338,4,100,160,1.6,blk,1.6,14);tb([[338,158,4],[330,158,6],[312,156,10],[300,155.5,11]],1.4,blk);
-  // tour Fractal North (21,5 x 46,9 x 44,7 cm) sur une étagère chêne 60 x 40 contre le mur de droite, à côté du bureau (x 316-360, z 86-134)
-  {const oak=M(0xC8A57A,{roughness:.6}),wal=M(0x4a3324,{roughness:.55}),glass=M(0x0b0c0e,{roughness:.05,metalness:.3,transparent:true,opacity:.55});
-   RB(320,360,70,73,86,134,.5,oak,null,2);[92,128].forEach(z=>{RB(357,360,50,70,z-1.5,z+1.5,.4,blk,null,1);tb([[358,52,z],[332,70,z]],.9,blk)});
-   const X0=315,X1=359.7,Y0=73,Y1=120,Z0=98,Z1=119.5;RB(X0+1,X1,Y0+1,Y1,Z0,Z1,1,M(0x1a1a1b,{roughness:.5,metalness:.4}),null,2);
-   for(let z=Z0+1.5;z<Z1-1.2;z+=1.6)B(X0,X0+1.2,Y0+3,Y1-3,z,z+1,wal);// façade lattes noyer
-   [[X0+3,Y0],[X1-3,Y0]].forEach(([x])=>[Z0+3,Z1-3].forEach(z=>Cy(x,z,Y0,Y0+1,1.2,blk,1.2,8)));
-   B(X0+3,X1-3,Y0+3,Y1-3,Z1,Z1+.3,glass);// vitre côté sud
-   RB(X0+8,X1-6,Y0+16,Y0+21,Z0+4,Z1-1.5,.6,M(0x2b2b2d,{metalness:.5,roughness:.4}),null,1);// carte graphique
-   RB(X1-18,X1-6,Y0+26,Y0+38,Z0+5,Z0+12,.6,M(0x111111,{metalness:.4}),null,1);// AIO / carte mère
-   R.G.pc=[noShadow(P(40,40,glow(0x000000,1),X0+22,Y0+24,Z1-.6,0,0)),noShadow(P(44,30,glow(0x000000,1),X0+22,Y0+1.5,Z0+10,0,-Math.PI/2))];
-   if(R.L.pc){R.L.pc.position.set(X0+22,Y0+24,Z1+6);if(R.L.pc.userData)R.L.pc.userData.spot=null}}}
+  // écran vertical 27" QHD (36,8 x 61,4 cm) à gauche, tourné vers la chaise, sur son bras (pince à l'arrière gauche du bureau)
+  {const g=Grp(221,113,24,.42);mon(g,36.8,61.4,scrT(23,'#0f1a2c','#2a1430'));
+   RB(209,217,71,77,0,8,.6,blk,null,1);Cy(213,4,77,104,1.6,blk,1.6,14);tb([[213,102,4],[216,104,12],[219,108,19]],1.4,blk)}
+  // tour Fractal North (21,5 x 46,9 x 44,7 cm) au sol sous le bureau, à droite, façade en lattes noyer vers la chambre
+  {const wal=M(0x4a3324,{roughness:.55}),glass=M(0x0b0c0e,{roughness:.05,metalness:.3,transparent:true,opacity:.55});
+   const X0=328,X1=349.5,Y0=1,Y1=48,Z0=18,Z1=62.7;RB(X0,X1,Y0+1,Y1,Z0,Z1-1,1,M(0x1a1a1b,{roughness:.5,metalness:.4}),null,2);
+   for(let x=X0+1.5;x<X1-1.2;x+=1.6)B(x,x+1,Y0+3,Y1-3,Z1-1.2,Z1,wal);// façade lattes noyer
+   [X0+3,X1-3].forEach(x=>[Z0+3,Z1-4].forEach(z=>Cy(x,z,0,Y0+1,1.2,blk,1.2,8)));
+   B(X0-.3,X0,Y0+3,Y1-3,Z0+3,Z1-4,glass);// vitre côté gauche
+   R.G.pc=[noShadow(P(38,40,glow(0x000000,1),X0-.6,Y0+24,Z0+21,-Math.PI/2,0))];
+   if(R.L.pc){R.L.pc.position.set(X0-8,Y0+24,Z0+22);if(R.L.pc.userData)R.L.pc.userData.spot=null}}}
  // fiches cliquables : seulement celles du setup choisi (articles marqués « pc » ou « ps5 » dans la liste)
  {const W=typeof window!=='undefined'?window:null;if(W&&W.CATALOG&&W.ITEMS){const tag={};W.ITEMS.forEach(d=>{if(d[12])tag[d[0]]=d[12]});W.CATALOG=W.CATALOG.filter(c=>!tag[c[1][0]]||tag[c[1][0]]===R.setup)}}
  R.plan=6}
