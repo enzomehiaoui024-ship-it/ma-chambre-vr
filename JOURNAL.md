@@ -524,3 +524,6 @@ Anciennes vues (pièce 3,60 × 3,60, gardées pour comparer ; la n° 6 montre le
 ## 2026-12-05 — Demande d'Enzo : écran 27" OLED
 - AOC AG326UD 32" 4K (643,75 €) → ASUS ROG Strix XG27AQDMES 26,5" OLED QHD 240 Hz, dès 399 € (leDénicheur). 3D : écran 60,5 x 35,8 cm (centre y 114), barre lumineuse raccourcie ; boîte cliquable mise à jour. Un vrai 24" OLED n'existe presque pas (ASUS XG259QWPG 24,5" à 729,99 €).
 - Total 3 473,96 → **3 229,21 €**. VR 0 erreur, 325 lots.
+
+## 2026-12-05 — Demande d'Enzo : chaise moins chère
+- `chaise2` : IKEA MARKUS 199 € → IKEA FLINTAN avec accoudoirs noir 89,99 € (prix BE ; DE 69 € ; ikea.fr à vérifier). 3D : modèle MARKUS gardé pour l'instant (forme proche : dossier maille noir) → à remodéliser (FLINTAN sans appui-tête).

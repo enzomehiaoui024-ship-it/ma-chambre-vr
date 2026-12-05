@@ -44,3 +44,4 @@
 - Chargeur : Enzo a un iPhone 14 (Qi2 15 W depuis iOS 17.2). Proposé : Belkin BoostCharge Pro Qi2 15 W noir + adaptateur 20 W, 59,95 € LDLC → attendre son accord avant panier/3D.
 - Offre carte mère + watercooling offert valable jusqu'au 30/11 : commander avant ?
 - Emplacement des étagères à pochettes MOSSLANDA, des supports vinyles muraux et du « Now Playing ».
+- Chaise FLINTAN à modéliser (dossier maille plus bas, sans appui-tête, accoudoirs fixes) à la place de la MARKUS.
