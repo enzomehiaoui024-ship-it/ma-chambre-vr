@@ -3,6 +3,15 @@
 window.SESSIONS = [
   {
     date: "2026-12-05",
+    titre: "Demande d'Enzo — lit tout noir",
+    avant: 69, apres: 69,
+    scores: { meubles: [10, 10], eclairage: [10, 10], coherence: [10, 10], liste: [9.75, 9.75], vr: [9.5, 9.5], plan: [10, 10], video: [9.75, 9.75] },
+    changements: ["Lit coffre TINO noir (simili cuir, tête de lit matelassée, pieds chromés)", "Housse de couette, draps-housses et taies noirs", "Total 4 670,10 → 4 513,19 €"],
+    images: [["lit_noir", "Lit beige → lit noir"]],
+    ensuite: "Plaid crème ou noir ? Il reste environ 240 € sur les 500 €"
+  },
+  {
+    date: "2026-12-05",
     titre: "Demande d'Enzo — retour à un vrai lit : lit coffre Tina 140 x 190",
     avant: 69, apres: 69,
     scores: { meubles: [10, 10], eclairage: [10, 10], coherence: [10, 10], liste: [9.75, 9.75], vr: [9.5, 9.5], plan: [10, 10], video: [9.75, 9.75] },

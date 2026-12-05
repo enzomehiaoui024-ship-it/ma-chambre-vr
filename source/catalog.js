@@ -133,7 +133,7 @@ window.CATALOG = [
   [[324, 360, 0, 120, 198, 236], ["banc"]],
   [[318, 360, 0, 22, 147, 197], ["halteres"]],
   [[32, 66, 120, 200, 188, 224], ["pothos2", "potschill"]],
-  [[155, 360, 0, 90, 291, 441], ["lit", "matelas", "drap", "couette", "housse", "protege", "oreillers"]],
+  [[153, 360, 0, 108, 292, 440], ["lit", "matelas", "drap", "couette", "housse", "taies", "protege", "oreillers"]],
   [[26, 40, 38, 47, 319, 417], ["bar6"]],
   [[44, 87, 0, 40, 416, 439], ["bar6"]],
   [[104, 174, 176, 234, 0, 64], ["traction"]],

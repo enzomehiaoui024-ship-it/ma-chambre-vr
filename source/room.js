@@ -872,18 +872,18 @@ if(R.setTvSize)R.setTvSize(R.tvSize);
  move(pick(['p5'],c=>c[0]>=318&&c[2]>=420),0,0,-224);
  ZN='p6';
  const V6=(x,y,z)=>new THREE.Vector3(x,y,z),tb=(pts,r,m)=>{const cv={getPoint:t=>{const n=pts.length-1,f=Math.min(n-1e-6,t*n),i=Math.floor(f),u=f-i,a=pts[i],b=pts[i+1];return V6(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u)}};return add(new THREE.Mesh(new THREE.TubeGeometry(cv,8*(pts.length-1),r,10),m))};
- // lit coffre Tina 140 x 190 tissu bouclé beige (205 x 150 x 88 cm, cadre 28 cm sur petits pieds, tête de lit 86 cm) — choisi le 05/12/2026 à la place du canapé-lit
- // tête contre le mur est (x 155-360, z 291-441), pied vers la TV ; matelas VALEVÅG 24 cm ; couette beige, 2 oreillers, plaid crème au pied
- {const X0=155,X1=360,Z0=291,Z1=441;let sb=11;const rb=()=>(sb=(sb*16807)%2147483647)/2147483647;
-  const bT=T(128,128,(g,w,h)=>{g.fillStyle='#DCD0BA';g.fillRect(0,0,w,h);for(let i=0;i<1400;i++){g.fillStyle=rb()<.5?'rgba(170,152,124,.35)':'rgba(250,244,232,.5)';g.beginPath();g.arc(rb()*w,rb()*h,.8+rb()*1.4,0,7);g.fill()}},4,4);
-  const fab=M(0xffffff,{map:bT,roughness:1}),ft=M(0x161515,{roughness:.5}),mat=M(0xF2EFE8,{roughness:.9}),duv=M(0xE3D6BF,{roughness:1}),sht=M(0xEFE7D8,{roughness:1});
-  [[X0+8,Z0+8],[X0+8,Z1-8],[X1-15,Z0+8],[X1-15,Z1-8],[X0+100,Z0+8],[X0+100,Z1-8]].forEach(([x,z])=>Cy(x,z,0,4,2,ft,1.4,10));// pieds
-  RB(X0,X1-6.5,4,32,Z0,Z1,2.5,fab,null,2);// cadre coffre habillé de bouclé
-  RB(X1-6.5,X1,2,90,Z0,Z1,3,fab,null,3);// tête de lit
-  RB(X0+4,X1-8,30,54,Z0+4,Z1-4,4,mat,null,3);// matelas VALEVÅG 24 cm
-  RB(X0+2,X1-62,50,58,Z0+1,Z1-1,4,duv,null,3);RB(X0+1,X0+4,38,56,Z0+1,Z1-1,2,duv,null,1);// couette (retombe au pied)
-  RB(X1-66,X1-56,52,59,Z0+2,Z1-2,3,sht,null,2);// revers du drap / couette
-  [[Z0+38],[Z1-38]].forEach(([z])=>RB(X1-48,X1-12,54,68,z-31,z+31,6,M(0xF6F1E8,{roughness:1}),null,3));// 2 oreillers 65 x 65 (vus de profil)
+ // lit coffre TINO noir 140 x 190 (simili cuir, 207 x 148 cm, tête de lit matelassée ≈ 103 cm, pieds chromés 5 cm, coffre 28 cm) — « je veux tout noir » (05/12/2026)
+ // tête contre le mur est (x 153-360, z 292-440), pied vers la TV ; matelas VALEVÅG 24 cm ; drap-housse, housse de couette et oreillers noirs ; plaid crème au pied (contraste)
+ {const X0=153,X1=360,Z0=292,Z1=440;
+  const pu=M(0x121212,{roughness:.42,metalness:.05}),chr=M(0xc9ccd0,{roughness:.2,metalness:.9}),mat=M(0x1e1e20,{roughness:1}),
+   duv=M(0x161617,{roughness:1}),sht=M(0x202022,{roughness:1}),pil=M(0x1d1d1f,{roughness:1}),sew=M(0x050505,{roughness:.6});
+  [[X0+8,Z0+8],[X0+8,Z1-8],[X1-16,Z0+8],[X1-16,Z1-8],[X0+100,Z0+8],[X0+100,Z1-8]].forEach(([x,z])=>RB(x-5.7,x+5.7,0,5,z-5.7,z+5.7,1,chr,null,1));// pieds chromés
+  RB(X0,X1-8,5,33,Z0,Z1,2,pu,null,2);// cadre coffre simili cuir noir
+  RB(X1-8,X1,0,108,Z0,Z1,3,pu,null,3);[0,1,2,3,4,5].forEach(i=>{const z=Z0+12+i*24.8;B(X1-8.2,X1-7.9,40,104,z-.4,z+.4,sew)});// tête de lit matelassée (coutures)
+  RB(X0+4,X1-10,31,55,Z0+4,Z1-4,4,mat,null,3);// matelas VALEVÅG 24 cm (sous son drap-housse noir)
+  RB(X0+2,X1-64,51,59,Z0+1,Z1-1,4,duv,null,3);RB(X0+1,X0+4,38,57,Z0+1,Z1-1,2,duv,null,1);// couette dans sa housse noire (retombe au pied)
+  RB(X1-68,X1-58,53,60,Z0+2,Z1-2,3,sht,null,2);// revers
+  [[Z0+38],[Z1-38]].forEach(([z])=>RB(X1-50,X1-14,55,69,z-31,z+31,6,pil,null,3));// 2 oreillers dans des taies noires
   R.bed6=[X0,X1,Z0,Z1]}
  // coin cinéma (05/12/2026) : TV TCL 75C6K Pro (75", 167 x 96 cm) sur le Kallax, écran vers l'est (canapé à 2,4 m).
  // On reprend le groupe R.tvGrp (écran, Ambilight Govee, lumières tv/tvs) : tourné d'un demi-tour, posé sur ses pieds, sans support mural.
@@ -916,7 +916,7 @@ if(R.setTvSize)R.setTvSize(R.tvSize);
  // ruban LED Tapo L920-5 sous le lit (cadre) (05/12/2026) : la ligne lumineuse sous le socle + le halo au sol ; couleur = s.G.bedLed des ambiances
  {[].concat(R.G.bedLed||[]).forEach(hideAll);
   const gb=noShadow(P(230,175,glow(0x000000,1),255,.6,366,0,-Math.PI/2));gb.material.map=softT;R.G.bedLed=[gb];
-  strip(156,157,2.8,3.6,296,436,'bedLed');strip(158,350,2.8,3.6,292.5,293.5,'bedLed');strip(158,350,2.8,3.6,438.5,439.5,'bedLed')}
+  strip(154,155,4,4.8,297,435,'bedLed');strip(156,350,4,4.8,293,294,'bedLed');strip(156,350,4,4.8,438,439,'bedLed')}
  // Echo Show 5 (3e gén.) remis sur le chevet MALM (05/12/2026), contre le mur est, écran tourné vers l'oreiller : réveil + boutons des ambiances
  if(R.echoScreen){const g=R.echoScreen.parent;if(g.parent)g.parent.remove(g);sc.add(g);g.position.set(351,55,281);g.rotation.x=0;g.rotation.y=-1.13;g.rotation.z=0;
   (function sh(o){if(o.isMesh){o.visible=true;o.userData.removed=false}(o.children||[]).forEach(sh)})(g)}
@@ -928,8 +928,8 @@ if(R.setTvSize)R.setTvSize(R.tvSize);
  // plaid crème plié sur le canapé, coussins beige / noir / crème ; table de chevet MALM 2 tiroirs brun noir à la tête du lit (côté nord, contre le mur est)
  // avec la lampe champignon blanche ; panier BRANÄS (couette + oreiller la journée) juste à côté, pour tout ranger en 1 minute le matin
  {const crm=M(0xEDE5D3,{roughness:1}),blk=M(0x1c1a19,{roughness:.95}),bei=M(0xC9B79A,{roughness:.95});
-  RB(168,212,58,61,293,439,1.5,crm,null,2);RB(156,159.5,36,61,300,430,1.5,crm,null,2);// plaid crème en travers au pied du lit + pan qui retombe
-  [[330,bei,-.35],[366,blk,-.3],[402,crm,-.35]].forEach(([z,m,r])=>{const c=RB(-6,6,-20,20,-21,21,6,m,null,3);c.position.set(330,74,z);c.rotation.z=r});// coussins devant les oreillers
+  RB(166,210,59,62,294,438,1.5,crm,null,2);RB(154,157.5,37,62,300,430,1.5,crm,null,2);// plaid crème en travers au pied du lit + pan qui retombe
+  [[330,blk,-.35],[366,bei,-.3],[402,blk,-.35]].forEach(([z,m,r])=>{const c=RB(-6,6,-20,20,-21,21,6,m,null,3);c.position.set(327,76,z);c.rotation.z=r});// coussins devant les oreillers
   // MALM 2 tiroirs brun noir (40 x 48 x 55) : x 312-360, z 250-290, tiroirs vers l'ouest
   const bnm=bnV;RB(312,360,0,55,250,290,.6,bnm,null,2);[[3,26],[28,52]].forEach(([a,b])=>{RB(311.2,312.4,a,b,251,289,.4,bnm,null,1);B(311,311.2,a+1,b-1,251.5,288.5,M(0x0e0c0b))});
   // lampe champignon blanche en verre (Ø 15, h 18,5) + téléphone + verre d'eau sur le chevet

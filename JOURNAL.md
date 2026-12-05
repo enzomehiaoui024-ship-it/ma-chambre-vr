@@ -556,3 +556,7 @@ Anciennes vues (pièce 3,60 × 3,60, gardées pour comparer ; la n° 6 montre le
 - Canapé-lit EVEIL (REMPLACÉ) et panier BRANÄS (ENLEVÉ) → **lit coffre Tina 140x190** tissu beige, tête de lit 86 cm, sommier relevable inclus (469,99 €, vente-unique, prix vu en gris) + **matelas IKEA VALEVÅG** 24 cm remis (249 €). 3D : x 155-360, z 291-441, tête contre le mur est ; couette, 2 oreillers, 3 coussins, plaid en travers au pied ; LED Tapo déplacée sous le cadre ; tapis de descente x 165-315 ; vue « POV lit » (oreiller → TV, 3,3 m).
 - Notes de la liste mises à jour (plaid, chevet, coussin de lecture, appliques, descente, TV).
 - Total 4 551,09 → **4 670,10 €** (+119,01 €). Sur les 500 € : 416,72 € utilisés, reste ≈ 83 €. VR 0 erreur.
+
+## 2026-12-05 — Demande d'Enzo : lit tout noir
+- Lit coffre Tina beige → **lit coffre TINO noir** simili cuir (207 x 148, tête matelassée ~103 cm, pieds chromés 5 cm), 299 € Auchan. Housse de couette → Lina 220x240 noire 28,99 € ; draps-housses → Lina 140x190 noirs 2 x 14,99 € ; nouvelles taies noires 65x65 (≈ 9,99 €, à vérifier). 3D : cadre, tête de lit avec coutures, drap, couette et oreillers noirs ; plaid crème gardé au pied pour le contraste.
+- Total 4 670,10 → **4 513,19 €** (-156,91 €). Reste ≈ 240 € sur les 500 €. VR 0 erreur.
