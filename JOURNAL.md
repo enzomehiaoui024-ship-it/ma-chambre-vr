@@ -516,3 +516,7 @@ Anciennes vues (pièce 3,60 × 3,60, gardées pour comparer ; la n° 6 montre le
 
 ## 2026-12-05 — Demande d'Enzo : tapis descente de lit
 - Tapis à poils longs beige 80 x 150 (x 110-260, z 214-294) le long du côté nord du canapé-lit ouvert ; texture poils générée. Liste : `descente` Ayyildiz 50,90 € (cdiscount.com) ; alternative IKEA VINDEBÄK à vérifier. VR 0 erreur, 348 lots.
+
+## 2026-12-05 — Demande d'Enzo : plus de plantes
+- 3D : monstera, sansevière (+ spot, lumière `spot` à 0), ZZ du bureau, pothos de l'armoire, table GLADOM + pothos sous la fenêtre retirés. Liste : monstera, ficus (sansevière), pothos2, potschill, pots, spots, gladom → L « ENLEVÉ le 05/12/2026 ». Catalogue et zones VR mis à jour.
+- Total 3 651,44 → **3 473,96 €** (coin chill 1 439,12 €, setup gaming 982,59 €, bureau 275,15 €, pratique 258,92 €, murs 213,92 €, sport 169,86 €, centre 78,43 €, lit 55,97 €).

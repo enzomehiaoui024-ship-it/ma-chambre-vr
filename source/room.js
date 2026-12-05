@@ -848,11 +848,13 @@ if(R.setTvSize)R.setTvSize(R.tvSize);
  pick(['lit'],()=>true).forEach(hideAll);// plan 6 : le lit MALM est remplacé par le canapé-lit
  ['bed','head','ns','candle2'].forEach(n=>{const l=R.L[n];if(l)Object.defineProperty(l,'intensity',{get:()=>0,set:()=>{},configurable:true})});
  // bureau, chaise, panier, poubelle : contre le mur ouest (x 0-80, z 295-455), écran contre le mur
+ pick(['bur','pb'],c=>c[0]>330&&c[0]<342&&c[2]>58&&c[2]<70&&c[1]>74).forEach(hideAll);// plan 6 : plus de plantes (ZZ du bureau)
  move(pick(['bur','pb'],()=>true),0,-70,0);['desk','deskLed','shelf','mon','pc'].forEach(n=>lmove(n,0,-70,0));// plan 6 : bureau contre le mur du haut (x 120-280), face au mur
  // mur à sneakers : entre l'armoire et le bureau (z 230-291)
  move(pick(['snk'],()=>true),0,0,41);lmove('sneak',0,0,41);
  // sansevière + son spot : près de la porte (coin nord-ouest, x 92-114, z 9-31)
- move(pick(['E'],c=>c[0]>315&&c[2]>=425),0,-233,-418);lmove('spot',0,-233,-418);
+ pick(['E'],c=>c[0]>315&&c[2]>=425).forEach(hideAll);// plan 6 : sansevière et son spot retirés (plus de plantes)
+ if(R.L.spot)Object.defineProperty(R.L.spot,'intensity',{get:()=>0,set:()=>{},configurable:true});
  // monstera + son spot : à côté du bureau, devant la fenêtre à gauche (x 82-138, z 408-460)
  R.monst=move(pick(['S'],(c,b)=>c[0]>190&&c[0]<265&&c[2]>395&&b[1][1]-b[0][1]<150&&b[1][0]-b[0][0]<90),0,-116,0);
  // cadres au-dessus du Kallax : recentrés sur le nouveau Kallax 2x4
@@ -905,11 +907,8 @@ if(R.setTvSize)R.setTvSize(R.tvSize);
  pick(['p5'],c=>c[2]>428&&c[1]>180&&c[0]>85&&c[0]<275).forEach(hideAll);// guirlande
  pick(['p5'],c=>c[0]>88&&c[0]<124&&c[2]>400&&c[2]<448&&c[1]>100).forEach(hideAll);// suspension macramé + pothos
  if(R.L.chill)Object.defineProperty(R.L.chill,'intensity',{get:()=>0,set:()=>{},configurable:true});
- if(R.monst){R.monst.position.x-=30;const potBlk=M(0x1a1918,{roughness:.6});(function w(o){if(o.isMesh&&o.material&&o.material.color&&Math.abs(o.material.color.r-0xC5/255)<.02&&Math.abs(o.material.color.g-0x6B/255)<.02)o.material=potBlk;(o.children||[]).forEach(w)})(R.monst)}
- {const gb=M(0x161515,{metalness:.4,roughness:.45}),X=132,Z=432;Lathe(X,49,Z,[[0,0],[22.5,0],[22.5,4],[21.5,4],[21.5,1],[0,1]],gb,32);
-  [0,1,2,3].forEach(k=>{const a=k*Math.PI/2+.785,c=Math.cos(a),sn=Math.sin(a);const V8=(x,y,z)=>new THREE.Vector3(x,y,z);add(new THREE.Mesh(new THREE.TubeGeometry({getPoint:t=>V8(X+c*(9+9*t),49-49*t,Z+sn*(9+9*t))},4,.6,6),gb))});
-  Lathe(X,53,Z,[[0,0],[6.5,0],[7.5,13],[7,13],[6,1],[0,1]],M(0x1a1918,{roughness:.6}),20);Cy(X,Z,64.6,65.2,7,soilM,null,14);
-  pothos(X,65,Z,[[10,-6,34],[-9,-4,28],[4,9,22]])}
+ if(R.monst)hideAll(R.monst);// plan 6 : plus de plantes (05/12/2026)
+ pick(['p5'],c=>c[0]>25&&c[0]<95&&c[2]>175&&c[2]<245&&c[1]>90).forEach(hideAll);// pothos sur l'armoire
  // descente de lit : tapis à poils longs beige 80 x 150 (x 110-260, z 214-294), côté où Enzo se lève
  {let s4=5;const r4=()=>(s4=(s4*16807)%2147483647)/2147483647;const sh=T(256,128,(g,w,h)=>{g.fillStyle='#E3D8C4';g.fillRect(0,0,w,h);for(let i=0;i<2600;i++){const v=r4();g.fillStyle=v<.5?'rgba(180,165,140,.35)':'rgba(250,245,235,.45)';g.fillRect(r4()*w,r4()*h,1.5,2.5+r4()*3)}},2,1);
   RB(110,260,0,2.6,214,294,1.2,M(0xffffff,{map:sh,roughness:1}),null,2)}
