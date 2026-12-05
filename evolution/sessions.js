@@ -3,6 +3,20 @@
 window.SESSIONS = [
   {
     date: "2026-12-05",
+    titre: "Demande d'Enzo — mur de tasseaux derrière la TV, LED sous le canapé, Echo Show 5",
+    avant: 69, apres: 69,
+    scores: { meubles: [10, 10], eclairage: [10, 10], coherence: [10, 10], liste: [9.75, 9.75], vr: [9.5, 9.5], plan: [10, 10], video: [9.75, 9.75] },
+    changements: [
+      "Tout le mur de la TV est couvert de tasseaux noyer sur feutre noir : look cinéma et moins d'écho",
+      "Ruban LED Tapo sous le canapé-lit : ligne orange au sol en ambiance Ciné",
+      "L'Echo Show 5 revient sur le chevet : réveil et boutons des ambiances",
+      "Total 4 253,38 → 4 551,09 €"
+    ],
+    images: [["mur_tasseaux", "Le mur de la TV"], ["led_canape", "LED sous le canapé (ambiance Ciné)"]],
+    ensuite: "Il reste environ 200 € sur les 500 € : casque sans fil ou barre lumineuse d'écran ?"
+  },
+  {
+    date: "2026-12-05",
     titre: "Demande d'Enzo — meuble TV BESTÅ 180 cm, plus d'étagères à sneakers, vue POV canapé",
     avant: 69, apres: 69,
     scores: { meubles: [10, 10], eclairage: [10, 10], coherence: [10, 10], liste: [9.75, 9.75], vr: [9.5, 9.5], plan: [10, 10], video: [9.75, 9.75] },

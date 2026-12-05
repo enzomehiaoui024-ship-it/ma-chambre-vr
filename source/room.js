@@ -885,7 +885,7 @@ if(R.setTvSize)R.setTvSize(R.tvSize);
   tg.scale.set(1,k,k);tg.position.set(gx,gy,gz);tg.rotation.y=Math.PI;R.tvSize=75;R.setTvSize=()=>{};
   tg.children.slice(0,2).forEach(o=>{o.visible=false;o.userData.removed=true});// support mural Meliconi
   const lz=W=>(gz-W)/k,P=R.ambiPads;// halos Ambilight plaqués au mur (x 0,6), coupés par l'armoire et le coin de la fenêtre
-  [P.l,P.r,P.t,P.b,...R.G.tvLed].forEach(o=>o.position.x=gx-.6);
+  [P.l,P.r,P.t,P.b,...R.G.tvLed].forEach(o=>o.position.x=gx-2.5);
   P.r.position.z=lz(268);P.r.scale.x=.4;P.l.position.z=lz(452);P.l.scale.x=.15;
   P.t.position.z=lz(366);P.t.scale.x=.8;P.b.position.y=(48-gy)/k;P.b.scale.y=.4;R.G.tvLed[0].scale.x=.75;
   if(R.L.tv)R.L.tv.position.set(5,98,gz);if(R.L.tvs)R.L.tvs.position.set(45,98,gz);
@@ -901,6 +901,19 @@ if(R.setTvSize)R.setTvSize(R.tvSize);
    [[278.4,337.6],[338.4,397.6],[398.4,457.6]].forEach(([a,b],i)=>{RB(40,42,3,38.6,a,b,.5,fa,null,1);B(42,42.4,33,35,a+12,b-12,hd);
     if(i>0)B(40,42.2,20.6,21,a,b,bn)})}
   const C=window.CATALOG;if(C){const e=C.find(c=>c[1][0]==='tv');if(e)e[0]=[7,40,39,151,283,453]}}
+ // mur de tasseaux noyer sur feutrine noire (05/12/2026) : 4 panneaux 240 x 60 x 2,1 cm (3 entiers + 1 recoupé) sur tout le mur ouest
+ // entre l'armoire et le coin de la fenêtre (z 227,5-460) ; derrière le meuble TV on ne dessine que la partie au-dessus (le meuble est avancé de 2 cm)
+ {const woodT=T(64,512,(g,w,h)=>{g.fillStyle='#4a3324';g.fillRect(0,0,w,h);for(let i=0;i<90;i++){const x=Math.random()*w;g.strokeStyle=Math.random()<.5?'rgba(30,18,10,.35)':'rgba(120,85,55,.25)';g.lineWidth=.6+Math.random()*1.6;g.beginPath();g.moveTo(x,0);g.bezierCurveTo(x+(Math.random()-.5)*6,h*.33,x+(Math.random()-.5)*6,h*.66,x+(Math.random()-.5)*4,h);g.stroke()}},1,1);
+  const wood=M(0xffffff,{map:woodT,roughness:.55}),felt=M(0x141312,{roughness:1});
+  B(0,.9,39.2,240,227.5,460,felt);B(0,.9,0,39.2,227.5,277.5,felt);
+  for(let z=228;z+1.8<=460;z+=2.86){const lo=(z>276&&z<458.5)?39.2:0;B(.9,2.1,lo,240,z,z+1.8,wood)}}
+ // ruban LED Tapo L920-5 sous le canapé-lit (05/12/2026) : la ligne lumineuse sous le socle + le halo au sol ; couleur = s.G.bedLed des ambiances
+ {[].concat(R.G.bedLed||[]).forEach(hideAll);
+  const gb=noShadow(P(110,170,glow(0x000000,1),302,.6,366.5,0,-Math.PI/2));gb.material.map=softT;R.G.bedLed=[gb];
+  strip(261,262,7,7.8,298,435,'bedLed');strip(263,354,7,7.8,295.5,296.5,'bedLed');strip(263,354,7,7.8,436.5,437.5,'bedLed')}
+ // Echo Show 5 (3e gén.) remis sur le chevet MALM (05/12/2026), contre le mur est, écran tourné vers l'oreiller : réveil + boutons des ambiances
+ if(R.echoScreen){const g=R.echoScreen.parent;if(g.parent)g.parent.remove(g);sc.add(g);g.position.set(351,55,281);g.rotation.x=0;g.rotation.y=-1.13;g.rotation.z=0;
+  (function sh(o){if(o.isMesh){o.visible=true;o.userData.removed=false}(o.children||[]).forEach(sh)})(g)}
  // barre de traction murale pliable DOMYOS 57 cm sur le mur nord, entre la porte et le bureau (x 106-171), barre à 2,15 m, à 58 cm du mur
  {const st=sportSt,foam=M(0x141414,{roughness:.95});
   [113,164].forEach(x=>{RB(x-4,x+4,180,232,0,3,.8,st,null,1);tb([[x,226,2],[x,216,42],[x,215,58]],1.8,st);tb([[x,186,2],[x,206,30]],1.4,st)});

@@ -545,3 +545,9 @@ Anciennes vues (pièce 3,60 × 3,60, gardées pour comparer ; la n° 6 montre le
 - Étagères à sneakers + ruban LED + boîtes DRÖNA : ENLEVÉ (hors total, réversibles) ; zone `snk` cachée, lumière `sneak` éteinte.
 - Nouvelle vue « 🛋️ POV canapé » (yeux assis sur le canapé, x 316 y 108 z 368 → écran) ; bouton « Meuble TV » à la place de « Kallax et TV ».
 - Total 4 073,19 → **4 253,38 €**. VR 0 erreur.
+
+## 2026-12-05 — Demande d'Enzo : +500 € pour améliorer la chambre (choix : tasseaux, LED canapé, Echo Show 5)
+- `tasseaux` (nouveau) : 2 lots de 2 panneaux noyer / feutrine 240 x 60 x 2,1 cm, 99,89 € le lot (Leroy Merlin) — tout le mur ouest de z 227,5 à 460 (au-dessus du meuble TV derrière lui) ; halos Ambilight avancés à x 2,4.
+- `led` remis (Tapo L920-5, 22,94 €) sous le socle du canapé-lit : 3 lignes lumineuses + halo au sol, clé `bedLed` (ajoutée à l'ambiance Ciné, orange doux).
+- `echo` remis (Echo Show 5, 74,99 € promo Amazon, sinon 109,99 €) : groupe d'origine déplacé sur le chevet MALM (351, 55, 281), écran vers l'oreiller.
+- Total 4 253,38 → **4 551,09 €** (+297,71 €, il reste ~200 € sur les 500). VR 0 erreur.
