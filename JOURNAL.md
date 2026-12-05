@@ -501,3 +501,8 @@ Anciennes vues (pièce 3,60 × 3,60, gardées pour comparer ; la n° 6 montre le
 - Rangement « rapide le matin » : table de chevet IKEA MALM 2 tiroirs brun noir (x 312-360, z 250-290) avec la lampe champignon blanche, téléphone, verre ; panier BRANÄS rotin 80 l à côté (x 262-308, z 247-293) pour la couette et l'oreiller. GLADOM, lampe orange, plaid terracotta et étui SKUBB → « REMPLACÉ » (Plus tard). Lumières lampC/lampK sur le chevet, blanc chaud.
 - Liste : canape 549,99 € (vérifié), chevet2 MALM 49,99 € (prix ES/LT, ikea.fr à vérifier), branas 49,99 € (ikea.fr). Total 3 462,62 → **3 631,70 €**.
 - VR : 0 erreur, 359 lots, ~124 k triangles. Scores inchangés → **69/70**.
+
+## 2026-12-05 — Demande d'Enzo : côté fenêtre refait (« je le trouve moche »)
+- Retirés : guirlande guinguette (lumière `chill` forcée à 0) et suspension macramé avec son pothos. Monstera décalé de -30 en x (coin gauche, x 52-108) et pot terracotta → pot noir mat (`R.monst`). Table GLADOM noire sous la fenêtre (132, 432), à côté du couchage ouvert (x ≥ 155), avec un pothos dans un pot noir.
+- Liste : guirlande, macrame → REMPLACÉ ; gladom remis (14,99 €) ; notes pothos2 / potschill (pots noirs). Total 3 631,70 → **3 616,80 €**.
+- VR : 0 erreur, 347 lots, ~118 k triangles. Scores inchangés → **69/70**.

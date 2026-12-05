@@ -854,7 +854,7 @@ if(R.setTvSize)R.setTvSize(R.tvSize);
  // sansevière + son spot : près de la porte (coin nord-ouest, x 92-114, z 9-31)
  move(pick(['E'],c=>c[0]>315&&c[2]>=425),0,-233,-418);lmove('spot',0,-233,-418);
  // monstera + son spot : à côté du bureau, devant la fenêtre à gauche (x 82-138, z 408-460)
- move(pick(['S'],(c,b)=>c[0]>190&&c[0]<265&&c[2]>395&&b[1][1]-b[0][1]<150&&b[1][0]-b[0][0]<90),0,-116,0);
+ R.monst=move(pick(['S'],(c,b)=>c[0]>190&&c[0]<265&&c[2]>395&&b[1][1]-b[0][1]<150&&b[1][0]-b[0][0]<90),0,-116,0);
  // cadres au-dessus du Kallax : recentrés sur le nouveau Kallax 2x4
  move(pick(['E'],c=>c[0]>354&&c[1]>105&&c[2]>195&&c[2]<280),0,0,134);// plan 6 : cadres centrés au-dessus du canapé
  // tour de traction : contre le mur sud à droite de la fenêtre (x 240-322, z 383-458), face au nord
@@ -900,6 +900,16 @@ if(R.setTvSize)R.setTvSize(R.tvSize);
   // panier à linge BRANÄS rotin 80 l (≈ 46 x 46 x 56) avec couvercle : x 262-308, z 247-293
   const rat=M(0x8C6B47,{roughness:.95});RB(263,307,0,56,248,292,3,rat,null,2);RB(262,308,56,59,247,293,2,rat,null,2);
   RB(281,289,59,61,262,278,1,M(0x6b4f30,{roughness:.9}),null,1)}
+ // ---------- côté fenêtre refait (05/12/2026, palette beige et noir) : plus de guirlande ni de suspension macramé,
+ // monstera dans un pot noir dans le coin gauche (x 52-108), table GLADOM noire sous la fenêtre avec un pothos dans un pot noir ----------
+ pick(['p5'],c=>c[2]>428&&c[1]>180&&c[0]>85&&c[0]<275).forEach(hideAll);// guirlande
+ pick(['p5'],c=>c[0]>88&&c[0]<124&&c[2]>400&&c[2]<448&&c[1]>100).forEach(hideAll);// suspension macramé + pothos
+ if(R.L.chill)Object.defineProperty(R.L.chill,'intensity',{get:()=>0,set:()=>{},configurable:true});
+ if(R.monst){R.monst.position.x-=30;const potBlk=M(0x1a1918,{roughness:.6});(function w(o){if(o.isMesh&&o.material&&o.material.color&&Math.abs(o.material.color.r-0xC5/255)<.02&&Math.abs(o.material.color.g-0x6B/255)<.02)o.material=potBlk;(o.children||[]).forEach(w)})(R.monst)}
+ {const gb=M(0x161515,{metalness:.4,roughness:.45}),X=132,Z=432;Lathe(X,49,Z,[[0,0],[22.5,0],[22.5,4],[21.5,4],[21.5,1],[0,1]],gb,32);
+  [0,1,2,3].forEach(k=>{const a=k*Math.PI/2+.785,c=Math.cos(a),sn=Math.sin(a);const V8=(x,y,z)=>new THREE.Vector3(x,y,z);add(new THREE.Mesh(new THREE.TubeGeometry({getPoint:t=>V8(X+c*(9+9*t),49-49*t,Z+sn*(9+9*t))},4,.6,6),gb))});
+  Lathe(X,53,Z,[[0,0],[6.5,0],[7.5,13],[7,13],[6,1],[0,1]],M(0x1a1918,{roughness:.6}),20);Cy(X,Z,64.6,65.2,7,soilM,null,14);
+  pothos(X,65,Z,[[10,-6,34],[-9,-4,28],[4,9,22]])}
  PL('lampC',0xffd2a0,338,72,270,240,1.5);PL('lampK',0xffdcae,338,60,270,120,1.6);
  R.plan=6}
 return R}
