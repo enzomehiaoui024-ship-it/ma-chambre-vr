@@ -36,6 +36,13 @@ const bnT=grain('#2E2724','rgba(80,62,50,.35)',60),oakT=grain('#5E412B','rgba(35
 const rugT=T(512,512,(g,w,h)=>{g.fillStyle='#EBE3D2';g.fillRect(0,0,w,h);g.strokeStyle='#222';g.lineWidth=5;for(let i=0;i<9;i++){g.beginPath();for(let k=0;k<=16;k++)g.lineTo(k*32,40+i*56+(k%2?22:-22));g.stroke()}g.fillStyle='#6E7547';for(let i=0;i<8;i++)for(let k=0;k<8;k++)if((i+k)%3==0){g.beginPath();g.arc(32+k*64,68+i*56,6,0,7);g.fill()}g.strokeStyle='#222';g.lineWidth=10;g.strokeRect(14,14,w-28,h-28)});
 const linT=T(128,128,(g,w,h)=>{g.fillStyle='#E2D7C2';g.fillRect(0,0,w,h);for(let i=0;i<w;i+=2){g.fillStyle=`rgba(150,130,100,${rnd()*.18})`;g.fillRect(i,0,1,h)}},1,1);
 const oliveT=T(128,128,(g,w,h)=>{g.fillStyle='#6E7547';g.fillRect(0,0,w,h);for(let i=0;i<500;i++){g.fillStyle=`rgba(${rnd()<.5?30:140},${rnd()<.5?40:150},20,.12)`;g.fillRect(rnd()*w,rnd()*h,2,1)}},3,3);
+// affiches rétro chaudes inventées (style années 70 / art moderne), plan 6 du 05/12/2026
+function poster2(i){return T(200,280,(g,w,h)=>{const O='#D9622B',R='#B5402A',Y='#E8A33A',K='#1a1614',C='#F1E6D2';g.fillStyle=C;g.fillRect(0,0,w,h);
+ if(i%4==0){g.fillStyle=O;g.beginPath();g.arc(w*.58,h*.42,58,0,7);g.fill();g.fillStyle=K;for(let k=0;k<11;k++)g.fillRect(34+k*7,h*.3,3,110)}
+ else if(i%4==1){g.fillStyle=R;for(let k=0;k<7;k++){g.save();g.translate(w/2,h*.48);g.rotate(k*.9-2.6);g.beginPath();g.ellipse(0,-34,14,40,0,0,7);g.fill();g.restore()}}
+ else if(i%4==2){g.strokeStyle=K;g.lineWidth=9;g.lineCap='round';for(let k=0;k<3;k++){g.beginPath();for(let x=20;x<=180;x+=4)g.lineTo(x,70+k*55+Math.sin(x/18+k)*16);g.stroke()}g.fillStyle=Y;g.beginPath();g.arc(150,215,22,0,7);g.fill()}
+ else{g.fillStyle=O;for(let k=0;k<8;k++){g.beginPath();g.ellipse(w/2+Math.cos(k*.785)*34,h*.42+Math.sin(k*.785)*34,16,26,k*.785+1.57,0,7);g.fill()}g.fillStyle=Y;g.beginPath();g.arc(w/2,h*.42,16,0,7);g.fill()}
+ g.fillStyle=K;g.font='bold 15px sans-serif';g.textAlign='center';g.fillText(['SOLEIL 1972','FORMES','VAGUES','FLEUR'][i%4],w/2,h-24);g.font='10px sans-serif';g.fillText('exposition · chambre',w/2,h-10)})}
 function poster(i){return T(200,280,(g,w,h)=>{const P=['#6E7547','#161515','#D8A42C','#EDE5D3','#B5562E','#4F5633'];g.fillStyle=['#EDE5D3','#E4D9C4','#161515','#D9CBB0'][i%4];g.fillRect(0,0,w,h);
 if(i%4==0){for(let k=0;k<5;k++){g.fillStyle=P[(k+i)%6];g.beginPath();g.arc(w/2,h*.62,w*.44-k*16,Math.PI,0);g.fill()}}
 else if(i%4==1){g.fillStyle=P[2];g.beginPath();g.arc(w*.5,h*.38,52,0,7);g.fill();g.fillStyle=P[0];g.fillRect(0,h*.6,w,h*.4);g.fillStyle=P[1];g.fillRect(0,h*.78,w,h*.22)}
@@ -481,7 +488,7 @@ ZN='E';
   const w2=new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.6,.8,20),M(0x3a3a3c,{metalness:.4,roughness:.4}));w2.rotation.z=Math.PI/2;w2.position.set(329,86,(a+b)/2);add(w2);
   const tw=new THREE.Mesh(new THREE.CylinderGeometry(1.8,1.8,.7,20),M(0x2a2a2a,{metalness:.5,roughness:.3}));tw.rotation.z=Math.PI/2;tw.position.set(329.1,96.5,(a+b)/2);add(tw)});
  // 4 RÖDALM 30x40 frames above Kallax (2x2)
- [[110,104],[110,140],[156,104],[156,140]].forEach(([y,z],i)=>{RB(357.5,360,y,y+40,z,z+30,.5,frM);B(357.2,357.5,y+2.5,y+37.5,z+2.5,z+27.5,M(0xffffff,{map:poster(i),roughness:.7}))})}
+ [[110,104],[110,140],[156,104],[156,140]].forEach(([y,z],i)=>{RB(357.5,360,y,y+40,z,z+30,.5,frM);B(357.2,357.5,y+2.5,y+37.5,z+2.5,z+27.5,M(0xffffff,{map:poster2(i),roughness:.7}))})}
 
 // ---------- commode 6 tiroirs 120x40x76 (dark oak, black legs) + soundbar + decor ----------
 {const Z0=199,Z1=319,X0=320,X1=360;const cmd=M(0xffffff,{map:oakT,roughness:.55}),cmd2=M(0xffffff,{map:oakT2,roughness:.5});
@@ -858,18 +865,18 @@ if(R.setTvSize)R.setTvSize(R.tvSize);
  pick(['p5'],(c,b)=>c[0]>=318&&c[2]>213&&c[2]<364&&b[0][1]>=76.5).forEach(hideAll);
  // Kallax 2x4 : du mur est au mur ouest (x 0-39, z 300-447), ouvert vers l'est
  move(pick(['p5'],c=>c[0]>=318&&c[2]>213&&c[2]<364),Math.PI,360,662);
- // haltères au sol (z 245 et 269) et banc replié debout (z 200-234) contre le mur est
- move(pick(['p5'],c=>c[0]>=318&&c[2]>=364&&c[2]<420),0,0,-130);
+ // haltères au sol (z 160 et 184) et banc replié debout (z 200-234) contre le mur est
+ move(pick(['p5'],c=>c[0]>=318&&c[2]>=364&&c[2]<420),0,0,-215);
  move(pick(['p5'],c=>c[0]>=318&&c[2]>=420),0,0,-224);
  ZN='p6';
  const V6=(x,y,z)=>new THREE.Vector3(x,y,z),tb=(pts,r,m)=>{const cv={getPoint:t=>{const n=pts.length-1,f=Math.min(n-1e-6,t*n),i=Math.floor(f),u=f-i,a=pts[i],b=pts[i+1];return V6(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u)}};return add(new THREE.Mesh(new THREE.TubeGeometry(cv,8*(pts.length-1),r,10),m))};
  // canapé convertible IKEA LYCKSELE MURBO (142 x 100 x 87 cm, assise 39 cm, couchage 140 x 188) contre le mur est (x 260-360, z 296-438), assise vers l'ouest
- {const X0=260,X1=360,Z0=296,Z1=438,fab=M(0x4F5633,{roughness:.95}),fab2=M(0x5a6340,{roughness:.95}),fr=M(0x161515,{metalness:.5,roughness:.4});
+ {const X0=260,X1=360,Z0=296,Z1=438,fab=M(0xE2D6C2,{roughness:.95}),fab2=M(0xE8DDCB,{roughness:.95}),fr=M(0x161515,{metalness:.5,roughness:.4});
   [Z0+2,Z1-2].forEach(z=>{RB(X0+6,X1-4,0,4,z-2,z+2,.8,fr,null,1);RB(X1-12,X1-8,0,80,z-2,z+2,.8,fr,null,1);RB(X0+8,X0+12,0,26,z-2,z+2,.8,fr,null,1);
    const a=RB(X0+10,X1-10,20,24,z-1.6,z+1.6,.6,fr,null,1)});// cadre métal noir (côtés), pieds
   RB(X0+10,X1-10,22,25,Z0+3,Z1-3,.6,fr,null,1);
   RB(X0,X0+62,25,39,Z0+1,Z1-1,4,fab,null,3);// assise (moitié du matelas)
-  B(X0+61.5,X0+62.5,26,38,Z0+3,Z1-3,M(0x2c3020,{roughness:1}));// pli entre les deux moitiés
+  B(X0+61.5,X0+62.5,26,38,Z0+3,Z1-3,M(0xb8a990,{roughness:1}));// pli entre les deux moitiés
   const bk=RB(-6,6,0,60,Z0+1-367,Z1-1-367,4,fab2,null,3);bk.position.set(X1-20,62,367);bk.rotation.z=-.2;// dossier (autre moitié) incliné
   [[Z0+8,Z0+12],[Z1-12,Z1-8]].forEach(([a,b])=>RB(X1-14,X1-4,26,84,a,b,1,fr,null,1))}
  // TV TCL 55C69K (55", 123 x 71 cm, dalle 2,6 cm) sur le Kallax, écran vers l'est (vers le canapé)
@@ -880,6 +887,26 @@ if(R.setTvSize)R.setTvSize(R.tvSize);
  {const st=sportSt,foam=M(0x141414,{roughness:.95});
   [104,153].forEach(z=>{RB(357,360,180,232,z-4,z+4,.8,st,null,1);tb([[358,226,z],[318,216,z],[302,215,z]],1.8,st);tb([[358,186,z],[330,206,z]],1.4,st)});
   tb([[302,215,96],[302,215,161]],1.6,st);tb([[302,215,100],[302,215,112]],2.2,foam);tb([[302,215,145],[302,215,157]],2.2,foam)}
+ // ---------- déco rétro chaude du plan 6 (05/12/2026) ----------
+ // plaid terracotta sur le canapé, coussins moutarde et rouille, table GLADOM + lampe champignon orange, lampe champignon blanche sur le Kallax,
+ // étui SKUBB (couette + oreiller la journée) sur l'armoire
+ {const terra=M(0xB5562E,{roughness:1}),must=M(0xD8A42C,{roughness:.95}),rust=M(0x9a3f22,{roughness:.95});
+  RB(262,318,39,42.5,300,336,1.5,terra,null,2);RB(256.5,263,20,42,300,336,1.5,terra,null,2);// plaid plié sur l'assise + pan qui retombe
+  [[318,must,-.32],[352,rust,-.3],[416,must,-.34]].forEach(([z,m,r])=>{const c=RB(-6,6,-20,20,-21,21,6,m,null,3);c.position.set(330,61,z);c.rotation.z=r});
+  // table IKEA GLADOM noire (Ø 45, h 53) au bout du canapé
+  const gb=M(0x161515,{metalness:.4,roughness:.45});Lathe(300,49,266,[[0,0],[22.5,0],[22.5,4],[21.5,4],[21.5,1],[0,1]],gb,32);
+  [0,1,2,3].forEach(k=>{const a=k*Math.PI/2+.785,c=Math.cos(a),sn=Math.sin(a);const V7=(x,y,z)=>new THREE.Vector3(x,y,z);add(new THREE.Mesh(new THREE.TubeGeometry({getPoint:t=>V7(300+c*(9+9*t),49-49*t,266+sn*(9+9*t))},4,.6,6),gb))});
+  // lampe champignon orange (22 x 22 cm) sur la table
+  R.G.lampLed=[];const og=M(0xE0652A,{transparent:true,opacity:.88,roughness:.25});
+  Lathe(300,53,266,[[0,0],[6,0],[6,1.2],[1.4,1.6],[1.2,12],[0,12]],M(0xE0652A,{roughness:.3}),20);
+  Lathe(300,64,266,[[0,0],[11,0],[10.6,3],[8.5,7.5],[5,10],[0,11]],og,28);
+  R.G.lampLed.push(noShadow(S(300,67,266,4.5,MB(0x000000),1,.6,1,null,12)));
+  // lampe champignon blanche en verre (Ø 15, h 18,5) sur le Kallax, à côté de la TV
+  const wg=M(0xF4EFE6,{transparent:true,opacity:.9,roughness:.2});Lathe(30,77,305,[[0,0],[4.5,0],[3,1.5],[2.4,10],[0,10]],wg,18);Lathe(30,86.5,305,[[0,0],[7.5,0],[7.2,2.5],[5.5,6],[2.5,8],[0,8.5]],wg,24);
+  R.G.lampLed.push(noShadow(S(30,89,305,3.5,MB(0x000000),1,.6,1,null,12)));
+  // étui SKUBB gris foncé (65 x 53 x 19 cm) sur l'armoire : couette et oreiller pendant la journée
+  RB(1,54,176,195,116,181,2.5,M(0x3b3d40,{roughness:1}),null,2);B(27,28,176.5,194.5,115.6,181.4,M(0x2a2b2d,{roughness:1}))}
+ PL('lampC',0xff9a4a,300,72,266,240,1.5);PL('lampK',0xffdcae,30,92,305,170,1.6);
  R.plan=6}
 return R}
 if(typeof module!=='undefined')module.exports=buildRoom;

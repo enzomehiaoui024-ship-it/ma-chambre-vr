@@ -487,3 +487,10 @@ Anciennes vues (pièce 3,60 × 3,60, gardées pour comparer ; la n° 6 montre le
 - Vérifs : plan 3D sans erreur JS ; VR 0 erreur, 339 lots, ~119 k triangles. Canapé décalé de 4 cm pour ne pas toucher le rideau.
 - Scores inchangés (demande d'Enzo) → **69/70**.
 - Ensuite : déco ; canapé ouvert (mode nuit) ; TV allumée en ciné (R.screens.tv pointe encore sur l'ancienne TV cachée) ; visite automatique et vidéos à refaire (elles suivent le plan 5).
+
+## 2026-12-05 — Demande d'Enzo : déco rétro chaude du plan 6 + tout pour le canapé-lit
+- Style choisi d'après 2 photos d'Enzo : murs clairs, orange/terracotta/moutarde, lampes champignon, affiches graphiques, lumière ambrée.
+- `room.js` : `poster2()` = 4 affiches inventées (soleil + rayures, formes, vagues, fleur ; aucune vraie œuvre) pour les cadres au-dessus du canapé ; housse du canapé crème (Ransta naturel) ; plaid terracotta plié + pan qui retombe ; 3 coussins (moutarde, rouille, moutarde) ; table GLADOM noire au bout du canapé (300, 266) + lampe champignon orange (verre teinté, filament `R.G.lampLed`) ; lampe champignon blanche en verre sur le Kallax (30, 77, 305) ; étui SKUBB sur l'armoire (couette + oreiller la journée). Haltères déplacés à z 160/184 (place pour la table). Lumières `lampC` / `lampK` (LN) et `lampLed` (GN) dans app_gl et app_vr : soir, cosy, coucher, ciné, fête.
+- Liste : gladom 14,99 € (ikea.fr), lampeo SANYA 46,92 € (vente-unique), lampeb Atmosphera 17,54 € (auchan.fr), plaidt Nelia 11,99 € (auchan.fr), skubb 7,99 € (prix FI, ikea.fr à vérifier). Total 3 363,19 → **3 462,62 €**.
+- Canapé-lit : on garde LYCKSELE MURBO (matelas prévu pour tous les soirs, 142 cm, rentre dans le plan). Alternative avec coffre intégré vue chez Conforama (KOURA, 193 cm de large, coffre 54 x 147 x 24) : ne rentre pas sans déplacer banc et haltères.
+- VR : 0 erreur, 358 lots, ~124 k triangles. Scores inchangés → **69/70**.
