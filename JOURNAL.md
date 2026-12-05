@@ -532,3 +532,10 @@ Anciennes vues (pièce 3,60 × 3,60, gardées pour comparer ; la n° 6 montre le
 - Bureau (groupe bur + pb) déplacé de +10 en x au lieu de -70 : x 200-360, z 0-80, dans l'angle nord-est, face au mur ; lumières du bureau suivent. Barre de traction déplacée du mur est vers le mur nord, entre la porte et le bureau (x 106-171, à 58 cm du mur, 2,15 m). Catalogue (section plan 6 seulement), VR BLOCK, mesures, vues bureau / barre mis à jour.
 - Corrigé : l'id `barre` était utilisé 2 fois (barre de son Samsung retirée + barre de traction) → la barre de traction devient `traction` (sinon la barre de son pouvait réapparaître).
 - VR 0 erreur. Total inchangé (3 120,20 €).
+
+## 2026-12-05 — Demande d'Enzo : coin cinéma (budget TV + 1 000 €)
+- TV 55" TCL 55C69K (498,99 €, passée en « REMPLACÉ ») → **TCL 75C6K Pro 75"** 990 € (Son-Vidéo), id `tv` réactivé : le groupe R.tvGrp (écran, halos Ambilight, lumières tv/tvs) est tourné d'un demi-tour et posé sur le Kallax (bas de l'écran y 88, z 284-452), sur 2 pieds à z ±62 ; support mural caché ; halos raccourcis pour ne pas traverser l'armoire ni le coin de la fenêtre ; bouton « TV 65/75/85 » caché en plan 6 (R.setTvSize ne fait plus rien).
+- Ajouts : `bar6` Sony Bravia Theatre Bar 6 + caisson 349,99 € (Fnac) — barre devant la TV, caisson au sol x 40-80 z 418-437 ; `govee` Govee TV Backlight 3 111,99 € (caméra sur la TV ; l'Ambilight marche en ambiance Ciné). Magasins ajoutés : sonvideo, govee.
+- Vue « TV Ambilight » recadrée, mesures TV 75" et canapé → écran, zone VR bloquée pour le caisson. VR 0 erreur, 327 lots, 109 k triangles.
+- Total 3 120,20 → **4 073,19 €** (+952,99 €, dans le budget de 1 000 €).
+- À vérifier : la 75C6K Pro a ses pieds aux extrémités ; s'ils dépassent du Kallax (147 cm), prévoir un pied central ou un support mural.

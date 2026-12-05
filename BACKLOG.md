@@ -1,7 +1,7 @@
 # Idées d'amélioration (à piocher, une ou deux par séance)
 
 ## Plan 3D
-- Plan 6 : bouton jour/nuit pour ouvrir le canapé-lit ; TV 55 pouces allumée en ambiance ciné (et Ambilight).
+- Plan 6 : bouton jour/nuit pour ouvrir le canapé-lit ; (fait : TV 75" + Ambilight en ambiance ciné, 05/12).
 - Visite automatique : refaire pour le plan 6.
 - Fiche du plan 3D : bouton pour ajouter/retirer l'article de « J'ai acheté » sans ouvrir la liste (à voir avec la liste qui garde son état en local).
 - Étagères flottantes Action : les modéliser ou retirer de la liste (à vérifier).

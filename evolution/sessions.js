@@ -3,6 +3,20 @@
 window.SESSIONS = [
   {
     date: "2026-12-05",
+    titre: "Demande d'Enzo — coin cinéma : TV 75 pouces, barre Dolby Atmos et Ambilight",
+    avant: 69, apres: 69,
+    scores: { meubles: [10, 10], eclairage: [10, 10], coherence: [10, 10], liste: [9.75, 9.75], vr: [9.5, 9.5], plan: [10, 10], video: [9.75, 9.75] },
+    changements: [
+      "La TV 55 pouces devient une TCL 75 pouces (167 cm de large), posée sur le Kallax face au canapé",
+      "Barre de son Sony Dolby Atmos devant la TV et son caisson de basses au sol, côté fenêtre",
+      "Ambilight Govee : en ambiance Ciné, le mur derrière la TV prend les couleurs du film",
+      "Liste : +952,99 € (budget de 1 000 € respecté). Total 3 120,20 → 4 073,19 €"
+    ],
+    images: [["cinema_ambilight", "Ambiance Ciné avec l'Ambilight"], ["cinema_jour", "Le coin cinéma en journée"]],
+    ensuite: "Vérifier que les pieds de la TV tiennent sur le Kallax ; modéliser la chaise FLINTAN"
+  },
+  {
+    date: "2026-12-05",
     titre: "Demande d'Enzo — plan 6 : canapé-lit, coin TV et barre de traction murale",
     avant: 69, apres: 69,
     scores: { meubles: [10, 10], eclairage: [10, 10], coherence: [10, 10], liste: [9.75, 9.75], vr: [9.5, 9.5], plan: [10, 10], video: [9.75, 9.75] },

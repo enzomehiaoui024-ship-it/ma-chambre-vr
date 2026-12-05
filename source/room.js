@@ -879,10 +879,23 @@ if(R.setTvSize)R.setTvSize(R.tvSize);
   RB(X0,X1-22,30,45,Z0+1,Z1-1,5,fab,null,3);B(X0+.5,X0+1,31,44,Z0+4,Z1-4,M(0xc4b59b,{roughness:1}));// matelas plié = assise
   RB(X1-26,X1-2,30,90,Z0,Z1,6,fab2,null,3);// dossier
   [[Z0+3,Z0+71],[Z0+74,Z1-3]].forEach(([a,b])=>{const c=RB(-9,9,0,46,a-366,b-366,8,fab,null,3);c.position.set(X1-30,44,366);c.rotation.z=-.18})}
- // TV TCL 55C69K (55", 123 x 71 cm, dalle 2,6 cm) sur le Kallax, écran vers l'est (vers le canapé)
- {const tz=373.5,ty=86,blk=M(0x111214,{roughness:.35,metalness:.4}),scr=M(0x06070a,{roughness:.12,metalness:.5});
-  RB(14,18,ty,ty+71.5,tz-61.5,tz+61.5,.6,blk,null,2);B(18,18.4,ty+1,ty+70.5,tz-60.5,tz+60.5,scr);RB(10,14,ty+6,ty+50,tz-40,tz+40,1.5,blk,null,2);
-  [-44,44].forEach(dz=>{RB(6,30,77,79,tz+dz-2,tz+dz+2,.8,blk,null,1);RB(14,16,77,ty+4,tz+dz-1.5,tz+dz+1.5,.5,blk,null,1)});R.tv55=true}
+ // coin cinéma (05/12/2026) : TV TCL 75C6K Pro (75", 167 x 96 cm) sur le Kallax, écran vers l'est (canapé à 2,4 m).
+ // On reprend le groupe R.tvGrp (écran, Ambilight Govee, lumières tv/tvs) : tourné d'un demi-tour, posé sur ses pieds, sans support mural.
+ {const tg=R.tvGrp,k=75/65,gx=13.6,gy=88,gz=368,blk=M(0x111214,{roughness:.35,metalness:.4});
+  tg.scale.set(1,k,k);tg.position.set(gx,gy,gz);tg.rotation.y=Math.PI;R.tvSize=75;R.setTvSize=()=>{};
+  tg.children.slice(0,2).forEach(o=>{o.visible=false;o.userData.removed=true});// support mural Meliconi
+  const lz=W=>(gz-W)/k,P=R.ambiPads;// halos Ambilight plaqués au mur (x 0,6), coupés par l'armoire et le coin de la fenêtre
+  [P.l,P.r,P.t,P.b,...R.G.tvLed].forEach(o=>o.position.x=gx-.6);
+  P.r.position.z=lz(268);P.r.scale.x=.4;P.l.position.z=lz(452);P.l.scale.x=.15;
+  P.t.position.z=lz(366);P.t.scale.x=.8;P.b.position.y=(86-gy)/k;P.b.scale.y=.4;R.G.tvLed[0].scale.x=.75;
+  if(R.L.tv)R.L.tv.position.set(5,136,gz);if(R.L.tvs)R.L.tvs.position.set(45,136,gz);
+  [-62,62].forEach(dz=>{RB(6,30,77,79,gz+dz-2.5,gz+dz+2.5,.8,blk,null,1);RB(14,16.5,77,gy+4,gz+dz-1.5,gz+dz+1.5,.5,blk,null,1)});// pieds
+  const top=gy+83.2*k;RB(15.5,21,top,top+3.2,gz-3.5,gz+3.5,.8,blk,null,1);B(21,21.2,top+.8,top+2.4,gz-1,gz+1,M(0x2a3440,{roughness:.1,metalness:.6}));// caméra Govee
+  // barre de son Sony Bravia Theatre Bar 6 (95 x 6,5 x 11,5 cm) devant la TV, caisson (19 x 39 x 40 cm) au sol côté fenêtre
+  const fab=M(0x1b1b1c,{roughness:.92}),gr=M(0x0d0d0e,{roughness:1});
+  RB(25,36.5,77,83.5,gz-47.5,gz+47.5,2.2,fab,null,2);B(36.5,36.7,78.2,82.4,gz-45,gz+45,gr);B(28,34,83.5,83.6,gz-3,gz+3,M(0x3a3a3c,{roughness:.4}));
+  RB(40,80,0,38.7,418,437,2,fab,null,2);B(80,80.2,5,34,421,434,gr);
+  const C=window.CATALOG;if(C){const e=C.find(c=>c[1][0]==='tv');if(e)e[0]=[6,38,77,189,283,453]}}
  // barre de traction murale pliable DOMYOS 57 cm sur le mur nord, entre la porte et le bureau (x 106-171), barre à 2,15 m, à 58 cm du mur
  {const st=sportSt,foam=M(0x141414,{roughness:.95});
   [113,164].forEach(x=>{RB(x-4,x+4,180,232,0,3,.8,st,null,1);tb([[x,226,2],[x,216,42],[x,215,58]],1.8,st);tb([[x,186,2],[x,206,30]],1.4,st)});
