@@ -506,3 +506,10 @@ Anciennes vues (pièce 3,60 × 3,60, gardées pour comparer ; la n° 6 montre le
 - Retirés : guirlande guinguette (lumière `chill` forcée à 0) et suspension macramé avec son pothos. Monstera décalé de -30 en x (coin gauche, x 52-108) et pot terracotta → pot noir mat (`R.monst`). Table GLADOM noire sous la fenêtre (132, 432), à côté du couchage ouvert (x ≥ 155), avec un pothos dans un pot noir.
 - Liste : guirlande, macrame → REMPLACÉ ; gladom remis (14,99 €) ; notes pothos2 / potschill (pots noirs). Total 3 631,70 → **3 616,80 €**.
 - VR : 0 erreur, 347 lots, ~118 k triangles. Scores inchangés → **69/70**.
+
+## 2026-12-05 — Demande d'Enzo : tout pour le canapé-lit dans la liste
+- Literie (déjà dans la liste, zone « Coin chill ») : couette, 2 draps-housses 140x190, 2 oreillers, protège-matelas. Housse de couette olive → beige unie 220x240 coton 24,90 € (leroymerlin.fr).
+- Confort : coussin de lecture Sensly 28,99 € (auchan.fr). Pas de surmatelas (choix d'Enzo).
+- Rangement : panier BRANÄS et chevet MALM (déjà là) + 2 organiseurs UPPDATERA 1,99 € pour le tiroir.
+- Lumière et sommeil : 2 appliques LED Action 4,44 € (prix BE, à vérifier) ; rideaux en lin → rideaux occultants VILBORG beige 55,99 € (prix DE, à vérifier) ; la prise Tapo du chevet sert à la lampe.
+- Total 3 616,80 → **3 600,54 €**. 3D inchangée (rideaux déjà beige).
