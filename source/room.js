@@ -834,13 +834,14 @@ if(R.setTvSize)R.setTvSize(R.tvSize);
  pick(['E'],c=>c[0]>=318&&c[2]>195&&c[2]<425&&c[1]<106).forEach(hideAll);if(R.portant){hideAll(R.portant);used.add(R.portant)}
  if(R.L.fado)Object.defineProperty(R.L.fado,'intensity',{get:()=>0,set:()=>{},configurable:true});
  // chevet (+ lampe, Echo, multiprise) : à gauche de la tête du lit, contre le mur nord
- move(pick(['lit'],c=>c[0]<42&&c[2]>185&&c[2]<275&&c[1]<110),-H,427,0);['ns','candle2'].forEach(n=>lmove(n,-H,427,0));
+ pick(['lit'],c=>c[0]<42&&c[2]>185&&c[2]<275&&c[1]<110).forEach(hideAll);// plan 6 : plus de chevet (canapé-lit)
  // tapis berbère : au pied du lit côté porte (x 84-204, z 45-215)
- move(pick(['lit'],c=>c[1]<2.5&&c[0]>190&&c[0]<330&&c[2]>250&&c[2]<440),0,-116,-213);
+ move(pick(['lit'],c=>c[1]<2.5&&c[0]>190&&c[0]<330&&c[2]>250&&c[2]<440),H,-188,635);// plan 6 : tapis berbère devant le canapé, tourné (x 70-240, z 315-435)
  // lit : coin nord-est, tête contre le mur nord (x 204-360, z 0-199)
- move(pick(['lit'],()=>true),-H,631,0);['bed','head','arc'].forEach(n=>lmove(n,-H,631,0));
+ pick(['lit'],()=>true).forEach(hideAll);// plan 6 : le lit MALM est remplacé par le canapé-lit
+ ['bed','head','ns','candle2'].forEach(n=>{const l=R.L[n];if(l)Object.defineProperty(l,'intensity',{get:()=>0,set:()=>{},configurable:true})});
  // bureau, chaise, panier, poubelle : contre le mur ouest (x 0-80, z 295-455), écran contre le mur
- move(pick(['bur','pb'],()=>true),H,0,645);['desk','deskLed','shelf','mon','pc'].forEach(n=>lmove(n,H,0,645));
+ move(pick(['bur','pb'],()=>true),0,-70,0);['desk','deskLed','shelf','mon','pc'].forEach(n=>lmove(n,0,-70,0));// plan 6 : bureau contre le mur du haut (x 120-280), face au mur
  // mur à sneakers : entre l'armoire et le bureau (z 230-291)
  move(pick(['snk'],()=>true),0,0,41);lmove('sneak',0,0,41);
  // sansevière + son spot : près de la porte (coin nord-ouest, x 92-114, z 9-31)
@@ -848,9 +849,37 @@ if(R.setTvSize)R.setTvSize(R.tvSize);
  // monstera + son spot : à côté du bureau, devant la fenêtre à gauche (x 82-138, z 408-460)
  move(pick(['S'],(c,b)=>c[0]>190&&c[0]<265&&c[2]>395&&b[1][1]-b[0][1]<150&&b[1][0]-b[0][0]<90),0,-116,0);
  // cadres au-dessus du Kallax : recentrés sur le nouveau Kallax 2x4
- move(pick(['E'],c=>c[0]>354&&c[1]>105&&c[2]>195&&c[2]<280),0,0,51);
+ move(pick(['E'],c=>c[0]>354&&c[1]>105&&c[2]>195&&c[2]<280),0,0,134);// plan 6 : cadres centrés au-dessus du canapé
  // tour de traction : contre le mur sud à droite de la fenêtre (x 240-322, z 383-458), face au nord
- if(R.tower){R.tower.position.set(281,0,458);R.tower.rotation.y=Math.PI}
- R.plan=5}
+ if(R.tower){hideAll(R.tower);used.add(R.tower)}// plan 6 : tour remplacée par une barre de traction murale
+ // ---------- plan 6 (choisi par Enzo le 05/12/2026) : canapé-lit, coin TV, bureau en haut, barre murale ----------
+ // pouf du coin chill retiré ; affaires posées sur le Kallax retirées (la TV va dessus)
+ pick(['p5'],c=>c[0]>140&&c[0]<236&&c[2]>365&&c[1]<110).forEach(hideAll);
+ pick(['p5'],(c,b)=>c[0]>=318&&c[2]>213&&c[2]<364&&b[0][1]>=76.5).forEach(hideAll);
+ // Kallax 2x4 : du mur est au mur ouest (x 0-39, z 300-447), ouvert vers l'est
+ move(pick(['p5'],c=>c[0]>=318&&c[2]>213&&c[2]<364),Math.PI,360,662);
+ // haltères au sol (z 245 et 269) et banc replié debout (z 200-234) contre le mur est
+ move(pick(['p5'],c=>c[0]>=318&&c[2]>=364&&c[2]<420),0,0,-130);
+ move(pick(['p5'],c=>c[0]>=318&&c[2]>=420),0,0,-224);
+ ZN='p6';
+ const V6=(x,y,z)=>new THREE.Vector3(x,y,z),tb=(pts,r,m)=>{const cv={getPoint:t=>{const n=pts.length-1,f=Math.min(n-1e-6,t*n),i=Math.floor(f),u=f-i,a=pts[i],b=pts[i+1];return V6(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u)}};return add(new THREE.Mesh(new THREE.TubeGeometry(cv,8*(pts.length-1),r,10),m))};
+ // canapé convertible IKEA LYCKSELE MURBO (142 x 100 x 87 cm, assise 39 cm, couchage 140 x 188) contre le mur est (x 260-360, z 296-438), assise vers l'ouest
+ {const X0=260,X1=360,Z0=296,Z1=438,fab=M(0x4F5633,{roughness:.95}),fab2=M(0x5a6340,{roughness:.95}),fr=M(0x161515,{metalness:.5,roughness:.4});
+  [Z0+2,Z1-2].forEach(z=>{RB(X0+6,X1-4,0,4,z-2,z+2,.8,fr,null,1);RB(X1-12,X1-8,0,80,z-2,z+2,.8,fr,null,1);RB(X0+8,X0+12,0,26,z-2,z+2,.8,fr,null,1);
+   const a=RB(X0+10,X1-10,20,24,z-1.6,z+1.6,.6,fr,null,1)});// cadre métal noir (côtés), pieds
+  RB(X0+10,X1-10,22,25,Z0+3,Z1-3,.6,fr,null,1);
+  RB(X0,X0+62,25,39,Z0+1,Z1-1,4,fab,null,3);// assise (moitié du matelas)
+  B(X0+61.5,X0+62.5,26,38,Z0+3,Z1-3,M(0x2c3020,{roughness:1}));// pli entre les deux moitiés
+  const bk=RB(-6,6,0,60,Z0+1-367,Z1-1-367,4,fab2,null,3);bk.position.set(X1-20,62,367);bk.rotation.z=-.2;// dossier (autre moitié) incliné
+  [[Z0+8,Z0+12],[Z1-12,Z1-8]].forEach(([a,b])=>RB(X1-14,X1-4,26,84,a,b,1,fr,null,1))}
+ // TV TCL 55C69K (55", 123 x 71 cm, dalle 2,6 cm) sur le Kallax, écran vers l'est (vers le canapé)
+ {const tz=373.5,ty=86,blk=M(0x111214,{roughness:.35,metalness:.4}),scr=M(0x06070a,{roughness:.12,metalness:.5});
+  RB(14,18,ty,ty+71.5,tz-61.5,tz+61.5,.6,blk,null,2);B(18,18.4,ty+1,ty+70.5,tz-60.5,tz+60.5,scr);RB(10,14,ty+6,ty+50,tz-40,tz+40,1.5,blk,null,2);
+  [-44,44].forEach(dz=>{RB(6,30,77,79,tz+dz-2,tz+dz+2,.8,blk,null,1);RB(14,16,77,ty+4,tz+dz-1.5,tz+dz+1.5,.5,blk,null,1)});R.tv55=true}
+ // barre de traction murale pliable DOMYOS 57 cm sur le mur est (z 100-157), barre à 2,15 m, à 60 cm du mur
+ {const st=sportSt,foam=M(0x141414,{roughness:.95});
+  [104,153].forEach(z=>{RB(357,360,180,232,z-4,z+4,.8,st,null,1);tb([[358,226,z],[318,216,z],[302,215,z]],1.8,st);tb([[358,186,z],[330,206,z]],1.4,st)});
+  tb([[302,215,96],[302,215,161]],1.6,st);tb([[302,215,100],[302,215,112]],2.2,foam);tb([[302,215,145],[302,215,157]],2.2,foam)}
+ R.plan=6}
 return R}
 if(typeof module!=='undefined')module.exports=buildRoom;
