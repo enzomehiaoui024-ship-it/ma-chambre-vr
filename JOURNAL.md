@@ -494,3 +494,10 @@ Anciennes vues (pièce 3,60 × 3,60, gardées pour comparer ; la n° 6 montre le
 - Liste : gladom 14,99 € (ikea.fr), lampeo SANYA 46,92 € (vente-unique), lampeb Atmosphera 17,54 € (auchan.fr), plaidt Nelia 11,99 € (auchan.fr), skubb 7,99 € (prix FI, ikea.fr à vérifier). Total 3 363,19 → **3 462,62 €**.
 - Canapé-lit : on garde LYCKSELE MURBO (matelas prévu pour tous les soirs, 142 cm, rentre dans le plan). Alternative avec coffre intégré vue chez Conforama (KOURA, 193 cm de large, coffre 54 x 147 x 24) : ne rentre pas sans déplacer banc et haltères.
 - VR : 0 erreur, 358 lots, ~124 k triangles. Scores inchangés → **69/70**.
+
+## 2026-12-05 — Demande d'Enzo : canapé Simmons EVEIL, vraie table de chevet, panier à couette, palette beige et noir
+- Canapé : banquette BZ Simmons EVEIL beige (549,99 €, vente-unique, ressorts ensachés 13 cm, Slyde) à la place du LYCKSELE (budget d'Enzo 650-700 €). 3D : socle habillé, matelas plié en assise, dossier et 2 coussins de dossier, petits pieds noirs (x 260-360, z 294-439).
+- Palette beige et noir (choix d'Enzo, « plus simple ») : plaid crème SÖRBYSKOGEN (déjà dans la liste) au lieu du terracotta ; coussins beige / noir / crème ; affiches `poster2()` en traits noirs sur fond crème.
+- Rangement « rapide le matin » : table de chevet IKEA MALM 2 tiroirs brun noir (x 312-360, z 250-290) avec la lampe champignon blanche, téléphone, verre ; panier BRANÄS rotin 80 l à côté (x 262-308, z 247-293) pour la couette et l'oreiller. GLADOM, lampe orange, plaid terracotta et étui SKUBB → « REMPLACÉ » (Plus tard). Lumières lampC/lampK sur le chevet, blanc chaud.
+- Liste : canape 549,99 € (vérifié), chevet2 MALM 49,99 € (prix ES/LT, ikea.fr à vérifier), branas 49,99 € (ikea.fr). Total 3 462,62 → **3 631,70 €**.
+- VR : 0 erreur, 359 lots, ~124 k triangles. Scores inchangés → **69/70**.
