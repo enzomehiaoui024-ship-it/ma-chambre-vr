@@ -849,7 +849,7 @@ if(R.setTvSize)R.setTvSize(R.tvSize);
  ['bed','head','ns','candle2'].forEach(n=>{const l=R.L[n];if(l)Object.defineProperty(l,'intensity',{get:()=>0,set:()=>{},configurable:true})});
  // bureau, chaise, panier, poubelle : contre le mur ouest (x 0-80, z 295-455), écran contre le mur
  pick(['bur','pb'],c=>c[0]>330&&c[0]<342&&c[2]>58&&c[2]<70&&c[1]>74).forEach(hideAll);// plan 6 : plus de plantes (ZZ du bureau)
- move(pick(['bur','pb'],()=>true),0,-70,0);['desk','deskLed','shelf','mon','pc'].forEach(n=>lmove(n,0,-70,0));// plan 6 : bureau contre le mur du haut (x 120-280), face au mur
+ move(pick(['bur','pb'],()=>true),0,10,0);['desk','deskLed','shelf','mon','pc'].forEach(n=>lmove(n,0,10,0));// plan 6 : bureau dans l'angle nord-est (x 200-360, z 0-80), face au mur (05/12/2026)
  // mur à sneakers : entre l'armoire et le bureau (z 230-291)
  move(pick(['snk'],()=>true),0,0,41);lmove('sneak',0,0,41);
  // sansevière + son spot : près de la porte (coin nord-ouest, x 92-114, z 9-31)
@@ -883,10 +883,10 @@ if(R.setTvSize)R.setTvSize(R.tvSize);
  {const tz=373.5,ty=86,blk=M(0x111214,{roughness:.35,metalness:.4}),scr=M(0x06070a,{roughness:.12,metalness:.5});
   RB(14,18,ty,ty+71.5,tz-61.5,tz+61.5,.6,blk,null,2);B(18,18.4,ty+1,ty+70.5,tz-60.5,tz+60.5,scr);RB(10,14,ty+6,ty+50,tz-40,tz+40,1.5,blk,null,2);
   [-44,44].forEach(dz=>{RB(6,30,77,79,tz+dz-2,tz+dz+2,.8,blk,null,1);RB(14,16,77,ty+4,tz+dz-1.5,tz+dz+1.5,.5,blk,null,1)});R.tv55=true}
- // barre de traction murale pliable DOMYOS 57 cm sur le mur est (z 100-157), barre à 2,15 m, à 60 cm du mur
+ // barre de traction murale pliable DOMYOS 57 cm sur le mur nord, entre la porte et le bureau (x 106-171), barre à 2,15 m, à 58 cm du mur
  {const st=sportSt,foam=M(0x141414,{roughness:.95});
-  [104,153].forEach(z=>{RB(357,360,180,232,z-4,z+4,.8,st,null,1);tb([[358,226,z],[318,216,z],[302,215,z]],1.8,st);tb([[358,186,z],[330,206,z]],1.4,st)});
-  tb([[302,215,96],[302,215,161]],1.6,st);tb([[302,215,100],[302,215,112]],2.2,foam);tb([[302,215,145],[302,215,157]],2.2,foam)}
+  [113,164].forEach(x=>{RB(x-4,x+4,180,232,0,3,.8,st,null,1);tb([[x,226,2],[x,216,42],[x,215,58]],1.8,st);tb([[x,186,2],[x,206,30]],1.4,st)});
+  tb([[106,215,58],[171,215,58]],1.6,st);tb([[110,215,58],[122,215,58]],2.2,foam);tb([[155,215,58],[167,215,58]],2.2,foam)}
  // ---------- déco du plan 6, palette beige et noir (05/12/2026) ----------
  // plaid crème plié sur le canapé, coussins beige / noir / crème ; table de chevet MALM 2 tiroirs brun noir à la tête du lit (côté nord, contre le mur est)
  // avec la lampe champignon blanche ; panier BRANÄS (couette + oreiller la journée) juste à côté, pour tout ranger en 1 minute le matin

@@ -527,3 +527,8 @@ Anciennes vues (pièce 3,60 × 3,60, gardées pour comparer ; la n° 6 montre le
 
 ## 2026-12-05 — Demande d'Enzo : chaise moins chère
 - `chaise2` : IKEA MARKUS 199 € → IKEA FLINTAN avec accoudoirs noir 89,99 € (prix BE ; DE 69 € ; ikea.fr à vérifier). 3D : modèle MARKUS gardé pour l'instant (forme proche : dossier maille noir) → à remodéliser (FLINTAN sans appui-tête).
+
+## 2026-12-05 — Demande d'Enzo : bureau dans l'angle
+- Bureau (groupe bur + pb) déplacé de +10 en x au lieu de -70 : x 200-360, z 0-80, dans l'angle nord-est, face au mur ; lumières du bureau suivent. Barre de traction déplacée du mur est vers le mur nord, entre la porte et le bureau (x 106-171, à 58 cm du mur, 2,15 m). Catalogue (section plan 6 seulement), VR BLOCK, mesures, vues bureau / barre mis à jour.
+- Corrigé : l'id `barre` était utilisé 2 fois (barre de son Samsung retirée + barre de traction) → la barre de traction devient `traction` (sinon la barre de son pouvait réapparaître).
+- VR 0 erreur. Total inchangé (3 120,20 €).
