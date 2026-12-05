@@ -539,3 +539,9 @@ Anciennes vues (pièce 3,60 × 3,60, gardées pour comparer ; la n° 6 montre le
 - Vue « TV Ambilight » recadrée, mesures TV 75" et canapé → écran, zone VR bloquée pour le caisson. VR 0 erreur, 327 lots, 109 k triangles.
 - Total 3 120,20 → **4 073,19 €** (+952,99 €, dans le budget de 1 000 €).
 - À vérifier : la 75C6K Pro a ses pieds aux extrémités ; s'ils dépassent du Kallax (147 cm), prévoir un pied central ou un support mural.
+
+## 2026-12-05 — Demande d'Enzo : meuble TV aux bonnes dimensions, plus de sneakers, vue POV
+- Kallax 2x4 (REMPLACÉ) → banc TV **IKEA BESTÅ 180 x 42 x 39** brun noir / Hammarsmed anthracite (x 0-42, z 278-458), 298 € (prix DE, ikea.fr à vérifier). TV descendue : bas de l'écran y 50, centre y 98 (hauteur des yeux assis). Barre de son sur le BESTÅ, caisson décalé (x 45-85).
+- Étagères à sneakers + ruban LED + boîtes DRÖNA : ENLEVÉ (hors total, réversibles) ; zone `snk` cachée, lumière `sneak` éteinte.
+- Nouvelle vue « 🛋️ POV canapé » (yeux assis sur le canapé, x 316 y 108 z 368 → écran) ; bouton « Meuble TV » à la place de « Kallax et TV ».
+- Total 4 073,19 → **4 253,38 €**. VR 0 erreur.

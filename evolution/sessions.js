@@ -3,6 +3,20 @@
 window.SESSIONS = [
   {
     date: "2026-12-05",
+    titre: "Demande d'Enzo — meuble TV BESTÅ 180 cm, plus d'étagères à sneakers, vue POV canapé",
+    avant: 69, apres: 69,
+    scores: { meubles: [10, 10], eclairage: [10, 10], coherence: [10, 10], liste: [9.75, 9.75], vr: [9.5, 9.5], plan: [10, 10], video: [9.75, 9.75] },
+    changements: [
+      "Le Kallax est remplacé par un banc TV IKEA BESTÅ de 180 cm : la TV 75 pouces tient dessus, écran à hauteur des yeux",
+      "Les étagères à sneakers et leur ruban LED sont enlevés",
+      "Nouveau bouton « POV canapé » : la vue assis sur le canapé, face à la TV",
+      "Total 4 073,19 → 4 253,38 €"
+    ],
+    images: [["meuble_tv", "Kallax → BESTÅ 180 cm"], ["pov_canape", "Vue depuis le canapé"]],
+    ensuite: "Vérifier le prix du BESTÅ sur ikea.fr ; modéliser la chaise FLINTAN"
+  },
+  {
+    date: "2026-12-05",
     titre: "Demande d'Enzo — coin cinéma : TV 75 pouces, barre Dolby Atmos et Ambilight",
     avant: 69, apres: 69,
     scores: { meubles: [10, 10], eclairage: [10, 10], coherence: [10, 10], liste: [9.75, 9.75], vr: [9.5, 9.5], plan: [10, 10], video: [9.75, 9.75] },
