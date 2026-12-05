@@ -872,13 +872,19 @@ if(R.setTvSize)R.setTvSize(R.tvSize);
  move(pick(['p5'],c=>c[0]>=318&&c[2]>=420),0,0,-224);
  ZN='p6';
  const V6=(x,y,z)=>new THREE.Vector3(x,y,z),tb=(pts,r,m)=>{const cv={getPoint:t=>{const n=pts.length-1,f=Math.min(n-1e-6,t*n),i=Math.floor(f),u=f-i,a=pts[i],b=pts[i+1];return V6(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u)}};return add(new THREE.Mesh(new THREE.TubeGeometry(cv,8*(pts.length-1),r,10),m))};
- // banquette BZ Simmons EVEIL beige (≈ 145 x 100 x 90 cm, matelas ressorts ensachés 13 cm, couchage 138 x 188) contre le mur est (x 260-360, z 294-439), assise vers l'ouest
- {const X0=260,X1=360,Z0=294,Z1=439,fab=M(0xD9CCB6,{roughness:.97}),fab2=M(0xCFC1A9,{roughness:.97}),ft=M(0x161515,{roughness:.5});
-  [[X0+6,Z0+6],[X0+6,Z1-6],[X1-8,Z0+6],[X1-8,Z1-6]].forEach(([x,z])=>Cy(x,z,0,8,2,ft,1.6,10));// petits pieds noirs
-  RB(X0,X1-4,8,30,Z0,Z1,3,fab2,null,2);// socle (sommier replié, habillé de tissu)
-  RB(X0,X1-22,30,45,Z0+1,Z1-1,5,fab,null,3);B(X0+.5,X0+1,31,44,Z0+4,Z1-4,M(0xc4b59b,{roughness:1}));// matelas plié = assise
-  RB(X1-26,X1-2,30,90,Z0,Z1,6,fab2,null,3);// dossier
-  [[Z0+3,Z0+71],[Z0+74,Z1-3]].forEach(([a,b])=>{const c=RB(-9,9,0,46,a-366,b-366,8,fab,null,3);c.position.set(X1-30,44,366);c.rotation.z=-.18})}
+ // lit coffre Tina 140 x 190 tissu bouclé beige (205 x 150 x 88 cm, cadre 28 cm sur petits pieds, tête de lit 86 cm) — choisi le 05/12/2026 à la place du canapé-lit
+ // tête contre le mur est (x 155-360, z 291-441), pied vers la TV ; matelas VALEVÅG 24 cm ; couette beige, 2 oreillers, plaid crème au pied
+ {const X0=155,X1=360,Z0=291,Z1=441;let sb=11;const rb=()=>(sb=(sb*16807)%2147483647)/2147483647;
+  const bT=T(128,128,(g,w,h)=>{g.fillStyle='#DCD0BA';g.fillRect(0,0,w,h);for(let i=0;i<1400;i++){g.fillStyle=rb()<.5?'rgba(170,152,124,.35)':'rgba(250,244,232,.5)';g.beginPath();g.arc(rb()*w,rb()*h,.8+rb()*1.4,0,7);g.fill()}},4,4);
+  const fab=M(0xffffff,{map:bT,roughness:1}),ft=M(0x161515,{roughness:.5}),mat=M(0xF2EFE8,{roughness:.9}),duv=M(0xE3D6BF,{roughness:1}),sht=M(0xEFE7D8,{roughness:1});
+  [[X0+8,Z0+8],[X0+8,Z1-8],[X1-15,Z0+8],[X1-15,Z1-8],[X0+100,Z0+8],[X0+100,Z1-8]].forEach(([x,z])=>Cy(x,z,0,4,2,ft,1.4,10));// pieds
+  RB(X0,X1-6.5,4,32,Z0,Z1,2.5,fab,null,2);// cadre coffre habillé de bouclé
+  RB(X1-6.5,X1,2,90,Z0,Z1,3,fab,null,3);// tête de lit
+  RB(X0+4,X1-8,30,54,Z0+4,Z1-4,4,mat,null,3);// matelas VALEVÅG 24 cm
+  RB(X0+2,X1-62,50,58,Z0+1,Z1-1,4,duv,null,3);RB(X0+1,X0+4,38,56,Z0+1,Z1-1,2,duv,null,1);// couette (retombe au pied)
+  RB(X1-66,X1-56,52,59,Z0+2,Z1-2,3,sht,null,2);// revers du drap / couette
+  [[Z0+38],[Z1-38]].forEach(([z])=>RB(X1-48,X1-12,54,68,z-31,z+31,6,M(0xF6F1E8,{roughness:1}),null,3));// 2 oreillers 65 x 65 (vus de profil)
+  R.bed6=[X0,X1,Z0,Z1]}
  // coin cinéma (05/12/2026) : TV TCL 75C6K Pro (75", 167 x 96 cm) sur le Kallax, écran vers l'est (canapé à 2,4 m).
  // On reprend le groupe R.tvGrp (écran, Ambilight Govee, lumières tv/tvs) : tourné d'un demi-tour, posé sur ses pieds, sans support mural.
  {const tg=R.tvGrp,k=75/65,gx=14.6,gy=50,gz=368,blk=M(0x111214,{roughness:.35,metalness:.4});
@@ -907,10 +913,10 @@ if(R.setTvSize)R.setTvSize(R.tvSize);
   const wood=M(0xffffff,{map:woodT,roughness:.55}),felt=M(0x141312,{roughness:1});
   B(0,.9,39.2,240,227.5,460,felt);B(0,.9,0,39.2,227.5,277.5,felt);
   for(let z=228;z+1.8<=460;z+=2.86){const lo=(z>276&&z<458.5)?39.2:0;B(.9,2.1,lo,240,z,z+1.8,wood)}}
- // ruban LED Tapo L920-5 sous le canapé-lit (05/12/2026) : la ligne lumineuse sous le socle + le halo au sol ; couleur = s.G.bedLed des ambiances
+ // ruban LED Tapo L920-5 sous le lit (cadre) (05/12/2026) : la ligne lumineuse sous le socle + le halo au sol ; couleur = s.G.bedLed des ambiances
  {[].concat(R.G.bedLed||[]).forEach(hideAll);
-  const gb=noShadow(P(110,170,glow(0x000000,1),302,.6,366.5,0,-Math.PI/2));gb.material.map=softT;R.G.bedLed=[gb];
-  strip(261,262,7,7.8,298,435,'bedLed');strip(263,354,7,7.8,295.5,296.5,'bedLed');strip(263,354,7,7.8,436.5,437.5,'bedLed')}
+  const gb=noShadow(P(230,175,glow(0x000000,1),255,.6,366,0,-Math.PI/2));gb.material.map=softT;R.G.bedLed=[gb];
+  strip(156,157,2.8,3.6,296,436,'bedLed');strip(158,350,2.8,3.6,292.5,293.5,'bedLed');strip(158,350,2.8,3.6,438.5,439.5,'bedLed')}
  // Echo Show 5 (3e gén.) remis sur le chevet MALM (05/12/2026), contre le mur est, écran tourné vers l'oreiller : réveil + boutons des ambiances
  if(R.echoScreen){const g=R.echoScreen.parent;if(g.parent)g.parent.remove(g);sc.add(g);g.position.set(351,55,281);g.rotation.x=0;g.rotation.y=-1.13;g.rotation.z=0;
   (function sh(o){if(o.isMesh){o.visible=true;o.userData.removed=false}(o.children||[]).forEach(sh)})(g)}
@@ -922,17 +928,15 @@ if(R.setTvSize)R.setTvSize(R.tvSize);
  // plaid crème plié sur le canapé, coussins beige / noir / crème ; table de chevet MALM 2 tiroirs brun noir à la tête du lit (côté nord, contre le mur est)
  // avec la lampe champignon blanche ; panier BRANÄS (couette + oreiller la journée) juste à côté, pour tout ranger en 1 minute le matin
  {const crm=M(0xEDE5D3,{roughness:1}),blk=M(0x1c1a19,{roughness:.95}),bei=M(0xC9B79A,{roughness:.95});
-  RB(264,318,45,48.5,298,334,1.5,crm,null,2);RB(258.5,265,26,48,298,334,1.5,crm,null,2);// plaid plié + pan qui retombe
-  [[322,bei,-.3],[352,blk,-.28],[414,crm,-.32]].forEach(([z,m,r])=>{const c=RB(-6,6,-20,20,-21,21,6,m,null,3);c.position.set(322,64,z);c.rotation.z=r});
+  RB(168,212,58,61,293,439,1.5,crm,null,2);RB(156,159.5,36,61,300,430,1.5,crm,null,2);// plaid crème en travers au pied du lit + pan qui retombe
+  [[330,bei,-.35],[366,blk,-.3],[402,crm,-.35]].forEach(([z,m,r])=>{const c=RB(-6,6,-20,20,-21,21,6,m,null,3);c.position.set(330,74,z);c.rotation.z=r});// coussins devant les oreillers
   // MALM 2 tiroirs brun noir (40 x 48 x 55) : x 312-360, z 250-290, tiroirs vers l'ouest
   const bnm=bnV;RB(312,360,0,55,250,290,.6,bnm,null,2);[[3,26],[28,52]].forEach(([a,b])=>{RB(311.2,312.4,a,b,251,289,.4,bnm,null,1);B(311,311.2,a+1,b-1,251.5,288.5,M(0x0e0c0b))});
   // lampe champignon blanche en verre (Ø 15, h 18,5) + téléphone + verre d'eau sur le chevet
   R.G.lampLed=[];const wg=M(0xF4EFE6,{transparent:true,opacity:.9,roughness:.2});Lathe(338,55,270,[[0,0],[4.5,0],[3,1.5],[2.4,10],[0,10]],wg,18);Lathe(338,64.5,270,[[0,0],[7.5,0],[7.2,2.5],[5.5,6],[2.5,8],[0,8.5]],wg,24);
   R.G.lampLed.push(noShadow(S(338,67,270,3.5,MB(0x000000),1,.6,1,null,12)));
   RB(318,325,55,55.8,262,277,.4,M(0x111111,{roughness:.3}),null,1);Lathe(322,55,284,[[0,0],[3,0],[3.3,9],[3,9],[2.7,.5],[0,.5]],M(0xe8f0f2,{transparent:true,opacity:.35,roughness:.05}),16);
-  // panier à linge BRANÄS rotin 80 l (≈ 46 x 46 x 56) avec couvercle : x 262-308, z 247-293
-  const rat=M(0x8C6B47,{roughness:.95});RB(263,307,0,56,248,292,3,rat,null,2);RB(262,308,56,59,247,293,2,rat,null,2);
-  RB(281,289,59,61,262,278,1,M(0x6b4f30,{roughness:.9}),null,1)}
+  }
  // ---------- côté fenêtre refait (05/12/2026, palette beige et noir) : plus de guirlande ni de suspension macramé,
  // monstera dans un pot noir dans le coin gauche (x 52-108), table GLADOM noire sous la fenêtre avec un pothos dans un pot noir ----------
  pick(['p5'],c=>c[2]>428&&c[1]>180&&c[0]>85&&c[0]<275).forEach(hideAll);// guirlande
@@ -942,7 +946,7 @@ if(R.setTvSize)R.setTvSize(R.tvSize);
  pick(['p5'],c=>c[0]>25&&c[0]<95&&c[2]>175&&c[2]<245&&c[1]>90).forEach(hideAll);// pothos sur l'armoire
  // descente de lit : tapis à poils longs beige 80 x 150 (x 110-260, z 214-294), côté où Enzo se lève
  {let s4=5;const r4=()=>(s4=(s4*16807)%2147483647)/2147483647;const sh=T(256,128,(g,w,h)=>{g.fillStyle='#E3D8C4';g.fillRect(0,0,w,h);for(let i=0;i<2600;i++){const v=r4();g.fillStyle=v<.5?'rgba(180,165,140,.35)':'rgba(250,245,235,.45)';g.fillRect(r4()*w,r4()*h,1.5,2.5+r4()*3)}},2,1);
-  RB(110,260,0,2.6,214,294,1.2,M(0xffffff,{map:sh,roughness:1}),null,2)}
+  RB(165,315,0,2.6,210,290,1.2,M(0xffffff,{map:sh,roughness:1}),null,2)}
  PL('lampC',0xffd2a0,338,72,270,240,1.5);PL('lampK',0xffdcae,338,60,270,120,1.6);
  R.plan=6}
 return R}

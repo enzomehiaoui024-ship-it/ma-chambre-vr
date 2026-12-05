@@ -3,6 +3,20 @@
 window.SESSIONS = [
   {
     date: "2026-12-05",
+    titre: "Demande d'Enzo — retour à un vrai lit : lit coffre Tina 140 x 190",
+    avant: 69, apres: 69,
+    scores: { meubles: [10, 10], eclairage: [10, 10], coherence: [10, 10], liste: [9.75, 9.75], vr: [9.5, 9.5], plan: [10, 10], video: [9.75, 9.75] },
+    changements: [
+      "Le canapé-lit est remplacé par un lit coffre beige avec tête de lit (sommier relevable : grand rangement dessous)",
+      "Matelas IKEA VALEVÅG 24 cm à ressorts ensachés",
+      "LED sous le lit, plaid au pied, coussins, vue « POV lit » vers la TV",
+      "Total 4 551,09 → 4 670,10 €"
+    ],
+    images: [["vrai_lit", "Canapé-lit → lit coffre (ambiance Ciné)"], ["pov_lit", "La TV vue depuis l'oreiller"]],
+    ensuite: "Vérifier le prix du lit Tina en beige ; il reste environ 83 € sur les 500 €"
+  },
+  {
+    date: "2026-12-05",
     titre: "Demande d'Enzo — mur de tasseaux derrière la TV, LED sous le canapé, Echo Show 5",
     avant: 69, apres: 69,
     scores: { meubles: [10, 10], eclairage: [10, 10], coherence: [10, 10], liste: [9.75, 9.75], vr: [9.5, 9.5], plan: [10, 10], video: [9.75, 9.75] },
