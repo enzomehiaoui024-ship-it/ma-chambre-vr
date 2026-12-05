@@ -910,6 +910,9 @@ if(R.setTvSize)R.setTvSize(R.tvSize);
   [0,1,2,3].forEach(k=>{const a=k*Math.PI/2+.785,c=Math.cos(a),sn=Math.sin(a);const V8=(x,y,z)=>new THREE.Vector3(x,y,z);add(new THREE.Mesh(new THREE.TubeGeometry({getPoint:t=>V8(X+c*(9+9*t),49-49*t,Z+sn*(9+9*t))},4,.6,6),gb))});
   Lathe(X,53,Z,[[0,0],[6.5,0],[7.5,13],[7,13],[6,1],[0,1]],M(0x1a1918,{roughness:.6}),20);Cy(X,Z,64.6,65.2,7,soilM,null,14);
   pothos(X,65,Z,[[10,-6,34],[-9,-4,28],[4,9,22]])}
+ // descente de lit : tapis à poils longs beige 80 x 150 (x 110-260, z 214-294), côté où Enzo se lève
+ {let s4=5;const r4=()=>(s4=(s4*16807)%2147483647)/2147483647;const sh=T(256,128,(g,w,h)=>{g.fillStyle='#E3D8C4';g.fillRect(0,0,w,h);for(let i=0;i<2600;i++){const v=r4();g.fillStyle=v<.5?'rgba(180,165,140,.35)':'rgba(250,245,235,.45)';g.fillRect(r4()*w,r4()*h,1.5,2.5+r4()*3)}},2,1);
+  RB(110,260,0,2.6,214,294,1.2,M(0xffffff,{map:sh,roughness:1}),null,2)}
  PL('lampC',0xffd2a0,338,72,270,240,1.5);PL('lampK',0xffdcae,338,60,270,120,1.6);
  R.plan=6}
 return R}

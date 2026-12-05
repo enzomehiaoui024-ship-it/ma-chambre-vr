@@ -513,3 +513,6 @@ Anciennes vues (pièce 3,60 × 3,60, gardées pour comparer ; la n° 6 montre le
 - Rangement : panier BRANÄS et chevet MALM (déjà là) + 2 organiseurs UPPDATERA 1,99 € pour le tiroir.
 - Lumière et sommeil : 2 appliques LED Action 4,44 € (prix BE, à vérifier) ; rideaux en lin → rideaux occultants VILBORG beige 55,99 € (prix DE, à vérifier) ; la prise Tapo du chevet sert à la lampe.
 - Total 3 616,80 → **3 600,54 €**. 3D inchangée (rideaux déjà beige).
+
+## 2026-12-05 — Demande d'Enzo : tapis descente de lit
+- Tapis à poils longs beige 80 x 150 (x 110-260, z 214-294) le long du côté nord du canapé-lit ouvert ; texture poils générée. Liste : `descente` Ayyildiz 50,90 € (cdiscount.com) ; alternative IKEA VINDEBÄK à vérifier. VR 0 erreur, 348 lots.
