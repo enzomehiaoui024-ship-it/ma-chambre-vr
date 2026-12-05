@@ -3,6 +3,15 @@
 window.SESSIONS = [
   {
     date: "2026-12-05",
+    titre: "Demande d'Enzo — lumières cosy sans plafonnier, et option setup PS5 / PC 2028",
+    avant: 69, apres: 69,
+    scores: { meubles: [10, 10], eclairage: [10, 10], coherence: [10, 10], liste: [9.75, 9.75], vr: [9.5, 9.5], plan: [10, 10], video: [9.75, 9.75] },
+    changements: ["Plus de lumière au plafond : lampadaire VIDJA, 2 appliques au-dessus du lit, LED derrière la tête de lit", "Bouton « Setup » : PS5 ou PC 2028 (façon photo : 2 écrans superposés, panneaux 3D blancs, tour sur étagère bois)", "Liste : total selon le setup choisi (PS5 4 523,72 € / PC 7 264,66 €)"],
+    images: [["setup_pc", "Setup PS5 → setup PC"], ["lumieres_cosy", "Lumières cosy au-dessus du lit"]],
+    ensuite: "Choisir PS5 ou PC ; vérifier les prix PC le jour de l'achat"
+  },
+  {
+    date: "2026-12-05",
     titre: "Demande d'Enzo — lit tout noir",
     avant: 69, apres: 69,
     scores: { meubles: [10, 10], eclairage: [10, 10], coherence: [10, 10], liste: [9.75, 9.75], vr: [9.5, 9.5], plan: [10, 10], video: [9.75, 9.75] },

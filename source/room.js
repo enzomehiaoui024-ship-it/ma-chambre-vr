@@ -849,6 +849,12 @@ if(R.setTvSize)R.setTvSize(R.tvSize);
  ['bed','head','ns','candle2'].forEach(n=>{const l=R.L[n];if(l)Object.defineProperty(l,'intensity',{get:()=>0,set:()=>{},configurable:true})});
  // bureau, chaise, panier, poubelle : contre le mur ouest (x 0-80, z 295-455), écran contre le mur
  pick(['bur','pb'],c=>c[0]>330&&c[0]<342&&c[2]>58&&c[2]<70&&c[1]>74).forEach(hideAll);// plan 6 : plus de plantes (ZZ du bureau)
+ // setup du bureau (05/12/2026) : « ps5 » (de base) ou « pc » (setup PC 2028 façon photo d'Enzo), choisi par le bouton Setup (localStorage setup2, la page se recharge)
+ R.setup=(()=>{try{return (typeof localStorage!=='undefined'&&localStorage.getItem('setup2'))||'ps5'}catch(e){return 'ps5'}})();
+ const ps5M=pick(['bur'],c=>c[0]>194&&c[0]<226&&c[2]<40&&c[1]>70&&c[1]<125);move(ps5M,0,10,0);// la PS5 (cachée en setup PC)
+ const deskHi=pick(['bur','pb'],c=>c[1]>165);move(deskHi,0,10,0);// 2 petites étagères + déco au-dessus des écrans (remplacées en setup PC)
+ pick(['bur'],c=>c[0]>230&&c[0]<241&&c[2]>11&&c[2]<23&&c[1]>76&&c[1]<95).forEach(hideAll);// petite plante du bureau (plus de plantes)
+ const deskLat=pick(['bur'],c=>c[2]<3&&c[0]>226&&c[0]<290&&c[1]>120&&c[1]<145);move(deskLat,0,10,0);// pan de lattes derrière l'écran (remplacé par les panneaux 3D en setup PC)
  move(pick(['bur','pb'],()=>true),0,10,0);['desk','deskLed','shelf','mon','pc'].forEach(n=>lmove(n,0,10,0));// plan 6 : bureau dans l'angle nord-est (x 200-360, z 0-80), face au mur (05/12/2026)
  // mur à sneakers : entre l'armoire et le bureau (z 230-291)
  pick(['snk'],()=>true).forEach(hideAll);if(R.L.sneak)Object.defineProperty(R.L.sneak,'intensity',{get:()=>0,set:()=>{},configurable:true});[].concat(R.G.sneak||[]).forEach(hideAll);// plan 6 (05/12/2026) : plus d'étagères à sneakers
@@ -948,6 +954,52 @@ if(R.setTvSize)R.setTvSize(R.tvSize);
  {let s4=5;const r4=()=>(s4=(s4*16807)%2147483647)/2147483647;const sh=T(256,128,(g,w,h)=>{g.fillStyle='#E3D8C4';g.fillRect(0,0,w,h);for(let i=0;i<2600;i++){const v=r4();g.fillStyle=v<.5?'rgba(180,165,140,.35)':'rgba(250,245,235,.45)';g.fillRect(r4()*w,r4()*h,1.5,2.5+r4()*3)}},2,1);
   RB(165,315,0,2.6,210,290,1.2,M(0xffffff,{map:sh,roughness:1}),null,2)}
  PL('lampC',0xffd2a0,338,72,270,240,1.5);PL('lampK',0xffdcae,338,60,270,120,1.6);
+ // ---------- lumières (05/12/2026) : plus de plafonnier ; lumières cosy : lampadaire VIDJA, 2 appliques au-dessus du lit, ruban LED derrière la tête de lit ----------
+ {pick(['pend'],()=>true).forEach(hideAll);const z0=(o,k)=>{if(o)Object.defineProperty(o,k,{get:()=>0,set:()=>{},configurable:true})};z0(R.L.pend,'intensity');z0(R.pend,'emissiveIntensity');
+  const live=(o,k)=>{if(!o)return;let v=0;Object.defineProperty(o,k,{get:()=>v,set:x=>{v=x},configurable:true})};
+  // lampadaire IKEA VIDJA (H 138 cm, abat-jour tube textile Ø 19 cm) entre l'armoire et le meuble TV (x 22, z 252) ; lumière = « arc » des ambiances, halo = chillLed
+  {const X=22,Z=252,wh=M(0xF2EEE6,{roughness:1}),bk=M(0xEDEBE6,{roughness:.6});Cy(X,Z,0,2.5,13,bk,12,24);Cy(X,Z,2.5,36,.9,bk,.9,10);
+   Cy(X,Z,36,136,9.5,wh,9.5,28);Cy(X,Z,136,137,9.6,bk,9.6,28);const gl=noShadow(Cy(X,Z,35.5,136.5,10.2,glow(0x000000,.6),10.2,28));R.G.chillLed=[gl];
+   live(R.L.arc,'intensity');if(R.L.arc){R.L.arc.position.set(X+8,95,Z);if(R.L.arc.userData)R.L.arc.userData.spot=null}}
+  // 2 appliques LED noires pivotantes au-dessus de la tête de lit (z 300 et 432) ; lumière = « ns », ampoules = lampLed
+  {const bk=M(0x141414,{roughness:.4,metalness:.3});[300,432].forEach(z=>{RB(357.5,360,120,130,z-4,z+4,1,bk,null,1);RB(350,358,124,127,z-1.5,z+1.5,.8,bk,null,1);
+    Cy(348,z,118,126,3.2,bk,3.6,16);R.G.lampLed.push(noShadow(Cy(348,z,117.6,118.2,2.8,MB(0x000000),2.8,16)))});
+   live(R.L.ns,'intensity');if(R.L.ns){R.L.ns.position.set(345,115,366);if(R.L.ns.userData)R.L.ns.userData.spot=null}}
+  // ruban LED Tapo derrière la tête de lit : halo sur le mur ; lumière = « head », halo = headLed
+  {R.G.headLed=[mkGlow(150,70,359.3,112,366,-Math.PI/2)];strip(352,353,107.6,108.4,296,436,'headLed');live(R.L.head,'intensity');if(R.L.head){R.L.head.position.set(350,112,366);if(R.L.head.userData)R.L.head.userData.spot=null}}}
+ // ---------- setup PC 2028 (façon photo d'Enzo) : panneaux 3D blancs, 2 écrans l'un au-dessus de l'autre, grande étagère blanche + casque, tour sur étagère bois ----------
+ if(R.setup==='pc'){ps5M.concat(deskHi,deskLat).forEach(hideAll);
+  const wh=M(0xF4F3EF,{roughness:.45}),blk=M(0x151515,{roughness:.45,metalness:.4});
+  // panneaux muraux PVC 3D 50 x 50 (motif diamant) sur le mur du bureau : x 200-358, y 76-196
+  {const tile=T(256,256,(g,w,h)=>{const P=[[0,0],[w/2,h/2],[w,0],[w,h],[0,h]];const tri=(a,b,c,l)=>{g.fillStyle=`rgb(${l},${l},${l-4})`;g.beginPath();g.moveTo(...a);g.lineTo(...b);g.lineTo(...c);g.fill()};
+    const c=[w/2,h/2];tri([0,0],c,[w,0],246);tri([w,0],c,[w,h],222);tri([w,h],c,[0,h],205);tri([0,h],c,[0,0],236);
+    const q=[w/4,h/4];tri([0,0],q,[w/2,0],252);tri([0,0],q,[0,h/2],230)},3.16,2.4);
+   B(200,358,76,196,0,1.4,M(0xffffff,{map:tile,roughness:.7}))}
+  // grande étagère blanche 140 x 25 à 1,95 m + crochet et casque noir dessous + 2 objets noirs dessus
+  {RB(210,355,195,198,0,25,.6,wh,null,2);const hx=345;RB(hx-4,hx+4,192,195,8,16,.6,blk,null,1);tb([[hx,192,12],[hx,186,12],[hx,184,16]],.6,blk);
+   tb([[hx-9,170,12],[hx-10,180,12],[hx-6,187,12],[hx,189,12],[hx+6,187,12],[hx+10,180,12],[hx+9,170,12]],1.3,blk);
+   [hx-10.5,hx+10.5].forEach(x=>RB(x-2.5,x+2.5,161,175,6,18,2.4,blk,null,2));
+   RB(222,244,198,208,4,20,.8,M(0x1c1c1c,{roughness:.6}),null,1);RB(300,312,198,214,6,18,.8,M(0x262626,{roughness:.5}),null,1)}
+  // 2e écran 27" QHD (61,4 x 36,8 cm) au-dessus de l'OLED, légèrement penché vers l'avant, sur le 2e bras (mât rallongé)
+  {const g=Grp(298,155.5,15,0);g.rotation.x=.12;RB(-30.7,30.7,-18.4,18.4,-1.6,0,.5,blk,g,2);
+   const scr=T(512,300,(c,w,h)=>{const gr=c.createLinearGradient(0,0,w,h);gr.addColorStop(0,'#1a1430');gr.addColorStop(1,'#3a1d12');c.fillStyle=gr;c.fillRect(0,0,w,h);
+    [[.3,.5,'rgba(255,150,60,.55)',120],[.72,.42,'rgba(120,90,255,.45)',110]].forEach(([x,y,col,r])=>{const rg=c.createRadialGradient(w*x,h*y,4,w*x,h*y,r);rg.addColorStop(0,col);rg.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=rg;c.fillRect(0,0,w,h)});
+    c.fillStyle='rgba(255,255,255,.12)';c.fillRect(0,h-22,w,22)},1,1);
+   const sm2=MB(0xe6e6e6,{map:scr});if(R.screens.mon&&R.screens.mon.material)sm2.color=R.screens.mon.material.color;noShadow(P(60.2,35.6,sm2,0,0,.08,0,0,g));RB(-6,6,-6,6,-4,-1.6,.5,blk,g,2)}
+  Cy(338,4,100,160,1.6,blk,1.6,14);tb([[338,158,4],[330,158,6],[312,156,10],[300,155.5,11]],1.4,blk);
+  // tour Fractal North (21,5 x 46,9 x 44,7 cm) sur une étagère chêne 60 x 40 contre le mur de droite, à côté du bureau (x 316-360, z 86-134)
+  {const oak=M(0xC8A57A,{roughness:.6}),wal=M(0x4a3324,{roughness:.55}),glass=M(0x0b0c0e,{roughness:.05,metalness:.3,transparent:true,opacity:.55});
+   RB(320,360,70,73,86,134,.5,oak,null,2);[92,128].forEach(z=>{RB(357,360,50,70,z-1.5,z+1.5,.4,blk,null,1);tb([[358,52,z],[332,70,z]],.9,blk)});
+   const X0=315,X1=359.7,Y0=73,Y1=120,Z0=98,Z1=119.5;RB(X0+1,X1,Y0+1,Y1,Z0,Z1,1,M(0x1a1a1b,{roughness:.5,metalness:.4}),null,2);
+   for(let z=Z0+1.5;z<Z1-1.2;z+=1.6)B(X0,X0+1.2,Y0+3,Y1-3,z,z+1,wal);// façade lattes noyer
+   [[X0+3,Y0],[X1-3,Y0]].forEach(([x])=>[Z0+3,Z1-3].forEach(z=>Cy(x,z,Y0,Y0+1,1.2,blk,1.2,8)));
+   B(X0+3,X1-3,Y0+3,Y1-3,Z1,Z1+.3,glass);// vitre côté sud
+   RB(X0+8,X1-6,Y0+16,Y0+21,Z0+4,Z1-1.5,.6,M(0x2b2b2d,{metalness:.5,roughness:.4}),null,1);// carte graphique
+   RB(X1-18,X1-6,Y0+26,Y0+38,Z0+5,Z0+12,.6,M(0x111111,{metalness:.4}),null,1);// AIO / carte mère
+   R.G.pc=[noShadow(P(40,40,glow(0x000000,1),X0+22,Y0+24,Z1-.6,0,0)),noShadow(P(44,30,glow(0x000000,1),X0+22,Y0+1.5,Z0+10,0,-Math.PI/2))];
+   if(R.L.pc){R.L.pc.position.set(X0+22,Y0+24,Z1+6);if(R.L.pc.userData)R.L.pc.userData.spot=null}}}
+ // fiches cliquables : seulement celles du setup choisi (articles marqués « pc » ou « ps5 » dans la liste)
+ {const W=typeof window!=='undefined'?window:null;if(W&&W.CATALOG&&W.ITEMS){const tag={};W.ITEMS.forEach(d=>{if(d[12])tag[d[0]]=d[12]});W.CATALOG=W.CATALOG.filter(c=>!tag[c[1][0]]||tag[c[1][0]]===R.setup)}}
  R.plan=6}
 return R}
 if(typeof module!=='undefined')module.exports=buildRoom;

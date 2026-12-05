@@ -560,3 +560,10 @@ Anciennes vues (pièce 3,60 × 3,60, gardées pour comparer ; la n° 6 montre le
 ## 2026-12-05 — Demande d'Enzo : lit tout noir
 - Lit coffre Tina beige → **lit coffre TINO noir** simili cuir (207 x 148, tête matelassée ~103 cm, pieds chromés 5 cm), 299 € Auchan. Housse de couette → Lina 220x240 noire 28,99 € ; draps-housses → Lina 140x190 noirs 2 x 14,99 € ; nouvelles taies noires 65x65 (≈ 9,99 €, à vérifier). 3D : cadre, tête de lit avec coutures, drap, couette et oreillers noirs ; plaid crème gardé au pied pour le contraste.
 - Total 4 670,10 → **4 513,19 €** (-156,91 €). Reste ≈ 240 € sur les 500 €. VR 0 erreur.
+
+## 2026-12-05 — Demande d'Enzo : plus de plafonnier, lumières cosy, option setup PS5 / PC 2028
+- Plafonnier (suspension + ampoules Tapo E27) ENLEVÉ ; lumière `pend` et son émissif forcés à 0, maillages cachés.
+- Lumières cosy : lampadaire IKEA VIDJA (x 22, z 252, entre l'armoire et le meuble TV ; lumière = `arc`, halo = `chillLed`), 2 appliques noires au-dessus du lit (lumière = `ns`, ampoules dans `lampLed`), ruban LED derrière la tête de lit (lumière = `head`, halo = `headLed`). Ajouts liste : lampadaire 39,99 €, ampoules E14, prise Tapo P100.
+- Option setup : `R.setup` lu dans localStorage `setup2` (« ps5 » par défaut / « pc ») au chargement ; bouton « 🖥️ Setup » dans le plan 3D et dans le menu VR (ancien bouton taille TV) → recharge la page. Setup PC (photo d'Enzo) : panneaux PVC 3D blancs derrière le bureau, 2e écran 27" QHD au-dessus de l'OLED (couleur liée à l'écran principal), grande étagère blanche + casque accroché, tour Fractal North sur étagère chêne contre le mur est (x 315-360, z 86-134, y 73-120) avec vitre et lueur `pc`. PS5, petites étagères, pan de lattes et petite plante cachés en mode PC.
+- Liste : 13e champ `d[12]` = « pc » / « ps5 » ; boutons « Setup PS5 / Setup PC 2028 » (même clé localStorage) ; total et cartes filtrés. Composants PC = projection 2028 hypothétique d'Enzo (prix non vérifiés, notés comme tels).
+- Totaux : setup PS5 **4 523,72 €**, setup PC **7 264,66 €**. VR 0 erreur (302 lots, 77 k triangles).
