@@ -520,3 +520,7 @@ Anciennes vues (pièce 3,60 × 3,60, gardées pour comparer ; la n° 6 montre le
 ## 2026-12-05 — Demande d'Enzo : plus de plantes
 - 3D : monstera, sansevière (+ spot, lumière `spot` à 0), ZZ du bureau, pothos de l'armoire, table GLADOM + pothos sous la fenêtre retirés. Liste : monstera, ficus (sansevière), pothos2, potschill, pots, spots, gladom → L « ENLEVÉ le 05/12/2026 ». Catalogue et zones VR mis à jour.
 - Total 3 651,44 → **3 473,96 €** (coin chill 1 439,12 €, setup gaming 982,59 €, bureau 275,15 €, pratique 258,92 €, murs 213,92 €, sport 169,86 €, centre 78,43 €, lit 55,97 €).
+
+## 2026-12-05 — Demande d'Enzo : écran 27" OLED
+- AOC AG326UD 32" 4K (643,75 €) → ASUS ROG Strix XG27AQDMES 26,5" OLED QHD 240 Hz, dès 399 € (leDénicheur). 3D : écran 60,5 x 35,8 cm (centre y 114), barre lumineuse raccourcie ; boîte cliquable mise à jour. Un vrai 24" OLED n'existe presque pas (ASUS XG259QWPG 24,5" à 729,99 €).
+- Total 3 473,96 → **3 229,21 €**. VR 0 erreur, 325 lots.

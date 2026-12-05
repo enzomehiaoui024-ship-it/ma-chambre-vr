@@ -122,7 +122,7 @@ window.CATALOG = [
   [[273, 280, 0, 71, 34, 46], ["bureau", "cables"]],
   [[120, 128, 0, 4, 2, 78], ["bureau"]],
   [[272, 280, 0, 4, 2, 78], ["bureau"]],
-  [[182, 254, 95, 139, 8, 21], ["ecran", "ledecran"]],
+  [[187, 249, 95, 133, 8, 21], ["ecran", "ledecran"]],
   [[192, 244, 137, 141, 9, 19], ["lightbar"]],
   [[124, 140, 75.5, 117, 5, 33], ["ps5", "psvr2"]],
   [[139, 161, 75.5, 107, 40, 72], ["psvr2", "supvr"]],
@@ -638,10 +638,10 @@ R.G.shelf=[mkGlow(130,70,80,122,.8,0,0),mkGlow(110,60,80,75.6,40,0,-Math.PI/2)];
   [-1,1].forEach(d=>{const p=RB(d>0?2.6:-4.9,d>0?4.9:-2.6,2.6,41.2,-13,13,1.1,pw,g);p.rotation.z=d*.035;
    noShadow(B(d>0?2.75:-3.0,d>0?3.0:-2.75,8,36,12.4,12.9,MB(0x6fa6ff),g))});
   RB(-.9,.9,30,33,12.3,12.9,.3,M(0x1c1c1e,{roughness:.6}),g);S(-1.6,27,12.8,.45,M(0x2a2a2a),1,1,.4,g,10)}
- // écran principal 32" 4K QD-OLED (AOC AG326UD, 71,7 x 42,1 cm sans pied) sur son bras + barre lumineuse Xiaomi
- {const m=Grp(98,117,16,0);RB(-5,5,-5,5,-4,-1.4,.5,blk,m);arm(128,4,100,98,117,12);
-  const sm=screen(m,71.7,42.1,R.screens.mon.material);R.screens.mon.material.map=artT(72,42,47);R.screens.mon=sm;
-  RB(-25,25,21.6,23.6,-3.2,.4,.9,blk,m);noShadow(P(48,1.4,MB(0xfff1dc),0,21.55,-1.4,0,Math.PI/2,m))}
+ // écran principal 27" (26,5") OLED QHD 240 Hz (ASUS ROG Strix XG27AQDMES, ≈ 60,5 x 35,8 cm sans pied) sur son bras + barre lumineuse Xiaomi
+ {const m=Grp(98,114,16,0);RB(-5,5,-5,5,-4,-1.4,.5,blk,m);arm(128,4,100,98,114,12);
+  const sm=screen(m,60.5,35.8,R.screens.mon.material);R.screens.mon.material.map=artT(72,42,47);R.screens.mon=sm;
+  RB(-22,22,18.4,20.4,-3.2,.4,.9,blk,m);noShadow(P(42,1.4,MB(0xfff1dc),0,18.35,-1.4,0,Math.PI/2,m))}
  // câbles : écran le long du bras, PS5 derrière le bureau ; ils longent le dessous du bureau (attaches scratch) puis descendent à la multiprise
  {const cm=M(0x0e0e0e,{roughness:.8}),V=(x,y,z)=>new THREE.Vector3(x,y,z),cab=(a,b,c)=>add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(V(...a),V(...b),V(...c)),12,.32,5),cm));
   cab([100,110,11],[120,104,7.5],[126.6,99,5.8]);cab([126.6,99,5.8],[126.6,88,5.8],[126.6,77.5,5.8]);
