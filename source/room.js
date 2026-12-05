@@ -698,6 +698,65 @@ const sportSt=M(0x1b1b1d,{metalness:.55,roughness:.38}),sportRub=M(0x141414,{rou
  [375,399].forEach(z=>{const x=340;HC('x',x,10.6,z,1.5,40,bar,14);HC('x',x,10.6,z,1.9,13,M(0x2b2b2b,{roughness:.8}),14);
   [-1,1].forEach(sd=>{[[8.3,10.6,3.1],[11.6,10.6,3.1],[14.6,8.6,2.4]].forEach(([d,r,t])=>{HC('x',x+sd*d,10.6,z,r,t,disc,30);HC('x',x+sd*(d+t/2+.05),10.6,z,r*.55,.15,ring,24)});
    HC('x',x+sd*17.2,10.6,z,2.6,2.2,M(0x1e1e1e,{roughness:.5}),8)})})}
+// ---------- coin chill (demande d'Enzo, 05/12/2026) : devant la fenêtre, entre le monstera et la tour ----------
+// Pouf poire BANANAIR velours côtelé vert 105 x 85 cm (x 146-230, z 370-455), plante suspendue en macramé au-dessus
+// du monstera, pothos retombant sur l'armoire, guirlande guinguette (10 ampoules) le long de la tringle des rideaux.
+{let s3=11;const r3=()=>(s3=(s3*16807)%2147483647)/2147483647;
+ // surface fermée paramétrique F(u,v) -> [x,y,z] (u autour, v de bas en haut), normales vers l'extérieur du centre c
+ const blob=(F,NU,NV,m,c)=>{const P=[],N=[],U=[];const nr=(u,v)=>{const e=.002,a=F(u+e,v),b=F(u-e,v),d=F(u,Math.min(1,v+e)),f=F(u,Math.max(0,v-e));
+   const du=[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dv=[d[0]-f[0],d[1]-f[1],d[2]-f[2]];let n=[du[1]*dv[2]-du[2]*dv[1],du[2]*dv[0]-du[0]*dv[2],du[0]*dv[1]-du[1]*dv[0]];
+   if(Math.hypot(...du)<1e-4)return[0,v>.5?1:-1,0];n=n.map(q=>q*sg0);const l=Math.hypot(...n)||1;return n.map(q=>q/l)};
+  let sg0=1;{const p=F(.25,.5),n=nr(.25,.5),o=[p[0]-c[0],p[1]-c[1],p[2]-c[2]];if(n[0]*o[0]+n[1]*o[1]+n[2]*o[2]<0)sg0=-1}
+  const pt=(i,k)=>{const u=i/NU,v=k/NV;return[F(u,v),nr(u,v),[u*6,v*4]]};
+  for(let i=0;i<NU;i++)for(let k=0;k<NV;k++){const a=pt(i,k),b=pt(i+1,k),cc=pt(i+1,k+1),d=pt(i,k+1);
+   const f=[a,b,cc,a,cc,d],p0=a[0],p1=b[0],p2=cc[0],e1=[p1[0]-p0[0],p1[1]-p0[1],p1[2]-p0[2]],e2=[p2[0]-p0[0],p2[1]-p0[1],p2[2]-p0[2]];
+   const fn=[e1[1]*e2[2]-e1[2]*e2[1],e1[2]*e2[0]-e1[0]*e2[2],e1[0]*e2[1]-e1[1]*e2[0]],sg=fn[0]*a[1][0]+fn[1]*a[1][1]+fn[2]*a[1][2];
+   (sg>=0?f:[a,cc,b,a,d,cc]).forEach(q=>{P.push(...q[0]);N.push(...q[1]);U.push(...q[2])})}
+  return add(new THREE.Mesh({pos:new Float32Array(P),nor:new Float32Array(N),uv:new Float32Array(U)},m))};
+ // velours côtelé vert olive (côtes verticales + reflets doux)
+ const corT=T(256,256,(g,w,h)=>{g.fillStyle='#5f6a3c';g.fillRect(0,0,w,h);for(let x=0;x<w;x+=8){const gr=g.createLinearGradient(x,0,x+8,0);gr.addColorStop(0,'rgba(20,26,8,.42)');gr.addColorStop(.45,'rgba(170,180,120,.22)');gr.addColorStop(1,'rgba(20,26,8,.42)');g.fillStyle=gr;g.fillRect(x,0,8,h)}
+  for(let i=0;i<900;i++){g.fillStyle=`rgba(${r3()<.5?20:150},${r3()<.5?30:160},${r3()<.5?10:90},.08)`;g.fillRect(r3()*w,r3()*h,1.5,3)}},1,1);
+ const corM=M(0xffffff,{map:corT,roughness:.92});
+ // pouf poire : 85 cm de large, dossier haut (105 cm) penché vers la fenêtre, assise creusée côté pièce (nord), fond aplati
+ {const X=188,Z=412;
+  const F=(u,v)=>{const ph=u*Math.PI*2,c=Math.cos(ph),sn=Math.sin(ph),th=Math.PI*(1-v),st=Math.sin(th),ct=Math.cos(th);
+   let r=40*st*(1+.1*Math.max(0,-ct))*(1-.36*Math.max(0,ct)),y=ct>0?38+66*ct:38+46*ct;
+   if(y<4)y=4*Math.exp((y-4)/4);// fond écrasé au sol
+   const front=Math.pow(Math.max(0,-sn),1.4),up=ct<-.15?0:ct>.6?1:(t=>t*t*(3-2*t))((ct+.15)/.75);
+   r+=(1.2*Math.sin(ph*7+y*.13)+.8*Math.sin(ph*3-y*.07))*st*(1-.5*Math.max(0,ct));// plis du tissu
+   let x=X+r*c,z=Z+r*sn;
+   z+=26*front*up*st;y-=30*front*up*Math.max(0,ct)+5*front*up;// creux de l'assise
+   z+=8*Math.pow(Math.max(0,ct),1.5);// dossier penché vers la fenêtre
+   return[x,Math.max(0,y),z]};
+  blob(F,44,26,corM,[X,40,Z+6]);
+  RB(X-4,X+4,99,102,Z+12,Z+19,1.2,M(0x4d5631,{roughness:.9}),null,2)}// poignée de transport en haut du dossier
+ // plante suspendue : pothos dans un pot en terre cuite, support macramé IKEA MÄVINN accroché au plafond, au-dessus du monstera
+ {const hx=106,hz=424,hy=250,potY=163,cordM=M(0xEDE5D3,{roughness:1}),V=(x,y,z)=>new THREE.Vector3(x,y,z);
+  Cy(hx,hz,247,250,1.6,M(0xd9dadc,{metalness:.9,roughness:.25}),null,12);Cy(hx,hz,231,234,1.3,cordM,null,12);// crochet + anneau
+  Cy(hx,hz,203,207,1.4,cordM,null,10);// gros nœud
+  for(let i=0;i<4;i++){const a=i/4*Math.PI*2+.4,c=Math.cos(a),sn=Math.sin(a);
+   add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(V(hx,232,hz),V(hx+c*1.2,220,hz+sn*1.2),V(hx+c*.8,206,hz+sn*.8)),8,.32,5),cordM));
+   const mid=V(hx+c*5.5,188,hz+sn*5.5),bot=V(hx+c*7.2,potY+8,hz+sn*7.2);
+   add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(V(hx+c*.8,203,hz+sn*.8),V(hx+c*3,196,hz+sn*3),mid),8,.32,5),cordM));
+   add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(mid,V(hx+c*6.5,180,hz+sn*6.5),bot),8,.32,5),cordM));
+   Cy(hx+c*5.5,hz+sn*5.5,186.5,189.5,.8,cordM,null,8);// petits nœuds plats
+   const a2=a+Math.PI/4,c2=Math.cos(a2),s2=Math.sin(a2);// filet en losange sous le pot
+   add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(bot,V(hx+c2*4,potY-2,hz+s2*4),V(hx,potY-6,hz)),8,.3,5),cordM))}
+  Cy(hx,hz,potY-12,potY-6,.9,cordM,null,8);// franges du bas
+  for(let i=0;i<7;i++){const a=i/7*6.28;add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(V(hx,potY-9,hz),V(hx+Math.cos(a)*1.6,potY-16,hz+Math.sin(a)*1.6),V(hx+Math.cos(a)*2.4,potY-24-r3()*4,hz+Math.sin(a)*2.4)),6,.22,4),cordM))}
+  Lathe(hx,potY,hz,[[0,0],[5,0],[6.6,12],[6,12],[4.6,1],[0,1]],M(0xC56B45,{roughness:.8}),18);Cy(hx,hz,potY+10.6,potY+11.2,6.1,soilM,null,14);
+  pothos(hx,potY+11,hz,[[-9,-6,46],[8,-9,58],[3,10,34],[-6,9,40]])}
+ // pothos retombant sur l'armoire RAKKESTAD (pot terre cuite au bord avant, côté sud)
+ {const px=42,pz=206;Lathe(px,176,pz,[[0,0],[5,0],[6.4,11],[5.8,11],[4.6,1],[0,1]],M(0xC56B45,{roughness:.8}),18);Cy(px,pz,186.2,186.8,5.8,soilM,null,14);
+  pothos(px,187,pz,[[17,-6,62],[16,6,44],[14,-14,30],[6,14,52]])}
+ // guirlande guinguette : 10 ampoules LED le long de la tringle (x 92-268, z 437), deux arcs
+ {const cab=M(0x161515,{roughness:.6}),glass=M(0xf4efe2,{transparent:true,opacity:.38,roughness:.1}),V=(x,y,z)=>new THREE.Vector3(x,y,z),Zg=437;R.G.chillLed=[];
+  const sag=x=>{const s=x<180?(x-92)/88:(x-180)/88;return 223-17*4*s*(1-s)};
+  [[92,180],[180,268]].forEach(([a,b])=>add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(V(a,223,Zg),V((a+b)/2,189,Zg),V(b,223,Zg)),16,.28,5),cab)));
+  [[92,223],[180,223],[268,223]].forEach(([x,y])=>Cy(x,Zg,y-1,y+2.5,.9,cab,null,8));// attaches sur la tringle
+  for(let i=0;i<10;i++){const x=101+i*17.6,y=sag(x);Cy(x,Zg,y-4.2,y,.75,cab,null,10);// douille
+   const b=S(x,y-7.6,Zg,3.3,glass,1,1.15,1,null,14);b.castShadow=false;
+   const f=noShadow(S(x,y-7.6,Zg,1.5,MB(0x000000),1,1.4,1,null,10));R.G.chillLed.push(f)}}}
 ZN='fix';
 // ---------- lights ----------
 const amb=new THREE.HemisphereLight(0xfff6ea,0x9a8068,.6);sc.add(amb);R.amb=amb;
@@ -709,6 +768,7 @@ ZN='bur';PL('desk',0xfff0d8,50,89,16,170);PL('deskLed',0xff8a30,72,110,10,150,1.
 ZN='E';PL('tv',0xff8a30,357,147,259,230);PL('tvs',0xffb080,330,147,259,260);
 // TV 75 pouces choisie par Enzo le 22/11/2026 (TCL 75C69K, 167 x 96 cm) ; le bouton TV permet encore d'essayer 65 ou 85
 R.setTvSize(75);ZN='bur';PL('mon',0x7a6cff,98,113,30,170);PL('pc',0xb040ff,139,26,70,140);ZN='snk';PL('sneak',0xfff0d8,10,150,116,110);ZN='E';PL('spot',0xfff3dc,330,60,330,160);PL('candle',0xff9a40,345,88,233,150,1.6);ZN='lit';PL('candle2',0xff9a40,29,68,157,140,1.6);ZN='S';PL('candle3',0xff9a40,206,102,350,130,1.6);
+ZN='p5';PL('chill',0xffb866,180,200,428,240,1.4);// guirlande du coin chill (05/12/2026)
 {const sp=(n,d,c)=>{const l=Math.hypot(...d);R.L[n].userData.spot=[d[0]/l,d[1]/l,d[2]/l,c]};sp('arc',[0,-1,0],.15);sp('desk',[-23,-24,16],.45);sp('spot',[.15,1,.2],.55);sp('sneak',[0,-1,0],.1)}
 ['arc','fado','ns','spot'].forEach(n=>R.L[n].userData.sh=1);R.L.ns.userData.shO=[0,9,0];
 // déplacement final de chaque zone (pièce 3,60 x 4,60)

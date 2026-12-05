@@ -468,3 +468,13 @@ Anciennes vues (pièce 3,60 × 3,60, gardées pour comparer ; la n° 6 montre le
 - Score : 68,5 → 69/70 (cohérence et plan 3D à 10), aucun critère en baisse ; liste et prix inchangés.
 - Voir : https://enzomehiaoui024-ship-it.github.io/ma-chambre-vr/evolution.html
 - À décider : reculer la monstera de 10 cm (elle touche la chaise) ? Prix ikea.fr de l'armoire et du Kallax 2x4 ; vidéo à refaire avec la nouvelle visite.
+
+## 2026-12-05 — Demande d'Enzo : coin chill avec plantes (devant la fenêtre)
+- Enzo : « style chill et plantes, avec un coin pour me poser ». Place choisie : devant la fenêtre, entre le monstera et la tour (seul endroit libre qui garde ≥ 80 cm de passage ; le tapis berbère près de la porte aurait laissé ~60 cm devant l'armoire).
+- `room.js` (fin du bloc `p5`) : helper `blob(F,NU,NV,m,c)` (surface fermée paramétrique, normales par différences finies, orientées une fois, pôles à la verticale). Pouf poire BANANAIR 105 x 85 cm (x 146-230, z 370-455) : forme de poire, fond écrasé, creux d'assise côté nord, dossier penché vers la fenêtre, plis ; texture velours côtelé vert olive ; poignée. Suspension macramé MÄVINN (crochet au plafond en (106, 424), 4 cordons, nœuds, filet, franges) + pot terre cuite + `pothos()` ; pot + pothos sur l'armoire (vines qui retombent devant les portes). Guirlande 10 ampoules (câble en 2 arcs sous la tringle, douilles, verre transparent, filament `R.G.chillLed`) + lumière `chill` (zone p5).
+- `app_gl.js` / `app_vr.js` : `chill` dans LN et `chillLed` dans GN ; soir .55, nuit cosy .6, coucher .2, ciné .18, fête aux couleurs ; éteinte le jour et en gaming. Vue « Coin chill » (bouton dans `plan_gl.html`). VR : zone interdite du pouf.
+- `catalog.js` : 4 boîtes (pouf, suspension, pothos de l'armoire, guirlande) ; `mesures.js` : largeur du pouf, chaise ↔ pouf 12 cm.
+- Liste : zone « Coin chill » (mini-plan aussi) : `pouf` 69,29 € (bananair.fr, But, Castorama, Leroy Merlin le 05/12), `macrame` 4,99 € (prix DE/NL/AT, ikea.fr non vérifié), `pothos2` 2 × 12,99 €, `potschill` 2 × 6,99 €, `guirlande` INSPIRE Stella 24,90 € (leroymerlin.fr, sur secteur). Note des prises Tapo : la prise du FADO de la commode (retiré) sert à la guirlande. Total 2 991,33 → **3 130,47 €**.
+- Vues de contrôle : seules celles qui voient la fenêtre changent (pouf, guirlande, suspension, pothos de l'armoire) ; le reste identique (écart moyen < 3/255 = grain). Plan 3D sans erreur JS. VR : 0 erreur, 392 lots, ~145 k triangles (avant 368 / ~133 k).
+- Scores inchangés (demande d'Enzo, aucun critère en baisse) → **69/70**.
+- Ensuite : si c'est serré, pouf 80 x 70 cm ; prix ikea.fr de MÄVINN ; la visite automatique et les vidéos ne montrent pas encore le coin chill.

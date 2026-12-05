@@ -2,6 +2,21 @@
 // Images : evolution/<date>/avant_<nom>.jpg et apres_<nom>.jpg
 window.SESSIONS = [
   {
+    date: "2026-12-05",
+    titre: "Demande d'Enzo — un coin chill avec des plantes devant la fenêtre",
+    avant: 69, apres: 69,
+    scores: { meubles: [10, 10], eclairage: [10, 10], coherence: [10, 10], liste: [9.75, 9.75], vr: [9.5, 9.5], plan: [10, 10], video: [9.75, 9.75] },
+    changements: [
+      "Nouveau coin chill devant la fenêtre, entre le monstera et la tour : un pouf poire en velours côtelé vert olive (BANANAIR 105 x 85 cm, 69,29 €), avec le creux de l'assise côté chambre et le dossier vers la fenêtre",
+      "Une guirlande guinguette de 10 ampoules le long de la tringle des rideaux : éteinte le jour, ambrée le soir et en nuit cosy, aux couleurs de la fête ; branchée sur la prise Tapo du FADO de la commode (retiré), donc Alexa peut l'allumer",
+      "Plus de plantes : un pothos dans une suspension en macramé au-dessus du monstera, et un pothos qui retombe sur le devant de l'armoire",
+      "Liste d'achat : nouvelle zone « Coin chill » (5 lignes, 139,14 €) ; total 2 991,33 → 3 130,47 €",
+      "Plan 3D : bouton « Coin chill » ; toucher le pouf, la suspension, le pothos de l'armoire ou la guirlande ouvre leur fiche. En VR, on ne peut pas se téléporter dans le pouf"
+    ],
+    images: [["pouf", "Le pouf poire devant la fenêtre"], ["guirlande", "La guirlande le soir sur la tringle"], ["suspension", "Nuit cosy : pothos en macramé au-dessus du monstera"], ["bureau", "Le coin chill à côté du bureau, et le pothos sur l'armoire"], ["soir", "Le soir, vu depuis la porte"], ["dessus", "Vue de dessus"]],
+    ensuite: "Si le coin paraît serré (12 cm entre le pouf et la chaise ou la tour), passer au pouf 80 x 70 cm ; vérifier le prix ikea.fr de la suspension MÄVINN."
+  },
+  {
     date: "2026-11-30",
     titre: "Séance 40 — la vraie chaise IKEA MARKUS et une visite refaite pour le plan 5",
     avant: 68.5, apres: 69,

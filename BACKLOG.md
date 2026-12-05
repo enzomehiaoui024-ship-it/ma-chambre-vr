@@ -10,6 +10,7 @@
 - Proposer à Enzo une goulotte sous le bureau (achat, ~10 €) : les câbles sont pour l'instant tenus par des attaches.
 
 ## Éclairage
+- Guirlande du coin chill : petits halos (glow) autour des ampoules, et une ombre douce de la suspension en macramé le soir.
 - Ombres des lampes aussi en VR (fait dans le plan 3D, séance 28) : seulement si le Quest 2 reste ≥ 68 i/s (mesurer d'abord).
 - Ombres des bougies et de la lampe de bureau FORSÅ (ajouter une 5e tuile à l'atlas si le téléphone suit).
 - Reflets légers sur le parquet et l'écran de TV.
@@ -23,6 +24,7 @@
 - Tester sur le vrai Quest 2 et noter les images/s affichées dans le menu (demander à Enzo).
 
 ## Vidéo
+- Visite du plan 3D : ajouter un plan « Coin chill » (pouf, guirlande allumée le soir).
 - Visite du plan 3D refaite pour le plan 5 (séance 40) → refaire les vidéos normale + verticale avec `tools/render_video.py` (~1 h 30 chacune sur 2 cœurs) ; vérifier les cadrages en vertical (plan chaise à 29-31 s, plan sport).
 - Version C : la vidéo v6 montre encore la TV, le PS VR2, le lampadaire arc et les lattes → la refaire avec la chambre allégée.
 - Refaire la vidéo v6 (normale + verticale) : elle a été rendue avec le bug corrigé à la séance 38 (cadre du dossier de la chaise absent dans les plans rapprochés). Prévoir ~1 h 30 par vidéo sur une machine 2 cœurs.
@@ -30,6 +32,7 @@
 - Musique libre de droits pour les vidéos (si Enzo en fournit une).
 
 ## À demander à Enzo
+- Coin chill : pouf 105x85 (12 cm de la chaise et de la tour) ou 80x70 plus petit ? Prix ikea.fr de la suspension MÄVINN (édition limitée).
 - Prix ikea.fr de l'armoire RAKKESTAD 3 portes brun-noir et du Kallax 77x147 brun noir. Garder l'enceinte JBL Go 4 (bonus, 39,90 €) ? Prix ikea.fr des boîtes DRÖNA à vérifier.
 - Pothos : 4 dans la 3D (2 étagères du bureau, haut du portant, fenêtre) pour 3 dans la liste → en acheter un 4e (+12,99 €) ou en retirer un de la 3D ?
 - Nouvelle pièce : où sont l'interrupteur et les prises (quels murs) ? → nombre de multiprises (zone TV/Kallax : TV, barre de son, platine, enceintes, FADO = 5 prises, aucune multiprise prévue).

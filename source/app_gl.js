@@ -8,8 +8,8 @@ const hex=h=>[((h>>16)&255)/255,((h>>8)&255)/255,(h&255)/255];
 const mix=(a,b,t)=>a+(b-a)*t,mixc=(a,b,t)=>[mix(a[0],b[0],t),mix(a[1],b[1],t),mix(a[2],b[2],t)];
 const cl=(x,a,b)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{const t=cl((x-a)/(b-a),0,1);return t*t*(3-2*t)};
 function hsl(h,s,l){const f=n=>{const k=(n+h*12)%12,a=s*Math.min(l,1-l);return l-a*Math.max(-1,Math.min(k-3,9-k,1))};return[f(0),f(8),f(4)]}
-const LN=['pend','arc','ns','fado','desk','deskLed','shelf','bed','head','tv','tvs','mon','pc','sneak','spot','candle','candle2','candle3'];
-const GN=['bedLed','headLed','tvLed','monGlow','pc','shelf','sneak','deskLed'];
+const LN=['pend','arc','ns','fado','desk','deskLed','shelf','bed','head','tv','tvs','mon','pc','sneak','spot','candle','candle2','candle3','chill'];
+const GN=['bedLed','headLed','tvLed','monGlow','pc','shelf','sneak','deskLed','chillLed'];
 function st(o){const s={sunI:0,sunC:hex(0xfff0dc),elev:40,az:-17,ambI:.12,skyC:hex(0x8a96b8),gndC:hex(0x3a3040),sky:hex(0x26314f),expo:1.25,
 L:{},G:{},em:{pend:.05,arc:.05,ns:0,fado:.05,dl:0},tv:0,mon:0,shaft:0,dust:0,pcIn:hex(0),night:1,moon:.8,cand:0,fadoC:hex(0xffe2b0),ambi:0};LN.forEach(k=>s.L[k]=[hex(0xffd8a0),0]);GN.forEach(k=>s.G[k]=hex(0));
 for(const k in o){if(k=='L'||k=='G'||k=='em')Object.assign(s[k],o[k]);else s[k]=o[k]}return s}
@@ -17,23 +17,23 @@ const amber=hex(0xff8a2a),warm=hex(0xffcf94);
 const DAY=st({night:0,moon:0,pcIn:mixc([0,0,0],hex(0x8a3dff),.7),sunI:2.0,sunC:hex(0xfff1dc),elev:38,ambI:.62,skyC:hex(0xfff7ec),gndC:hex(0xa58b70),sky:hex(0xffffff),expo:1.05,mon:.95,shaft:.07,dust:1,
  L:{mon:[hex(0x9fb6ff),.25],spot:[hex(0xfff3dc),.15]},G:{monGlow:mixc([0,0,0],hex(0x6f8cff),.22)}});
 const GOLD=st({night:.12,moon:0,sunI:2.1,sunC:hex(0xff7a30),elev:10,az:-30,ambI:.22,skyC:hex(0xff9a60),gndC:hex(0x7a4a30),sky:hex(0xff8a50),expo:1.0,mon:.9,shaft:.12,dust:1,pcIn:mixc([0,0,0],hex(0x8a3dff),.7),
- L:{arc:[warm,.55],ns:[warm,.25],fado:[hex(0xffd9a8),.2],bed:[amber,.25],mon:[hex(0x9fb6ff),.3]},em:{arc:.55,ns:.3,fado:.25},G:{monGlow:[.08,.11,.25],bedLed:mixc([0,0,0],amber,.15)}});
+ L:{arc:[warm,.55],ns:[warm,.25],chill:[hex(0xffb866),.2],fado:[hex(0xffd9a8),.2],bed:[amber,.25],mon:[hex(0x9fb6ff),.3]},em:{arc:.55,ns:.3,fado:.25},G:{monGlow:[.08,.11,.25],bedLed:mixc([0,0,0],amber,.15),chillLed:[.8,.5,.22]}});
 const EVE=st({sunI:0,ambI:.12,sky:hex(0x1e2848),expo:1.12,tv:.95,mon:.25,cand:.6,pcIn:mixc([0,0,0],hex(0xff8a2a),.5),
- L:{pend:[hex(0xffe1b8),.4],arc:[warm,1.0],ns:[warm,.8],fado:[hex(0xffd9a8),.75],desk:[hex(0xfff0d8),.35],deskLed:[amber,.6],bed:[amber,.85],head:[amber,.7],candle:[hex(0xff9a40),.4],candle2:[hex(0xff9a40),.35],candle3:[hex(0xff9a40),.3],tv:[amber,.7],tvs:[hex(0xffb080),.35],sneak:[hex(0xfff0d8),.35],spot:[hex(0xfff3dc),.35],mon:[hex(0x9fb6ff),.12]},
- em:{pend:.5,arc:1.2,ns:.8,fado:.9,dl:1},G:{deskLed:mixc([0,0,0],amber,.42),bedLed:mixc([0,0,0],amber,.45),headLed:mixc([0,0,0],amber,.28),tvLed:mixc([0,0,0],amber,.32),sneak:[.25,.22,.18],shelf:[0,0,0]}});
+ L:{pend:[hex(0xffe1b8),.4],arc:[warm,1.0],ns:[warm,.8],fado:[hex(0xffd9a8),.75],desk:[hex(0xfff0d8),.35],deskLed:[amber,.6],bed:[amber,.85],head:[amber,.7],candle:[hex(0xff9a40),.4],candle2:[hex(0xff9a40),.35],candle3:[hex(0xff9a40),.3],chill:[hex(0xffb866),.55],tv:[amber,.7],tvs:[hex(0xffb080),.35],sneak:[hex(0xfff0d8),.35],spot:[hex(0xfff3dc),.35],mon:[hex(0x9fb6ff),.12]},
+ em:{pend:.5,arc:1.2,ns:.8,fado:.9,dl:1},G:{deskLed:mixc([0,0,0],amber,.42),bedLed:mixc([0,0,0],amber,.45),headLed:mixc([0,0,0],amber,.28),tvLed:mixc([0,0,0],amber,.32),sneak:[.25,.22,.18],shelf:[0,0,0],chillLed:[1,.62,.28]}});
 const vio=hex(0x8a3dff),cya=hex(0x22d8ff),mag=hex(0xff2fa8);
 const GAME=st({sunI:0,ambI:.08,skyC:hex(0x6a60a8),sky:hex(0x141a36),expo:1.1,tv:.25,mon:1,
  L:{deskLed:[vio,.9],arc:[vio,.6],ns:[cya,.5],bed:[vio,1.3],head:[cya,1.0],tv:[cya,1.0],mon:[hex(0x9fb6ff),.5],pc:[mag,1.2],shelf:[hex(0xb89cff),.3],sneak:[cya,.6],spot:[vio,.4]},
  em:{arc:.6,ns:.5},G:{deskLed:mixc([0,0,0],vio,.6),bedLed:mixc([0,0,0],vio,.75),headLed:mixc([0,0,0],cya,.45),tvLed:mixc([0,0,0],cya,.5),monGlow:mixc([0,0,0],hex(0x8a5cff),.3),pc:mixc([0,0,0],mag,.5),shelf:[.07,.08,.1],sneak:mixc([0,0,0],cya,.35)},pcIn:mag});
 function FETE(t){const s=st(GAME);const h=t*.22;const c=k=>hsl((h+k)%1,1,.55);
  s.L.bed=[c(0),1.4];s.L.head=[c(.25),1.1];s.L.tv=[c(.5),1.1];s.L.arc=[c(.75),.9];s.L.ns=[c(.1),.7];s.L.pc=[c(.6),1.2];s.L.sneak=[c(.4),.7];s.L.spot=[c(.85),.5];s.L.pend=[c(.3),.3];
- s.G.bedLed=mixc([0,0,0],c(0),.8);s.L.deskLed=[c(.15),.9];s.G.deskLed=mixc([0,0,0],c(.15),.6);s.G.headLed=mixc([0,0,0],c(.25),.5);s.G.tvLed=mixc([0,0,0],c(.5),.55);s.G.pc=mixc([0,0,0],c(.6),.6);s.G.sneak=mixc([0,0,0],c(.4),.4);s.pcIn=c(.6);s.em.arc=.9;s.tv=.6;return s}
+ s.G.bedLed=mixc([0,0,0],c(0),.8);s.L.deskLed=[c(.15),.9];s.G.deskLed=mixc([0,0,0],c(.15),.6);s.G.headLed=mixc([0,0,0],c(.25),.5);s.G.tvLed=mixc([0,0,0],c(.5),.55);s.G.pc=mixc([0,0,0],c(.6),.6);s.G.sneak=mixc([0,0,0],c(.4),.4);s.G.chillLed=mixc([0,0,0],c(.7),.9);s.L.chill=[c(.7),.5];s.pcIn=c(.6);s.em.arc=.9;s.tv=.6;return s}
 const ora=hex(0xffb877),ora2=hex(0xffc28a);
 const COSY=st({night:1,moon:1,cand:1,sunI:.42,sunC:hex(0x9fb2ff),elev:24,az:6,ambI:.06,skyC:hex(0x55669e),gndC:hex(0x3a2216),sky:hex(0x262c48),expo:1.05,tv:0,mon:.35,shaft:.035,dust:0,pcIn:mixc([0,0,0],ora,.25),fadoC:hex(0xff9a45),
- L:{deskLed:[hex(0xff7a2a),.55],arc:[ora,.85],ns:[ora,.7],fado:[ora2,.8],desk:[hex(0xffd2a0),.45],shelf:[hex(0xffd2a0),.3],bed:[hex(0xff7a2a),.6],head:[hex(0xff8a3a),.4],tv:[hex(0xff8a3a),.3],mon:[hex(0x9fb6ff),.12],pc:[ora,.25],sneak:[hex(0xffb070),.3],spot:[hex(0xffa860),.55],candle:[hex(0xff9a40),.55],candle2:[hex(0xff9a40),.5],candle3:[hex(0xff9a40),.45]},
- em:{pend:.03,arc:1.5,ns:1.1,fado:1.25,dl:1},G:{deskLed:mixc([0,0,0],hex(0xff6a1a),.4),bedLed:mixc([0,0,0],hex(0xff6a1a),.42),headLed:mixc([0,0,0],hex(0xff7a2a),.22),tvLed:mixc([0,0,0],hex(0xff7a2a),.18),shelf:[.14,.07,.02],sneak:[.16,.09,.04],pc:mixc([0,0,0],ora,.15)}});
+ L:{deskLed:[hex(0xff7a2a),.55],chill:[hex(0xffa850),.6],arc:[ora,.85],ns:[ora,.7],fado:[ora2,.8],desk:[hex(0xffd2a0),.45],shelf:[hex(0xffd2a0),.3],bed:[hex(0xff7a2a),.6],head:[hex(0xff8a3a),.4],tv:[hex(0xff8a3a),.3],mon:[hex(0x9fb6ff),.12],pc:[ora,.25],sneak:[hex(0xffb070),.3],spot:[hex(0xffa860),.55],candle:[hex(0xff9a40),.55],candle2:[hex(0xff9a40),.5],candle3:[hex(0xff9a40),.45]},
+ em:{pend:.03,arc:1.5,ns:1.1,fado:1.25,dl:1},G:{deskLed:mixc([0,0,0],hex(0xff6a1a),.4),bedLed:mixc([0,0,0],hex(0xff6a1a),.42),headLed:mixc([0,0,0],hex(0xff7a2a),.22),tvLed:mixc([0,0,0],hex(0xff7a2a),.18),shelf:[.14,.07,.02],sneak:[.16,.09,.04],pc:mixc([0,0,0],ora,.15),chillLed:[1,.58,.24]}});
 const CINE=st({night:1,moon:.7,cand:.5,sunI:.18,sunC:hex(0x9fb2ff),elev:24,az:6,ambI:.035,skyC:hex(0x55669e),gndC:hex(0x2a1a14),sky:hex(0x1c2238),expo:1.0,tv:.62,mon:0,ambi:1,
- L:{arc:[hex(0xffb877),.06],candle:[hex(0xff9a40),.2],candle2:[hex(0xff9a40),.16],candle3:[hex(0xff9a40),.12]},em:{arc:.2,pend:.02,fado:.05}});
+ L:{arc:[hex(0xffb877),.06],chill:[hex(0xffa850),.18],candle:[hex(0xff9a40),.2],candle2:[hex(0xff9a40),.16],candle3:[hex(0xff9a40),.12]},em:{arc:.2,pend:.02,fado:.05},G:{chillLed:[.55,.32,.13]}});
 function blend(a,b,t){if(t<=0)return a;if(t>=1)return b;const s=st({});for(const k in a){if(k=='L'){for(const n of LN)s.L[n]=[mixc(a.L[n][0],b.L[n][0],t),mix(a.L[n][1],b.L[n][1],t)]}else if(k=='G'){for(const n of GN)s.G[n]=mixc(a.G[n],b.G[n],t)}else if(k=='em'){for(const n in a.em)s.em[n]=mix(a.em[n],b.em[n],t)}else if(Array.isArray(a[k]))s[k]=mixc(a[k],b[k],t);else s[k]=mix(a[k],b[k],t)}return s}
 const SCHED=[[0,'DAY'],[35.8,'DAY'],[38,'GOLD'],[40.5,'EVE'],[43,'EVE'],[45.2,'COSY'],[50.5,'COSY'],[51.8,'GAME'],[57,'GAME'],[58.3,'FETE'],[63.4,'FETE'],[65.4,'EVE']];
 const getS=(n,t)=>n=='DAY'?DAY:n=='GOLD'?GOLD:n=='EVE'?EVE:n=='GAME'?GAME:n=='COSY'?COSY:n=='CINE'?CINE:FETE(t);
@@ -136,7 +136,7 @@ const cap=document.getElementById('cap'),capT=document.getElementById('capT'),ca
 function setMode(m){from=cur;mode=m;blendT=0;if(R.echoSet)R.echoSet(m);document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===m))}
 let auto=false,autoT=0;const KEYS=['cosy','jour','coucher','soir','gaming','fete','cine'];const autoB=document.getElementById('auto');function setAuto(on){auto=on;autoT=0;autoB.classList.toggle('on',on);autoB.textContent=on?'Arrêter le défilé':'Défilé de toutes les ambiances'}autoB.onclick=()=>{stopTour();setAuto(!auto);if(auto)setMode(KEYS[(KEYS.indexOf(mode)+1)%7])};
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{stopTour();setAuto(false);setMode(b.dataset.mode)});
-const VIEWS={ambi:[[35,140,359],[355,125,359]],fenetre:[[250,155,150],[160,120,430]],ens:[[560,500,780],[180,70,230]],lit:[[110,150,290],[290,55,90]],tv:[[130,150,200],[300,80,410]],vinyle:[[190,130,290],[345,50,290]],bureau:[[230,150,330],[30,95,375]],dessus:[[181,720,233],[180,0,230]],porte:[[270,150,300],[10,95,60]]};
+const VIEWS={chill:[[205,178,245],[180,70,430]],ambi:[[35,140,359],[355,125,359]],fenetre:[[250,155,150],[160,120,430]],ens:[[560,500,780],[180,70,230]],lit:[[110,150,290],[290,55,90]],tv:[[130,150,200],[300,80,410]],vinyle:[[190,130,290],[345,50,290]],bureau:[[230,150,330],[30,95,375]],dessus:[[181,720,233],[180,0,230]],porte:[[270,150,300],[10,95,60]]};
 function flyTo(k){stopTour();const v=VIEWS[k];fly={t:0,p0:cam.position.clone(),q0:tgt.clone(),p1:new THREE.Vector3(...v[0]),q1:new THREE.Vector3(...v[1])}}
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>flyTo(b.dataset.view));
 const playB=document.getElementById('play');
