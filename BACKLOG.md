@@ -1,6 +1,8 @@
 # Idées d'amélioration (à piocher, une ou deux par séance)
 
 ## Plan 3D
+- Plan 6 : bouton jour/nuit pour ouvrir le canapé-lit ; TV 55 pouces allumée en ambiance ciné (et Ambilight).
+- Visite automatique : refaire pour le plan 6.
 - Fiche du plan 3D : bouton pour ajouter/retirer l'article de « J'ai acheté » sans ouvrir la liste (à voir avec la liste qui garde son état en local).
 - Étagères flottantes Action : les modéliser ou retirer de la liste (à vérifier).
 
@@ -32,6 +34,7 @@
 - Musique libre de droits pour les vidéos (si Enzo en fournit une).
 
 ## À demander à Enzo
+- Plan 6 : la tour DH FitLife est-elle déjà achetée ? Couleur de la housse du canapé ? Murs en béton ou placo (barre murale) ? Déco du plan 6.
 - Coin chill : pouf 105x85 (12 cm de la chaise et de la tour) ou 80x70 plus petit ? Prix ikea.fr de la suspension MÄVINN (édition limitée).
 - Prix ikea.fr de l'armoire RAKKESTAD 3 portes brun-noir et du Kallax 77x147 brun noir. Garder l'enceinte JBL Go 4 (bonus, 39,90 €) ? Prix ikea.fr des boîtes DRÖNA à vérifier.
 - Pothos : 4 dans la 3D (2 étagères du bureau, haut du portant, fenêtre) pour 3 dans la liste → en acheter un 4e (+12,99 €) ou en retirer un de la 3D ?

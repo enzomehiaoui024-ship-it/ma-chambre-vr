@@ -3,6 +3,22 @@
 window.SESSIONS = [
   {
     date: "2026-12-05",
+    titre: "Demande d'Enzo — plan 6 : canapé-lit, coin TV et barre de traction murale",
+    avant: 69, apres: 69,
+    scores: { meubles: [10, 10], eclairage: [10, 10], coherence: [10, 10], liste: [9.75, 9.75], vr: [9.5, 9.5], plan: [10, 10], video: [9.75, 9.75] },
+    changements: [
+      "Le lit MALM est remplacé par un canapé-lit IKEA LYCKSELE MURBO (142 x 100 cm, couchage 140 x 188, matelas pour dormir toutes les nuits), contre le mur de droite, en bas",
+      "Coin TV : le Kallax 2x4 passe contre le mur de gauche, avec une TV 55 pouces dessus, face au canapé (2,2 m)",
+      "Le bureau va contre le mur du haut, face au mur ; la chaise roule vers le centre de la pièce",
+      "La tour de traction est remplacée par une barre murale pliable (0 cm au sol) ; banc replié et haltères contre le mur de droite",
+      "Le pouf, le chevet et sa lampe sont retirés ; le tapis berbère est devant le canapé ; les cadres sont au-dessus du canapé",
+      "Liste : canapé-lit 399 € (prix français à vérifier), TV 498,99 €, barre 49,99 € ; lit, matelas, chevet, lampe de chevet, tour et pouf passent en « Plus tard » (réversibles). Total 3 130,47 → 3 363,19 €"
+    ],
+    images: [["p6_dessus", "Vue de dessus : avant (plan 5) / après (plan 6)"], ["p6_canape", "Le canapé-lit à la place du coin sport"], ["p6_tv", "Le Kallax et la TV face au canapé"], ["p6_bureau", "Le bureau contre le mur du haut"], ["p6_barre", "La barre de traction murale"], ["p6_soir", "Le coin canapé le soir"]],
+    ensuite: "Déco du plan 6 (coussins, plaid, lampe à côté du canapé, plantes) ; montrer le canapé ouvert la nuit ; allumer la TV dans l'ambiance ciné ; refaire la visite et les vidéos."
+  },
+  {
+    date: "2026-12-05",
     titre: "Demande d'Enzo — un coin chill avec des plantes devant la fenêtre",
     avant: 69, apres: 69,
     scores: { meubles: [10, 10], eclairage: [10, 10], coherence: [10, 10], liste: [9.75, 9.75], vr: [9.5, 9.5], plan: [10, 10], video: [9.75, 9.75] },
