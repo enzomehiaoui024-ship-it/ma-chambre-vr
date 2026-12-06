@@ -10,6 +10,7 @@ Règle : **chaque version doit être meilleure que la précédente.** Chaque sé
 - Enzo démarre ses achats par le PC. Prix revérifiés : boîtier NZXT H9 Flow blanc 139,95 € chez LDLC (au lieu de 104,66 € Amazon.de relevé fin octobre, non confirmé) ; ventilateurs blancs ARGB = Antec Connect 120 x3 à 34,95 € LDLC (au lieu d'une estimation à 60 €).
 - Texte du bouton Setup PC corrigé (7800X3D et plus 7500X3D).
 - Tour : 2 068,17 € (RAM donnée par un ami). Écrans, bras, câble HDMI et bureau : 1 808,92 €.
+- Plan d'Enzo : 450 € maintenant, le reste en août 2027. Décembre = les 2 SSD (pénurie de mémoire). Prix revérifiés : WD SN7100 2 To 304,27 € (Rue du Commerce ; les 170,48 € n'existaient plus), PNY 1 To 133,46 € (leDénicheur), soit 437,73 €. Alimentation 69,99 € TopAchat (pour août).
 - Ensuite : vérifier la RAM de l'ami (DDR5, 2 barrettes identiques) avant de commander ; cocher « Acheté » au fur et à mesure.
 
 ## Grille de score (sur 10 chacun)
