@@ -978,25 +978,31 @@ if(R.setTvSize)R.setTvSize(R.tvSize);
     for(let i=0;i<3;i++){const x=rr()*w,y=rr()*h,r=80+rr()*90;const rg=c.createRadialGradient(x,y,4,x,y,r);rg.addColorStop(0,i%2?'rgba(120,90,255,.45)':'rgba(255,150,60,.55)');rg.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=rg;c.fillRect(0,0,w,h)}
     c.fillStyle='rgba(255,255,255,.12)';c.fillRect(0,h-20,w,20)},1,1);
   const mon=(g,w,h,tex)=>{RB(-w/2,w/2,-h/2,h/2,-1.6,0,.5,blk,g,2);const m=MB(0xe6e6e6,{map:tex});if(R.screens.mon&&R.screens.mon.material)m.color=R.screens.mon.material.color;noShadow(P(w-1.2,h-1.2,m,0,0,.08,0,0,g));RB(-6,6,-6,6,-4,-1.6,.5,blk,g,2)};
+  // bureau 180 x 80 cm blanc à pieds arche blancs (06/12/2026 : pour l'écran 39") à la place du TROTTEN 160 : x 180-360
+  kids.filter(k=>k.z==='bur').map(k=>[k.b[2],k.o]).filter(([c])=>c[2]>0&&c[2]<80&&((Math.abs(c[0]-270)<2&&c[1]>60&&c[1]<76)||((Math.abs(c[0]-195)<4||Math.abs(c[0]-345)<4)&&c[1]<74))).forEach(([c,o])=>hideAll(o));
+  {const top=M(0xF4F3EF,{roughness:.42}),leg=M(0xEDEDEA,{roughness:.35,metalness:.4});
+   RB(180,360,72.5,75,0,80,.8,top);
+   [184,356].forEach(x=>{RB(x-2.5,x+2.5,0,3,2,78,1,leg);RB(x-2,x+2,3,72.5,4,8,1,leg);RB(x-2,x+2,3,72.5,72,76,1,leg);RB(x-2,x+2,69,72.5,6,74,1,leg)});
+   RB(187,353,66,70,4,8,1,leg)}
   // ---------- coin bureau façon photos d'Enzo (06/12/2026) : 2 écrans, tasseaux qui tournent dans l'angle, étagères blanches en décalé,
   // étagères d'angle en bois foncé avec réglettes LED, fausses plantes retombantes, lampe tuyaux à ampoule filament, poster inventé ----------
   const K=(f)=>kids.filter(k=>k.z==='bur'&&f(k.b[2])).map(k=>k.o);
   if(deskLat)hideAll(deskLat);if(deskHiR)hideAll(deskHiR);deskHi.forEach(hideAll);
-  // écran principal 34" ultrawide incurvé 1800R (MSI MPG 341CQPX, ≈ 80,9 x 36,6 cm sans pied) sur son propre bras AOC AM400B (07/12 : 2 bras distincts)
+  // écran principal LG UltraGear Evo 39GX950B 39" 5K2K OLED incurvé (92,1 x 40,5 x 11,9 cm sans pied, 6,8 kg) sur son bras Arctic X1-3D
   K(c=>c[0]>300&&c[0]<332&&c[2]<14&&c[1]>70&&c[1]<122).forEach(hideAll);// ancien bras de l'OLED
-  {const om=R.screens.mon&&R.screens.mon.parent;if(om)hideAll(om);[].concat(R.G.monGlow||[]).forEach(m=>m.position.x=282);
-   const W=80.9,H=36.6,Rc=180,N=4,sw=W/N,src=document.createElement('canvas');src.width=1024;src.height=464;
-   {const c=src.getContext('2d');c.fillStyle='#07070a';c.fillRect(0,0,1024,464);
-    for(let k=0;k<5;k++){const gr=c.createLinearGradient(0,0,1024,0);gr.addColorStop(0,'rgba(255,90,40,0)');gr.addColorStop(.5,k%2?'rgba(255,150,80,.9)':'rgba(255,70,40,.85)');gr.addColorStop(1,'rgba(255,90,40,0)');
-     c.strokeStyle=gr;c.lineWidth=26-k*4;c.beginPath();c.moveTo(-40,380-k*40);c.bezierCurveTo(300,120+k*30,620,520-k*60,1064,90+k*50);c.stroke()}
-    c.fillStyle='rgba(255,255,255,.1)';c.fillRect(0,444,1024,20)}
-   const g=Grp(282,114,18,0);g.rotation.x=-.03;const sm=R.screens.mon&&R.screens.mon.material;
+  {const om=R.screens.mon&&R.screens.mon.parent;if(om)hideAll(om);[].concat(R.G.monGlow||[]).forEach(m=>m.position.x=272);
+   const W=92.1,H=40.5,Rc=110,N=6,sw=W/N,src=document.createElement('canvas');src.width=1536;src.height=648;
+   {const c=src.getContext('2d');c.fillStyle='#07070a';c.fillRect(0,0,1536,648);
+    for(let k=0;k<5;k++){const gr=c.createLinearGradient(0,0,1536,0);gr.addColorStop(0,'rgba(255,90,40,0)');gr.addColorStop(.5,k%2?'rgba(255,150,80,.9)':'rgba(255,70,40,.85)');gr.addColorStop(1,'rgba(255,90,40,0)');
+     c.strokeStyle=gr;c.lineWidth=26-k*4;c.beginPath();c.moveTo(-60,530-k*56);c.bezierCurveTo(450,170+k*42,930,730-k*84,1596,126+k*70);c.stroke()}
+    c.fillStyle='rgba(255,255,255,.1)';c.fillRect(0,620,1536,28)}
+   const g=Grp(272,116,20,0);g.rotation.x=-.03;const sm=R.screens.mon&&R.screens.mon.material;
    for(let i=0;i<N;i++){const th=(i-(N-1)/2)*sw/Rc,sg=Grp(Rc*Math.sin(th),0,Rc*(1-Math.cos(th)),-th,g);
     RB(-sw/2-.06,sw/2+.06,-H/2,H/2,-1.5,0,.25,blk,sg,1);
-    const tx=T(256,464,(c,w,h)=>c.drawImage(src,i*256,0,256,464,0,0,w,h),1,1);const m=MB(0xe6e6e6,{map:tx});if(sm)m.color=sm.color;noShadow(P(sw,H-1.2,m,0,0,.06,0,0,sg))}
+    const tx=T(256,648,(c,w,h)=>c.drawImage(src,i*256,0,256,648,0,0,w,h),1,1);const m=MB(0xe6e6e6,{map:tx});if(sm)m.color=sm.color;noShadow(P(sw,H-1.2,m,0,0,.06,0,0,sg))}
    RB(-15,15,-11,9,-6.5,-1.4,1.4,blk,g,2);RB(-5,5,-5,5,-8.5,-6.4,.5,blk,g);// boîtier arrière + plaque VESA 100
    // bras AOC AM400B : pince au bord arrière du bureau, mât, bras à ressort jusqu'à la plaque VESA
-   RB(278,286,71,77,0,8,.6,blk);Cy(282,4,77,103,1.6,blk,1.6,14);tb([[282,101,4],[284,106,6],[283,112,8.5],[282,114,9.3]],1.5,blk)}
+   RB(268,276,71,77,0,8,.6,blk);Cy(272,4,77,105,1.7,blk,1.7,14);tb([[272,103,4],[274,108,7],[273,114,9.5],[272,116,10.5]],1.6,blk)}
   // lampe NOOLI retirée (remplacée par la lampe tuyaux) ; bougie et dessous de verre déplacés devant la tour
   K(c=>c[0]>226&&c[0]<248&&c[2]>3&&c[2]<25&&c[1]>74&&c[1]<113).forEach(hideAll);
   K(c=>c[0]>333&&c[0]<346&&c[2]>22&&c[2]<38&&c[1]>74&&c[1]<92).forEach(o=>{o.position.x-=2;o.position.z+=36});
@@ -1041,8 +1047,8 @@ if(R.setTvSize)R.setTvSize(R.tvSize);
   // plus de lampe de bureau (demande d'Enzo, 06/12) : sa lumière est éteinte en setup PC
   if(R.L.desk)Object.defineProperty(R.L.desk,'intensity',{get:()=>0,set:()=>{},configurable:true});
   // écran vertical 27" QHD (36,8 x 61,4 cm) à gauche, tourné vers la chaise, sur son bras (pince à l'arrière gauche du bureau)
-  {const g=Grp(221,113,24,.42);mon(g,36.8,61.4,scrT(23,'#0f1a2c','#2a1430'));
-   RB(209,217,71,77,0,8,.6,blk,null,1);Cy(213,4,77,104,1.6,blk,1.6,14);tb([[213,102,4],[216,104,12],[219,108,19]],1.4,blk)}
+  {const g=Grp(203,113,24,.42);mon(g,36.8,61.4,scrT(23,'#0f1a2c','#2a1430'));
+   RB(191,199,71,77,0,8,.6,blk,null,1);Cy(195,4,77,104,1.6,blk,1.6,14);tb([[195,102,4],[198,104,12],[201,108,19]],1.4,blk)}
   // tour NZXT H9 Flow blanche 2025 (31,5 x 50,6 x 48,1 cm, liste d'achat du 06/12/2026) SUR le bureau, dans l'angle (photo 2 d'Enzo) :
   // vitres avant (vers la chambre) et côté gauche (vers la chaise), carte mère contre la cloison de droite, RX 9070 XT blanche,
   // watercooling 360 en haut, 3 ventilateurs 140 mm sur le côté avant droit, 3 × 120 mm en bas, 1 × 120 mm à l'arrière

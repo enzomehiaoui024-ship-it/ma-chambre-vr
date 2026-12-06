@@ -639,3 +639,7 @@ Anciennes vues (pièce 3,60 × 3,60, gardées pour comparer ; la n° 6 montre le
 ## 2026-12-06 — Demande d'Enzo : rideaux retirés
 - Liste : `rideaux` et `tringle` mis de côté (L). Modèle : R.curtains (rideaux + tringle) cachés.
 - Setup PC 6 117,18 € ; setup PS5 4 032,67 €.
+
+## 2026-12-06 — Demande d'Enzo : LG 39" 5K2K + bureau 180 x 80
+- Modèle : TROTTEN caché en setup PC, plateau blanc 180 x 80 (x 180-360) à pieds arche blancs ; écran vertical décalé à x 203 ; écran principal 39GX950B (92,1 x 40,5, Rc 110, 6 segments) centré x 272 sur bras pince x 268-276.
+- Liste : `ecran34` → LG 39GX950B 1 599 € ; `brasmain` → Arctic X1-3D 52,95 € ; `bureau180` Buroccasion occasion 214,80 € (pc), TROTTEN gardé pour le setup PS5. Setup PC 7 265,04 € ; PS5 4 032,67 €.

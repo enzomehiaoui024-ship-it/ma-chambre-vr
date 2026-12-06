@@ -3,6 +3,20 @@
 window.SESSIONS = [
   {
     date: "2026-12-06",
+    titre: "Demande d'Enzo — écran LG 39\" 5K2K et bureau 180 cm",
+    avant: 69, apres: 69,
+    scores: { meubles: [10, 10], eclairage: [10, 10], coherence: [10, 10], liste: [9.75, 9.75], vr: [9.5, 9.5], plan: [10, 10], video: [9.75, 9.75] },
+    changements: [
+      "Écran principal LG UltraGear Evo 39GX950B 39\" 5K2K OLED incurvé (92 cm) sur un bras Arctic X1-3D",
+      "Bureau blanc 180 x 80 cm à pieds arche blancs (20 cm de plus vers la porte)",
+      "Écran vertical décalé de 18 cm à gauche ; la tour reste dans l'angle",
+      "Setup PC complet : 6 117,18 → 7 265,04 €"
+    ],
+    images: [["lg39", "34\" sur bureau 160 → 39\" 5K2K sur bureau 180"]],
+    ensuite: "Guetter une promo sur le LG 39GX950B (vu à 1 395-1 499 €)"
+  },
+  {
+    date: "2026-12-06",
     titre: "Demande d'Enzo — écran 34 pouces, 2 bras séparés, sans petite lampe",
     avant: 69, apres: 69,
     scores: { meubles: [10, 10], eclairage: [10, 10], coherence: [10, 10], liste: [9.75, 9.75], vr: [9.5, 9.5], plan: [10, 10], video: [9.75, 9.75] },
