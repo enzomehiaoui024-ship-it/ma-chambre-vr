@@ -984,25 +984,28 @@ if(R.setTvSize)R.setTvSize(R.tvSize);
    RB(180,360,72.5,75,0,80,.8,top);
    [184,356].forEach(x=>{RB(x-2.5,x+2.5,0,3,2,78,1,leg);RB(x-2,x+2,3,72.5,4,8,1,leg);RB(x-2,x+2,3,72.5,72,76,1,leg);RB(x-2,x+2,69,72.5,6,74,1,leg)});
    RB(187,353,66,70,4,8,1,leg)}
+  // chaise MARKUS recentrée face à l'écran principal (x 280 → 272) ; point de vue assis : yeux à 1,22 m, à 78 cm de l'écran
+  kids.filter(k=>k.z==='bur'&&k.b[2][0]>262&&k.b[2][0]<282&&k.b[2][2]>88&&k.b[2][2]<128&&k.b[2][1]>25&&k.b[2][1]<95).forEach(k=>{k.o.position.x-=8});
+  R.seatPOV={eye:[272,122,98],look:[272,112,20]};
   // ---------- coin bureau façon photos d'Enzo (06/12/2026) : 2 écrans, tasseaux qui tournent dans l'angle, étagères blanches en décalé,
   // étagères d'angle en bois foncé avec réglettes LED, fausses plantes retombantes, lampe tuyaux à ampoule filament, poster inventé ----------
   const K=(f)=>kids.filter(k=>k.z==='bur'&&f(k.b[2])).map(k=>k.o);
   if(deskLat)hideAll(deskLat);if(deskHiR)hideAll(deskHiR);deskHi.forEach(hideAll);
-  // écran principal LG UltraGear Evo 39GX950B 39" 5K2K OLED incurvé (92,1 x 40,5 x 11,9 cm sans pied, 6,8 kg) sur son bras Arctic X1-3D
+  // écran principal LG UltraGear Evo 39GX950B 39" 5K2K OLED incurvé 1500R (92,1 x 40,5 x 11,9 cm sans pied, 6,8 kg, fiche LG) sur son bras Arctic X1-3D, centré face à la chaise (yeux à 1,22 m, 78 cm de l'écran)
   K(c=>c[0]>300&&c[0]<332&&c[2]<14&&c[1]>70&&c[1]<122).forEach(hideAll);// ancien bras de l'OLED
   {const om=R.screens.mon&&R.screens.mon.parent;if(om)hideAll(om);[].concat(R.G.monGlow||[]).forEach(m=>m.position.x=272);
-   const W=92.1,H=40.5,Rc=110,N=6,sw=W/N,src=document.createElement('canvas');src.width=1536;src.height=648;
+   const W=92.1,H=40.5,Rc=150,N=6,sw=W/N,src=document.createElement('canvas');src.width=1536;src.height=648;
    {const c=src.getContext('2d');c.fillStyle='#07070a';c.fillRect(0,0,1536,648);
     for(let k=0;k<5;k++){const gr=c.createLinearGradient(0,0,1536,0);gr.addColorStop(0,'rgba(255,90,40,0)');gr.addColorStop(.5,k%2?'rgba(255,150,80,.9)':'rgba(255,70,40,.85)');gr.addColorStop(1,'rgba(255,90,40,0)');
      c.strokeStyle=gr;c.lineWidth=26-k*4;c.beginPath();c.moveTo(-60,530-k*56);c.bezierCurveTo(450,170+k*42,930,730-k*84,1596,126+k*70);c.stroke()}
     c.fillStyle='rgba(255,255,255,.1)';c.fillRect(0,620,1536,28)}
-   const g=Grp(272,116,20,0);g.rotation.x=-.03;const sm=R.screens.mon&&R.screens.mon.material;
+   const g=Grp(272,114,20,0);g.rotation.x=-.05;const sm=R.screens.mon&&R.screens.mon.material;
    for(let i=0;i<N;i++){const th=(i-(N-1)/2)*sw/Rc,sg=Grp(Rc*Math.sin(th),0,Rc*(1-Math.cos(th)),-th,g);
     RB(-sw/2-.06,sw/2+.06,-H/2,H/2,-1.5,0,.25,blk,sg,1);
     const tx=T(256,648,(c,w,h)=>c.drawImage(src,i*256,0,256,648,0,0,w,h),1,1);const m=MB(0xe6e6e6,{map:tx});if(sm)m.color=sm.color;noShadow(P(sw,H-1.2,m,0,0,.06,0,0,sg))}
    RB(-15,15,-11,9,-6.5,-1.4,1.4,blk,g,2);RB(-5,5,-5,5,-8.5,-6.4,.5,blk,g);// boîtier arrière + plaque VESA 100
    // bras AOC AM400B : pince au bord arrière du bureau, mât, bras à ressort jusqu'à la plaque VESA
-   RB(268,276,71,77,0,8,.6,blk);Cy(272,4,77,105,1.7,blk,1.7,14);tb([[272,103,4],[274,108,7],[273,114,9.5],[272,116,10.5]],1.6,blk)}
+   RB(268,276,71,77,0,8,.6,blk);Cy(272,4,77,105,1.7,blk,1.7,14);tb([[272,103,4],[274,108,7],[273,112,9.5],[272,114,10.5]],1.6,blk)}
   // lampe NOOLI retirée (remplacée par la lampe tuyaux) ; bougie et dessous de verre déplacés devant la tour
   K(c=>c[0]>226&&c[0]<248&&c[2]>3&&c[2]<25&&c[1]>74&&c[1]<113).forEach(hideAll);
   K(c=>c[0]>333&&c[0]<346&&c[2]>22&&c[2]<38&&c[1]>74&&c[1]<92).forEach(o=>{o.position.x-=2;o.position.z+=36});
@@ -1047,8 +1050,8 @@ if(R.setTvSize)R.setTvSize(R.tvSize);
   // plus de lampe de bureau (demande d'Enzo, 06/12) : sa lumière est éteinte en setup PC
   if(R.L.desk)Object.defineProperty(R.L.desk,'intensity',{get:()=>0,set:()=>{},configurable:true});
   // écran vertical 27" QHD (36,8 x 61,4 cm) à gauche, tourné vers la chaise, sur son bras (pince à l'arrière gauche du bureau)
-  {const g=Grp(203,113,24,.42);mon(g,36.8,61.4,scrT(23,'#0f1a2c','#2a1430'));
-   RB(191,199,71,77,0,8,.6,blk,null,1);Cy(195,4,77,104,1.6,blk,1.6,14);tb([[195,102,4],[198,104,12],[201,108,19]],1.4,blk)}
+  {const ex=272,ez=98,vx=206,vz=24,g=Grp(vx,113,vz,Math.atan2(ex-vx,ez-vz));mon(g,36.8,61.4,scrT(23,'#0f1a2c','#2a1430'));// tourné vers les yeux de la personne assise
+   RB(193,201,71,77,0,8,.6,blk,null,1);Cy(197,4,77,104,1.6,blk,1.6,14);tb([[197,102,4],[200,104,12],[204,108,19]],1.4,blk)}
   // tour NZXT H9 Flow blanche 2025 (31,5 x 50,6 x 48,1 cm, liste d'achat du 06/12/2026) SUR le bureau, dans l'angle (photo 2 d'Enzo) :
   // vitres avant (vers la chambre) et côté gauche (vers la chaise), carte mère contre la cloison de droite, RX 9070 XT blanche,
   // watercooling 360 en haut, 3 ventilateurs 140 mm sur le côté avant droit, 3 × 120 mm en bas, 1 × 120 mm à l'arrière

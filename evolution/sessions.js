@@ -1,6 +1,8 @@
 // Une entrée par séance d'entraînement (la plus récente en premier).
 // Images : evolution/<date>/avant_<nom>.jpg et apres_<nom>.jpg
 window.SESSIONS = [
+{date:"2026-12-06",titre:"Séance — POV assis au bureau PC",avant:"La chaise était décalée et l'écran vertical ne regardait pas la personne assise.",apres:"Vue assise centrée sur l'écran 39 pouces, écrans tournés vers les yeux.",scores:{"Réalisme":[7,8],"Ergonomie":[6,8],"Ambiance":[8,8]},changements:["Chaise MARKUS recentrée face à l'écran 39 pouces (x 272).","Écran vertical tourné vers les yeux de la personne assise.","Écran LG 39 pouces : vraie courbure 1500R, haut de l'écran à hauteur des yeux, sur son bras Arctic X1-3D.","Nouveau bouton « POV assis » sur le plan 3D, et « S'asseoir au bureau » dans le menu VR.","Dimensions vérifiées : écran 92,1 x 40,5 cm, boîtier H9 Flow 31,5 x 50,6 x 48,1 cm, bureau 180 x 80 cm, clavier TKL 36 x 14 cm, souris G305."],images:[["pov_assis","Vue assise"],["bureau_dessus","Vue d'ensemble (après)"],["pov_gaming","Vue assise, ambiance gaming (après)"]],ensuite:"Tester la vue assise dans le casque."},
+
   {
     date: "2026-12-06",
     titre: "Demande d'Enzo — écran LG 39\" 5K2K et bureau 180 cm",

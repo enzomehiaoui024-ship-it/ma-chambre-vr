@@ -643,3 +643,9 @@ Anciennes vues (pièce 3,60 × 3,60, gardées pour comparer ; la n° 6 montre le
 ## 2026-12-06 — Demande d'Enzo : LG 39" 5K2K + bureau 180 x 80
 - Modèle : TROTTEN caché en setup PC, plateau blanc 180 x 80 (x 180-360) à pieds arche blancs ; écran vertical décalé à x 203 ; écran principal 39GX950B (92,1 x 40,5, Rc 110, 6 segments) centré x 272 sur bras pince x 268-276.
 - Liste : `ecran34` → LG 39GX950B 1 599 € ; `brasmain` → Arctic X1-3D 52,95 € ; `bureau180` Buroccasion occasion 214,80 € (pc), TROTTEN gardé pour le setup PS5. Setup PC 7 265,04 € ; PS5 4 032,67 €.
+
+## 2026-12-06 — POV assis au bureau PC
+- Chaise recentrée (x 272), écran vertical orienté vers les yeux (272, 122, 98), LG 39GX950B en 1500R (Rc 150), centre à 114 cm, bras Arctic X1-3D ajusté.
+- Plan 3D : vue « POV assis ». VR : « S'asseoir au bureau » place la tête à 1,22 m face à l'écran (setup PC) ; zone bloquée du bureau 176-360.
+- Dimensions vérifiées : LG 921,4 x 405 x 118,7 mm ; NZXT H9 Flow 315 x 506 x 481 mm ; bureau 180 x 80 x 75.
+- Tests VR : PC 73 k tris, PS5 64 k tris, pas d'erreur JS. Scores : réalisme 7→8, ergonomie 6→8, ambiance 8→8.
