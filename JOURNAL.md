@@ -628,3 +628,6 @@ Anciennes vues (pièce 3,60 × 3,60, gardées pour comparer ; la n° 6 montre le
 - `cpu` Ryzen 5 7500X3D 219 € ; `ssd` PNY CS1030 1 To 124,90 € ; `alim` Cooler Master 750 W 75 € ; `ecran34` AOC AG346UCD 549,90 € ; `bar6` Hisense HS2100 109,90 € (LDLC) au lieu de la Sony Bar 6.
 - Totaux : tour 1 581,69 € ; setup PC 7 154,07 → 6 458,09 € ; setup PS5 4 523,72 → 4 283,63 €.
 - Non retenus (proposés) : Govee, Echo Show, 2e lot de tasseaux TV, routeur VR, écran vertical plus tard.
+
+## 2026-12-06 — Demande d'Enzo : pas de VR dans la chambre pour l'instant
+- `routeurvr` mis de côté (L). Setup PC 6 368,14 €.
