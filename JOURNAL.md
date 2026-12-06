@@ -12,6 +12,7 @@ Règle : **chaque version doit être meilleure que la précédente.** Chaque sé
 - Tour : 2 068,17 € (RAM donnée par un ami). Écrans, bras, câble HDMI et bureau : 1 808,92 €.
 - Plan d'Enzo : 450 € maintenant, le reste en août 2027. Décembre = les 2 SSD (pénurie de mémoire). Prix revérifiés : WD SN7100 2 To 304,27 € (Rue du Commerce ; les 170,48 € n'existaient plus), PNY 1 To 133,46 € (leDénicheur), soit 437,73 €. Alimentation 69,99 € TopAchat (pour août).
 - DÉCISION FINALE (23h33) : Enzo a sa PS5, il garde son argent (450 € + ce qu'il aura en août) et attend le dernier trimestre 2027 pour une meilleure config au même prix. Aucun achat PC maintenant.
+- Config essentielle (Enzo, 23h40) : watercooling remplacé par ventirad Peerless Assassin 120 SE blanc ARGB (39,99 € Grosbill), 2e SSD et ventilateurs ARGB mis de côté. Tour : 1 989,09 € (avant 2 205,51 € aux prix du soir). Budget visé : ~1 550 € fin août (450 € + job d'été 35 h x 4 semaines) + job week-end dès 16 ans. À faire dans la 3D : remplacer le watercooling par le ventirad.
 - Ensuite : vérifier la RAM de l'ami (DDR5, 2 barrettes identiques) avant de commander ; cocher « Acheté » au fur et à mesure.
 
 ## Grille de score (sur 10 chacun)
