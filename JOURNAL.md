@@ -618,3 +618,8 @@ Anciennes vues (pièce 3,60 × 3,60, gardées pour comparer ; la n° 6 montre le
 - Liste : ecran2 → 1 écran, bras2 retiré, NOOLI et son ampoule gardées pour le setup PS5 ; ajouts PC : lampe tuyaux (prix estimé), ampoule tube ambrée, tasseaux (1 lot), 2 LACK 30x26, 2 réglettes Merida, 3 FEJKA retombantes, petites FEJKA, poster + cadre. Setup PC 6 909,71 € ; setup PS5 inchangé 4 523,72 €.
 - Score inchangé 69/70 (aucun critère en baisse).
 - Ensuite : vérifier le prix de la lampe tuyaux et des LACK sur ikea.fr.
+
+## 2026-12-06 — Demande d'Enzo : écran 34", 2 bras séparés, sans petite lampe
+- Modèle : OLED 27" caché en setup PC, remplacé par un 34" ultrawide incurvé 1800R (4 segments, fond d'écran orange inventé), centré x 282, sur son bras AM400B (pince x 278-286). Lampe tuyaux supprimée, lumière `desk` éteinte en setup PC. Plantes retombantes raccourcies ou déplacées pour ne pas passer devant l'écran.
+- Liste : `ecran34` MSI MPG 341CQPX 649,90 € (pc) ; l'OLED 27" `ecran` reste pour le setup PS5 ; `brasmain` AOC AM400B 39,99 € ; lampe tuyaux et ampoule tube retirées. Setup PC 7 154,07 € ; PS5 inchangé.
+- VR setup PC : aucune erreur JS.

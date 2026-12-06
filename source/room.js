@@ -979,10 +979,21 @@ if(R.setTvSize)R.setTvSize(R.tvSize);
   // étagères d'angle en bois foncé avec réglettes LED, fausses plantes retombantes, lampe tuyaux à ampoule filament, poster inventé ----------
   const K=(f)=>kids.filter(k=>k.z==='bur'&&f(k.b[2])).map(k=>k.o);
   if(deskLat)hideAll(deskLat);if(deskHiR)hideAll(deskHiR);deskHi.forEach(hideAll);
-  // OLED : plus de bras (photo 1 : écran sur son pied), décalé de 12 cm à gauche pour laisser l'angle à la tour
-  K(c=>c[0]>300&&c[0]<332&&c[2]<14&&c[1]>70&&c[1]<122).forEach(hideAll);
-  {const om=R.screens.mon&&R.screens.mon.parent;if(om)om.position.x-=12;[].concat(R.G.monGlow||[]).forEach(m=>m.position.x-=12);
-   RB(272,300,75,76.2,3,21,.6,blk);RB(283,289,76.2,110,6.5,10,.8,blk);RB(282,290,104,112,9,12.5,.6,blk)}
+  // écran principal 34" ultrawide incurvé 1800R (MSI MPG 341CQPX, ≈ 80,9 x 36,6 cm sans pied) sur son propre bras AOC AM400B (07/12 : 2 bras distincts)
+  K(c=>c[0]>300&&c[0]<332&&c[2]<14&&c[1]>70&&c[1]<122).forEach(hideAll);// ancien bras de l'OLED
+  {const om=R.screens.mon&&R.screens.mon.parent;if(om)hideAll(om);[].concat(R.G.monGlow||[]).forEach(m=>m.position.x=282);
+   const W=80.9,H=36.6,Rc=180,N=4,sw=W/N,src=document.createElement('canvas');src.width=1024;src.height=464;
+   {const c=src.getContext('2d');c.fillStyle='#07070a';c.fillRect(0,0,1024,464);
+    for(let k=0;k<5;k++){const gr=c.createLinearGradient(0,0,1024,0);gr.addColorStop(0,'rgba(255,90,40,0)');gr.addColorStop(.5,k%2?'rgba(255,150,80,.9)':'rgba(255,70,40,.85)');gr.addColorStop(1,'rgba(255,90,40,0)');
+     c.strokeStyle=gr;c.lineWidth=26-k*4;c.beginPath();c.moveTo(-40,380-k*40);c.bezierCurveTo(300,120+k*30,620,520-k*60,1064,90+k*50);c.stroke()}
+    c.fillStyle='rgba(255,255,255,.1)';c.fillRect(0,444,1024,20)}
+   const g=Grp(282,114,18,0);g.rotation.x=-.03;const sm=R.screens.mon&&R.screens.mon.material;
+   for(let i=0;i<N;i++){const th=(i-(N-1)/2)*sw/Rc,sg=Grp(Rc*Math.sin(th),0,Rc*(1-Math.cos(th)),-th,g);
+    RB(-sw/2-.06,sw/2+.06,-H/2,H/2,-1.5,0,.25,blk,sg,1);
+    const tx=T(256,464,(c,w,h)=>c.drawImage(src,i*256,0,256,464,0,0,w,h),1,1);const m=MB(0xe6e6e6,{map:tx});if(sm)m.color=sm.color;noShadow(P(sw,H-1.2,m,0,0,.06,0,0,sg))}
+   RB(-15,15,-11,9,-6.5,-1.4,1.4,blk,g,2);RB(-5,5,-5,5,-8.5,-6.4,.5,blk,g);// boîtier arrière + plaque VESA 100
+   // bras AOC AM400B : pince au bord arrière du bureau, mât, bras à ressort jusqu'à la plaque VESA
+   RB(278,286,71,77,0,8,.6,blk);Cy(282,4,77,103,1.6,blk,1.6,14);tb([[282,101,4],[284,106,6],[283,112,8.5],[282,114,9.3]],1.5,blk)}
   // lampe NOOLI retirée (remplacée par la lampe tuyaux) ; bougie et dessous de verre déplacés devant la tour
   K(c=>c[0]>226&&c[0]<248&&c[2]>3&&c[2]<25&&c[1]>74&&c[1]<113).forEach(hideAll);
   K(c=>c[0]>333&&c[0]<346&&c[2]>22&&c[2]<38&&c[1]>74&&c[1]<92).forEach(o=>{o.position.x-=2;o.position.z+=36});
@@ -1004,12 +1015,11 @@ if(R.setTvSize)R.setTvSize(R.tvSize);
     const n=Math.max(5,Math.round(drop/4.5));for(let j=1;j<=n;j++){const t=j/(n+.4),u=1-t,q=[0,1,2].map(k=>u*u*p0[k]+2*u*t*p1[k]+t*t*p2[k]);const g=Grp(q[0],q[1],q[2],(j*1.7+vi)%6.28);const L=leafPlane(3.4-t*.8,4.2-t*.9,pothosT,g);L.position.set((j%2?1:-1)*1.3,-.6,0);L.rotation.z=(j%2?-1:1)*.9;L.rotation.x=.4}})};
   // étagère blanche 1 (57 x 23,5 cm, Action) à gauche, au-dessus de l'écran vertical : 2 petits pots + plante retombante entre les écrans
   {const wS=M(0xF4F3EF,{roughness:.45});RB(203,260,166,169.6,0,23.5,.5,wS);
-   bush(212,169.6,11,4,7,7,4.2);blades(228,169.6,11,4.2,8,7,13,potG);
-   trail(249,169.6,13,5.5,9,[[-1,.3,38],[-.6,.8,52],[.2,1,46],[.8,.6,30],[1,-.2,24],[-.9,-.3,20]])}
+   trail(208,169.6,12,5.5,9,[[-1,.3,24],[-.6,.8,20],[.2,1,16],[-.9,-.3,26],[.6,.7,14]]);bush(228,169.6,11,4,7,7,4.2);blades(247,169.6,11,4.2,8,7,13,potG)}
   // étagère blanche 2, plus bas à droite, sur les tasseaux : plante en lames, petit pot, grande plante retombante au bout
   {const wS=M(0xF4F3EF,{roughness:.45});RB(268,324,146,149.6,0,25.6,.5,wS);
    blades(280,149.6,13,4.8,10,9,18);bush(296,149.6,13,3.6,6.5,6,3.8,potG);
-   trail(315,149.6,14,6,10,[[1,.4,14],[.7,.9,16],[-.3,1,15],[-1,.5,13],[.2,-.2,12]])}
+   trail(315,149.6,14,6,10,[[1,.4,10],[.7,.9,11],[-.3,1,10],[-1,.5,9],[.2,-.2,8]])}
   // angle : 2 petites étagères bois foncé sur les tasseaux du mur de droite, réglette LED blanc chaud dessous (comme la photo 2)
   {const dk=M(0x3b2a1f,{roughness:.55});
    RB(339.5,357.9,160,162.4,2.1,27,.4,dk);RB(339.5,357.9,192,194.4,2.1,31,.4,dk);
@@ -1025,13 +1035,8 @@ if(R.setTvSize)R.setTvSize(R.tvSize);
      g.fillStyle='#161210';let x=0,s=7;while(x<w){s=(s*16807)%2147483647;const bw=18+s%22,bh=60+(s>>3)%110;g.fillRect(x,h-bh,bw,bh);g.fillStyle='#f6c27a';for(let yy=h-bh+8;yy<h-6;yy+=12)for(let xx=x+4;xx<x+bw-4;xx+=8)if(((xx*7+yy*3)>>2)%5==0)g.fillRect(xx,yy,3,5);g.fillStyle='#161210';x+=bw+2}
      g.fillStyle='#161210';g.font='bold 22px sans-serif';g.fillText('SOIR',18,36);g.font='12px sans-serif';g.fillText('— 18:47 —',20,54)},1,1);
    RB(356.2,357.9,145,187,34,66,.4,M(0x111111,{roughness:.5}));noShadow(P(29.4,39.4,M(0xffffff,{map:pT,roughness:.7}),356.1,166,50,-Math.PI/2,0))}
-  // lampe en tuyaux de fonte noire, ampoule filament tube (s'allume avec les ambiances, comme l'ancienne lampe du bureau)
-  {const ir=M(0x1d1b1a,{roughness:.45,metalness:.6}),br=M(0x8a6a3a,{roughness:.35,metalness:.7});
-   const hp=(x,y,z,len,ax,r)=>{const m=Cy(x,z,y-len/2,y+len/2,r||1.05,ir,r||1.05,12);if(ax==='x')m.rotation.z=Math.PI/2;if(ax==='z')m.rotation.x=Math.PI/2;return m};
-   hp(250,76.1,12,14,'x',1);hp(250,76.1,12,10,'z',1);[243,257].forEach(x=>S(x,76.1,12,1.5,ir));S(250,76.4,12,1.9,ir);
-   hp(250,92,12,30,'y');S(250,107,12,1.6,ir);hp(250,107,17.5,11,'z');S(250,107,23,1.6,ir);hp(250,103.5,23,5,'y',1.5);Cy(250,23,100.2,101.4,1.6,br,1.6,12);
-   const bl=S(250,95.6,23,1.9,R.dlBulb,1,2.3,1);bl.castShadow=false;S(250,95.6,23,2.1,M(0xffa040,{transparent:true,opacity:.3,roughness:.05}),1,2.4,1).castShadow=false;
-   if(R.L.desk)R.L.desk.position.set(250,93,26)}
+  // plus de lampe de bureau (demande d'Enzo, 06/12) : sa lumière est éteinte en setup PC
+  if(R.L.desk)Object.defineProperty(R.L.desk,'intensity',{get:()=>0,set:()=>{},configurable:true});
   // écran vertical 27" QHD (36,8 x 61,4 cm) à gauche, tourné vers la chaise, sur son bras (pince à l'arrière gauche du bureau)
   {const g=Grp(221,113,24,.42);mon(g,36.8,61.4,scrT(23,'#0f1a2c','#2a1430'));
    RB(209,217,71,77,0,8,.6,blk,null,1);Cy(213,4,77,104,1.6,blk,1.6,14);tb([[213,102,4],[216,104,12],[219,108,19]],1.4,blk)}

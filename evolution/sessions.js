@@ -3,6 +3,20 @@
 window.SESSIONS = [
   {
     date: "2026-12-06",
+    titre: "Demande d'Enzo — écran 34 pouces, 2 bras séparés, sans petite lampe",
+    avant: 69, apres: 69,
+    scores: { meubles: [10, 10], eclairage: [10, 10], coherence: [10, 10], liste: [9.75, 9.75], vr: [9.5, 9.5], plan: [10, 10], video: [9.75, 9.75] },
+    changements: [
+      "Écran principal 34\" ultrawide OLED incurvé (MSI MPG 341CQPX) à la place de l'OLED 27\"",
+      "Chaque écran a son propre bras AOC AM400B (ergonomie)",
+      "Petite lampe retirée ; les plantes retombantes ne passent plus devant l'écran",
+      "Setup PC complet : 6 909,71 → 7 154,07 €"
+    ],
+    images: [["ecran34", "27\" sur pied → 34\" incurvé sur bras"]],
+    ensuite: "Comparer le MSI 341CQPX (240 Hz) et l'AOC AG346UCD (175 Hz, 100 € de moins)"
+  },
+  {
+    date: "2026-12-06",
     titre: "Demande d'Enzo — coin bureau façon ses 2 photos (setup PC)",
     avant: 69, apres: 69,
     scores: { meubles: [10, 10], eclairage: [10, 10], coherence: [10, 10], liste: [9.75, 9.75], vr: [9.5, 9.5], plan: [10, 10], video: [9.75, 9.75] },
