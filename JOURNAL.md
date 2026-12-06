@@ -571,3 +571,10 @@ Anciennes vues (pièce 3,60 × 3,60, gardées pour comparer ; la n° 6 montre le
 ## 2026-12-05 — Demande d'Enzo : setup PC = seulement la disposition des écrans
 - Setup PC simplifié : panneaux 3D, grande étagère + casque, étagère bois de la tour retirés (3D + liste) ; le bureau garde sa déco (étagère de droite remontée de 30 cm au-dessus du 2e écran). Ajout de l'écran vertical 27" à gauche (tourné vers la chaise, sur son bras `bras3`) ; `ecran2` passe à 2 écrans. Tour Fractal North au sol sous le bureau à droite, façade bois vers la chambre.
 - Totaux : PS5 4 523,72 € ; PC **7 354,70 €**. VR 0 erreur.
+
+## 2026-12-06 — Demande d'Enzo : setup PC = config blanche RX 9070 GRE (à acheter maintenant)
+- Composants « projection 2028 » (9800X3D, RTX 6080…) remplacés par la config blanche façon aquarium de sa photo : Ryzen 5 7500X3D 235 €, B650 Gaming X AX V2 150 €, 2 x 8 Go DDR5-6000 blanche ~320 € (non vérifié), RX 9070 GRE ~740 € (version blanche à revérifier), SSD 1 To ~150 €, Cooler Master 750 W V3 75 €, NZXT H9 Flow blanc 179,95 €, Thermalright Frozen Warframe 360 White (écran LCD) 94,23 €, ventilateurs + câbles blancs ~60 € (non vérifié).
+- Écrans inchangés : OLED ASUS XG27AQDMES (principal) + 2 x Asus TUF VG27AQE5A 27" QHD (haut + vertical).
+- Bouton « Setup PC 2028 » → « Setup PC » ; message : prix relevés le 06/12/2026.
+- Tour : 2 004,18 € ; total setup PC 7 354,70 → **6 921,88 €**. Setup PS5 inchangé (4 523,72 €). VR 0 erreur.
+- À faire : la 3D montre encore la tour Fractal North en bois → la remplacer par un NZXT H9 Flow blanc (50,6 x 31,5 x 48,1 cm) si Enzo est d'accord.
