@@ -18,7 +18,7 @@
 - Reflets légers sur le parquet et l'écran de TV.
 
 ## Liste d'achat
-- PC : objectif d'épargne 3 500 € pour mars 2028 (pire cas = config RTX 6080 complète ; si les prix baissent, le reste paie l'écran LG 39" et les extras). Enzo refait le point en NOVEMBRE 2027 (garde ~450 € + job d'été + job week-end dès 16 ans, config essentielle ~1 990 €). Refaire le point : prix RX 9070 XT (acheter si < 1 050 €), SSD, et vérifier s'il existe mieux pour le même budget (~2 070 € la tour).
+- PC : écran = attendre 2028 un 39" 5K2K OLED 240 Hz (dalle LG Display montrée au CES 2026), DP 2.1 UHBR20 ; GPU visé RTX 6080 (sinon RX 9070 XT + 34" 3440x1440 240-360 Hz). Objectif d'épargne 3 500 € pour mars 2028 (pire cas = config RTX 6080 complète ; si les prix baissent, le reste paie l'écran LG 39" et les extras). Enzo refait le point en NOVEMBRE 2027 (garde ~450 € + job d'été + job week-end dès 16 ans, config essentielle ~1 990 €). Refaire le point : prix RX 9070 XT (acheter si < 1 050 €), SSD, et vérifier s'il existe mieux pour le même budget (~2 070 € la tour).
 - Sansevière : vérifier la hauteur en magasin (viser 60-80 cm). Écran AG326UD : 643,75 € Amazon le 27/11 (TopAchat épuisé) → surveiller un retour sous 600 €. Tour DH FitLife : prix Amazon.fr à confirmer (illisible par robot ; deal à 74 € vu sur Dealabs il y a 2 semaines).
 - Vérifier à la réception que les spots des plantes se rallument seuls quand la prise Tapo remet le courant.
 - Revérifier chaque semaine : écran 32". PC « plus tard » (RTX 5070 Ti, SSD 2 To) : un coup d'œil par mois suffit. Prochaine fois : juste après le Black Friday (27/11) ; le code VISIONBF de l'écran et le 359 € Amazon du processeur peuvent disparaître.
