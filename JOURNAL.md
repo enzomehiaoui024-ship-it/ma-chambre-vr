@@ -623,3 +623,8 @@ Anciennes vues (pièce 3,60 × 3,60, gardées pour comparer ; la n° 6 montre le
 - Modèle : OLED 27" caché en setup PC, remplacé par un 34" ultrawide incurvé 1800R (4 segments, fond d'écran orange inventé), centré x 282, sur son bras AM400B (pince x 278-286). Lampe tuyaux supprimée, lumière `desk` éteinte en setup PC. Plantes retombantes raccourcies ou déplacées pour ne pas passer devant l'écran.
 - Liste : `ecran34` MSI MPG 341CQPX 649,90 € (pc) ; l'OLED 27" `ecran` reste pour le setup PS5 ; `brasmain` AOC AM400B 39,99 € ; lampe tuyaux et ampoule tube retirées. Setup PC 7 154,07 € ; PS5 inchangé.
 - VR setup PC : aucune erreur JS.
+
+## 2026-12-06 — Demande d'Enzo : économies (choix : PC sans perte en jeu + barre de son)
+- `cpu` Ryzen 5 7500X3D 219 € ; `ssd` PNY CS1030 1 To 124,90 € ; `alim` Cooler Master 750 W 75 € ; `ecran34` AOC AG346UCD 549,90 € ; `bar6` Hisense HS2100 109,90 € (LDLC) au lieu de la Sony Bar 6.
+- Totaux : tour 1 581,69 € ; setup PC 7 154,07 → 6 458,09 € ; setup PS5 4 523,72 → 4 283,63 €.
+- Non retenus (proposés) : Govee, Echo Show, 2e lot de tasseaux TV, routeur VR, écran vertical plus tard.
