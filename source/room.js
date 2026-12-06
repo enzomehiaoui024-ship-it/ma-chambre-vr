@@ -114,13 +114,13 @@ const bnV=M(0xffffff,{map:bnT,roughness:.5});
 
 ZN='S';
 // ---------- curtains DYTÅG linen (wave folds) + HUGAD rod ----------
-const rodM=M(C.black,{roughness:.3,metalness:.8});
+const rodM=M(C.black,{roughness:.3,metalness:.8});const _c0=sc.children.length;
 {const rod=new THREE.Mesh(new THREE.CylinderGeometry(1,1,180,12),rodM);rod.rotation.z=Math.PI/2;rod.position.set(180,224,347);add(rod)}
 S(89,224,347,2.4,rodM);S(271,224,347,2.4,rodM);B(95,97,218,226,354,360,rodM);B(263,265,218,226,354,360,rodM);
 const curM=M(0xffffff,{map:linT,roughness:1,side:THREE.DoubleSide});
 [[92,138],[222,268]].forEach(([a,b])=>{const n=9,w=(b-a)/n;for(let i=0;i<n;i++){const x=a+i*w+w/2;const zz=343+Math.sin(i*1.7)*2.2;const m=RB(x-w*.62,x+w*.62,1.5,221,zz-2.2,zz+2.2,2,curM);}
  for(let i=0;i<n;i++)S(a+i*w+w/2,222,343,1.1,rodM)});
-
+R.curtains=sc.children.slice(_c0);
 ZN='fix';
 // ---------- porte (mur ouest, ouverte contre le mur nord) + chambranle + couloir ----------
 const pl2=M(C.white,{roughness:.55});B(-4,3,0,209,DZ0-4,DZ0,pl2);B(-4,3,0,209,DZ1,DZ1+4,pl2);B(-4,3,205,209,DZ0-4,DZ1+4,pl2);
@@ -927,7 +927,9 @@ if(R.setTvSize)R.setTvSize(R.tvSize);
   strip(154,155,4,4.8,297,435,'bedLed');strip(156,350,4,4.8,293,294,'bedLed');strip(156,350,4,4.8,438,439,'bedLed')}
  // Echo Show 5 (3e gén.) remis sur le chevet MALM (05/12/2026), contre le mur est, écran tourné vers l'oreiller : réveil + boutons des ambiances
  if(R.echoScreen){const g=R.echoScreen.parent;if(g.parent)g.parent.remove(g);sc.add(g);g.position.set(351,55,281);g.rotation.x=0;g.rotation.y=-1.13;g.rotation.z=0;
-  hideAll(g)}// Echo Show 5 retiré (économie choisie par Enzo le 06/12/2026) : les lumières se pilotent avec le téléphone
+  hideAll(g)}
+ (R.curtains||[]).forEach(hideAll);// rideaux et tringle retirés (économie choisie par Enzo le 06/12/2026)
+ // Echo Show 5 retiré (économie choisie par Enzo le 06/12/2026) : les lumières se pilotent avec le téléphone
  // barre de traction murale pliable DOMYOS 57 cm sur le mur nord, entre la porte et le bureau (x 106-171), barre à 2,15 m, à 58 cm du mur
  {const st=sportSt,foam=M(0x141414,{roughness:.95});
   [113,164].forEach(x=>{RB(x-4,x+4,180,232,0,3,.8,st,null,1);tb([[x,226,2],[x,216,42],[x,215,58]],1.8,st);tb([[x,186,2],[x,206,30]],1.4,st)});

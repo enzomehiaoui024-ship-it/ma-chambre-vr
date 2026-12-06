@@ -635,3 +635,7 @@ Anciennes vues (pièce 3,60 × 3,60, gardées pour comparer ; la n° 6 montre le
 ## 2026-12-06 — Demande d'Enzo : autres économies (choix : pas de Govee ni d'Echo Show)
 - Liste : `govee` et `echo` mis de côté (L). Modèle : halos Ambilight et caméra Govee retirés, Echo Show caché sur le chevet.
 - Setup PC 6 181,16 € ; setup PS5 4 096,65 €. VR sans erreur.
+
+## 2026-12-06 — Demande d'Enzo : rideaux retirés
+- Liste : `rideaux` et `tringle` mis de côté (L). Modèle : R.curtains (rideaux + tringle) cachés.
+- Setup PC 6 117,18 € ; setup PS5 4 032,67 €.
