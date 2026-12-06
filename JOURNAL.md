@@ -584,3 +584,9 @@ Anciennes vues (pièce 3,60 × 3,60, gardées pour comparer ; la n° 6 montre le
 - Rendu 3D du PC (artifact 1062dde3…) mis à jour avec la RX 9070 XT.
 - Puis, à la demande d'Enzo, meilleures offres reportées dans la liste : CPU 219 € (electronic4you.de), CM 129,90 €, RAM G.Skill 2x8 DDR5-6000 341,99 € (PC Componentes, noire), SSD PNY CS1030 124,90 €, boîtier 104,66 € (Amazon.de). Tour **1 923,68 €** ; total setup PC **6 841,38 €**. Prix étrangers à revérifier avant commande.
 - Vérification des dimensions (fiches NZXT, TechPowerUp) : RX 9070 XT XFX Swift 325 × 150 × 65 mm, 2 × 8 broches (alim 750 W : 4 × PCIe OK) ; H9 Flow : GPU ≤ 459 mm, radiateur + ventilateurs du haut ≤ 80 mm (52 mm ici), alim ≤ 200 mm. Les ventilateurs fournis sont 3 × F140Q sans éclairage + 1 × F120Q → notes de la liste mises à jour ; rendu 3D corrigé (carte graphique à la vraie taille, 3 ventilateurs 140 mm à l'avant droite). BIOS : Q-Flash Plus conseillé pour le 7500X3D.
+
+## 2026-12-06 — Setup PC : 32 Go de RAM DDR5
+- Demande d'Enzo : passer la RAM en 24 ou 32 Go DDR5. Choix 32 Go (2 x 16 Go) : les kits 24 Go (2 x 12 Go) sont quasi introuvables et une barrette unique ferait perdre le double canal.
+- Ligne `ram` : Corsair Vengeance RGB 32 Go DDR5-6000 CL38, 611,90 € (602 € + 9,90 € de port chez Alternate, LaBonneConfig du 06/12/2026). Piste moins chère à surveiller : Patriot Viper Venom 32 Go (~490-500 € sur Geizhals en octobre).
+- Totaux : tour 1 923,68 € → 2 193,59 € ; setup PC 6 841,38 € → 7 111,29 € ; setup PS5 inchangé (4 523,72 €).
+- Page 3D du PC : liste des pièces et total mis à jour (≈ 2 194 €).
