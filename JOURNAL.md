@@ -609,3 +609,12 @@ Anciennes vues (pièce 3,60 × 3,60, gardées pour comparer ; la n° 6 montre le
 - Nouvelle ligne `routeurvr` : TP-Link Archer AX55 Wi-Fi 6, 89,95 € chez Grosbill, réseau dédié au Quest 2 sans fil.
 - Noms de magasins `ami` et `prixnet` ajoutés à la table S.
 - Totaux : tour 1 937,58 € ; setup PC 6 945,23 € ; setup PS5 inchangé.
+
+## 2026-12-06 — Demande d'Enzo : coin bureau façon ses 2 photos (setup PC)
+- Photo 1 (disposition, couleurs, ambiance, déco) + photo 2 (déco de l'angle), adaptées au bureau blanc et à la lumière orange.
+- Choix d'Enzo : fausses plantes, 2 écrans, tour sur le bureau dans l'angle.
+- Modèle (`room.js`, branche setup PC) : écran du haut + bras supprimés, OLED sur pied décalé de 12 cm ; tour NZXT H9 Flow blanche sur le bureau (x 325,6-357,2, z 2,6-50,7) ; tasseaux noyer x 298-358 + mur est z 0-60 ; étagères blanches (y 166 et 146), étagères d'angle bois foncé (y 160 et 192) + réglettes 'shelf' ; fausses plantes (pot, buisson, lames, retombantes) ; lampe tuyaux avec R.dlBulb ; poster inventé ; NOOLI cachée, bougie et dessous de verre avancés.
+- Outils : `preview.py` accepte SETUP=pc, W et H ; `test_vr.py` accepte SETUP=pc. VR : 77 k triangles (PS5), 90 k (PC), aucune erreur JS.
+- Liste : ecran2 → 1 écran, bras2 retiré, NOOLI et son ampoule gardées pour le setup PS5 ; ajouts PC : lampe tuyaux (prix estimé), ampoule tube ambrée, tasseaux (1 lot), 2 LACK 30x26, 2 réglettes Merida, 3 FEJKA retombantes, petites FEJKA, poster + cadre. Setup PC 6 909,71 € ; setup PS5 inchangé 4 523,72 €.
+- Score inchangé 69/70 (aucun critère en baisse).
+- Ensuite : vérifier le prix de la lampe tuyaux et des LACK sur ikea.fr.

@@ -151,7 +151,7 @@ const dyn=new Set([...R.tvGrp.children,...MES.map(m=>m.bar),...MES.map(m=>m.lab)
 const V=makeVRRenderer(gl,sc,dyn);
 // taille de la TV (65, 75 ou 85 pouces) : bouton du menu, gardée d'une visite à l'autre
 function setTv(n){R.setTvSize(n);const b=menu.btns.find(b=>b.id==='tvs');try{localStorage.setItem('tvSize2',String(n))}catch(e){}}
-{const b=menu.btns.find(b=>b.id==='tvs');if(b)b.t='Setup : '+(R.setup==='pc'?'PC 2028':'PS5')+' (changer)'}
+{const b=menu.btns.find(b=>b.id==='tvs');if(b)b.t='Setup : '+(R.setup==='pc'?'PC':'PS5')+' (changer)'}
 try{const n=+localStorage.getItem('tvSize2');if([65,75,85].includes(n))setTv(n)}catch(e){}
 window.__setTv=setTv;const ambiUp=makeAmbi(R,THREE);window.__V=V;
 const MODES=[['cosy','Nuit cosy',()=>COSY],['jour','Jour',()=>DAY],['coucher','Coucher de soleil',()=>GOLD],['soir','Soir chaud',()=>EVE],['gaming','Gaming néon',()=>GAME],['fete','Fête',t=>FETE(t)],['cine','Ciné Ambilight',()=>CINE]];

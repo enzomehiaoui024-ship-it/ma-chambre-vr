@@ -37,7 +37,7 @@ button.on{background:#A4AE6E;border-color:#A4AE6E;color:#1b1d12}
 </div>
 <script src="items.js"></script><script src="catalog.js"></script><script src="mesures.js"></script><script>window.__LATTES=true</script><script src="shim2.js"></script><script src="room.js"></script><script src="gl2.js"></script><script src="ambi.js"></script>
 <script src="app_gl.js"></script>
-<script>(function(){const R=window.__R,b=document.getElementById('setupB');if(!R||!b)return;const lab=()=>b.textContent='🖥️ Setup : '+(R.setup==='pc'?'PC 2028':'PS5');lab();b.onclick=()=>{const n=R.setup==='pc'?'ps5':'pc';try{localStorage.setItem('setup2',n)}catch(e){}b.textContent='Chargement…';location.reload()}})()</script>
+<script>(function(){const R=window.__R,b=document.getElementById('setupB');if(!R||!b)return;const lab=()=>b.textContent='🖥️ Setup : '+(R.setup==='pc'?'PC':'PS5');lab();b.onclick=()=>{const n=R.setup==='pc'?'ps5':'pc';try{localStorage.setItem('setup2',n)}catch(e){}b.textContent='Chargement…';location.reload()}})()</script>
 <script>(function(){const R=window.__R,b=document.getElementById('tvsz');if(!R||!b||!R.setTvSize)return;if(R.plan>=6){b.style.display='none';return}if(R.removed&&R.removed.has('tv')){b.style.display='none';const a=document.querySelector('[data-view="ambi"]');if(a)a.style.display='none';return}
  const set=n=>{R.setTvSize(n);b.textContent='📺 TV '+n+'"';b.classList.toggle('on',n!==75);try{localStorage.setItem('tvSize2',String(n))}catch(e){}};
  b.textContent='📺 TV '+R.tvSize+'"';let n=0;try{n=+localStorage.getItem('tvSize2')}catch(e){}if([65,75,85].includes(n))set(n);

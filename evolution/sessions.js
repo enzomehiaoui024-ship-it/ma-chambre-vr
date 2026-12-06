@@ -2,6 +2,21 @@
 // Images : evolution/<date>/avant_<nom>.jpg et apres_<nom>.jpg
 window.SESSIONS = [
   {
+    date: "2026-12-06",
+    titre: "Demande d'Enzo — coin bureau façon ses 2 photos (setup PC)",
+    avant: 69, apres: 69,
+    scores: { meubles: [10, 10], eclairage: [10, 10], coherence: [10, 10], liste: [9.75, 9.75], vr: [9.5, 9.5], plan: [10, 10], video: [9.75, 9.75] },
+    changements: [
+      "2 écrans comme la photo 1 : l'écran du haut et son bras sont retirés, l'OLED est sur son pied",
+      "La tour blanche NZXT H9 Flow (RX 9070 XT, watercooling, ventilateurs) monte sur le bureau, dans l'angle",
+      "Tasseaux noyer qui tournent dans l'angle, 2 étagères blanches en décalé, 2 petites étagères bois foncé avec réglettes LED",
+      "Fausses plantes retombantes et petits pots, lampe en tuyaux à ampoule filament, poster inventé (coucher de soleil)",
+      "Setup PC complet : 6 945,23 → 6 909,71 €"
+    ],
+    images: [["coin_bureau", "Ancien setup PC → coin bureau façon photos (soir)"], ["coin_bureau_jour", "Le même coin de jour"]],
+    ensuite: "Vérifier le prix de la lampe tuyaux et des étagères LACK sur ikea.fr"
+  },
+  {
     date: "2026-12-05",
     titre: "Demande d'Enzo — lumières cosy sans plafonnier, et option setup PS5 / PC 2028",
     avant: 69, apres: 69,

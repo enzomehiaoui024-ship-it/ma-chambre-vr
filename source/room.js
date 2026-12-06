@@ -975,20 +975,104 @@ if(R.setTvSize)R.setTvSize(R.tvSize);
     for(let i=0;i<3;i++){const x=rr()*w,y=rr()*h,r=80+rr()*90;const rg=c.createRadialGradient(x,y,4,x,y,r);rg.addColorStop(0,i%2?'rgba(120,90,255,.45)':'rgba(255,150,60,.55)');rg.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=rg;c.fillRect(0,0,w,h)}
     c.fillStyle='rgba(255,255,255,.12)';c.fillRect(0,h-20,w,20)},1,1);
   const mon=(g,w,h,tex)=>{RB(-w/2,w/2,-h/2,h/2,-1.6,0,.5,blk,g,2);const m=MB(0xe6e6e6,{map:tex});if(R.screens.mon&&R.screens.mon.material)m.color=R.screens.mon.material.color;noShadow(P(w-1.2,h-1.2,m,0,0,.08,0,0,g));RB(-6,6,-6,6,-4,-1.6,.5,blk,g,2)};
-  // 2e écran 27" QHD (61,4 x 36,8 cm) au-dessus de l'OLED, penché vers l'avant, sur le 2e bras (mât rallongé)
-  {const g=Grp(298,155.5,15,0);g.rotation.x=.12;mon(g,61.4,36.8,scrT(7,'#1a1430','#3a1d12'))}
-  Cy(338,4,100,160,1.6,blk,1.6,14);tb([[338,158,4],[330,158,6],[312,156,10],[300,155.5,11]],1.4,blk);
+  // ---------- coin bureau façon photos d'Enzo (06/12/2026) : 2 écrans, tasseaux qui tournent dans l'angle, étagères blanches en décalé,
+  // étagères d'angle en bois foncé avec réglettes LED, fausses plantes retombantes, lampe tuyaux à ampoule filament, poster inventé ----------
+  const K=(f)=>kids.filter(k=>k.z==='bur'&&f(k.b[2])).map(k=>k.o);
+  if(deskLat)hideAll(deskLat);if(deskHiR)hideAll(deskHiR);deskHi.forEach(hideAll);
+  // OLED : plus de bras (photo 1 : écran sur son pied), décalé de 12 cm à gauche pour laisser l'angle à la tour
+  K(c=>c[0]>300&&c[0]<332&&c[2]<14&&c[1]>70&&c[1]<122).forEach(hideAll);
+  {const om=R.screens.mon&&R.screens.mon.parent;if(om)om.position.x-=12;[].concat(R.G.monGlow||[]).forEach(m=>m.position.x-=12);
+   RB(272,300,75,76.2,3,21,.6,blk);RB(283,289,76.2,110,6.5,10,.8,blk);RB(282,290,104,112,9,12.5,.6,blk)}
+  // lampe NOOLI retirée (remplacée par la lampe tuyaux) ; bougie et dessous de verre déplacés devant la tour
+  K(c=>c[0]>226&&c[0]<248&&c[2]>3&&c[2]<25&&c[1]>74&&c[1]<113).forEach(hideAll);
+  K(c=>c[0]>333&&c[0]<346&&c[2]>22&&c[2]<38&&c[1]>74&&c[1]<92).forEach(o=>{o.position.x-=2;o.position.z+=36});
+  K(c=>c[0]>320&&c[0]<333&&c[2]>38&&c[2]<52&&c[1]>74&&c[1]<78).forEach(o=>{o.position.x-=2;o.position.z+=21});
+  // tasseaux noyer sur feutrine noire (1 lot de 2 panneaux 240 x 60) : mur du fond (x 298-358) et mur de droite (z 0-60)
+  {const wT=T(64,512,(g,w,h)=>{g.fillStyle='#4a3324';g.fillRect(0,0,w,h);for(let i=0;i<90;i++){const x=(i*37)%w+(i%5)*.3;g.strokeStyle=i%2?'rgba(30,18,10,.35)':'rgba(120,85,55,.25)';g.lineWidth=.6+(i%4)*.4;g.beginPath();g.moveTo(x,0);g.bezierCurveTo(x+2,h*.33,x-2,h*.66,x+1,h);g.stroke()}},1,1);
+   const wd=M(0xffffff,{map:wT,roughness:.55}),felt=M(0x141312,{roughness:1});
+   B(298,360,0,240,0,.9,felt);B(359.1,360,0,240,0,60,felt);B(357.9,359.1,0,240,.9,3,felt);
+   for(let x=298.5;x+1.8<=358;x+=2.86)B(x,x+1.8,0,240,.9,2.1,wd);
+   for(let z=3;z+1.8<=60;z+=2.86)B(357.9,359.1,0,240,z,z+1.8,wd)}
+  // fausses plantes (texture pothos) : petits pots buissonnants, plantes à feuilles en lames, plantes retombantes
+  const potC=M(0xEDE7DC,{roughness:.7}),potG=M(0x8c8a85,{roughness:.85}),stemM=M(0x3f5a2c,{roughness:.7});
+  const bladeT=T(32,256,(g,w,h)=>{g.clearRect(0,0,w,h);g.beginPath();g.moveTo(w/2,2);g.bezierCurveTo(w,h*.3,w-2,h*.8,w/2+3,h);g.lineTo(w/2-3,h);g.bezierCurveTo(2,h*.8,0,h*.3,w/2,2);g.fill();const gr=g.createLinearGradient(0,0,w,0);gr.addColorStop(0,'#24461f');gr.addColorStop(.5,'#4f7a36');gr.addColorStop(1,'#24461f');g.globalCompositeOperation='source-in';g.fillStyle=gr;g.fillRect(0,0,w,h)},1,1);
+  const pot=(x,y,z,r,h,m)=>{Lathe(x,y,z,[[0,0],[r*.82,0],[r,h],[r*.9,h],[r*.75,1],[0,1]],m||potC,16);Cy(x,z,y+h-1.2,y+h-.6,r*.88,M(0x2e231b,{roughness:1}),null,12)};
+  const bush=(x,y,z,r,h,n,sz,m)=>{pot(x,y,z,r,h,m);for(let i=0;i<n;i++){const g=Grp(x,y+h-.6,z,i*2.39);g.rotation.z=.35+.25*(i%3);const L=leafPlane(sz,sz*1.25,pothosT,g);L.position.y=sz*.75+(i%2)*1.2;L.rotation.x=-.3}};
+  const blades=(x,y,z,r,h,n,len,m)=>{pot(x,y,z,r,h,m);for(let i=0;i<n;i++){const g=Grp(x+Math.cos(i*2.4)*r*.4,y+h-.6,z+Math.sin(i*2.4)*r*.4,i*2.4);g.rotation.z=.12+.1*(i%3);const L=leafPlane(2.6,len*(.75+.25*((i*7)%5)/4),bladeT,g);L.position.y=len*.42}};
+  const trail=(x,y,z,r,h,vines,m)=>{pot(x,y,z,r,h,m);vines.forEach(([dx,dz,drop],vi)=>{const p0=[x+dx*r*.6,y+h-.4,z+dz*r*.6],p1=[x+dx*(r+5),y+h+3,z+dz*(r+5)],p2=[x+dx*(r+8)+(vi%2?1.5:-1.5),y+h-drop,z+dz*(r+6)];
+    const V=(a)=>new THREE.Vector3(a[0],a[1],a[2]);add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(V(p0),V(p1),V(p2)),10,.22,4),stemM));
+    const n=Math.max(5,Math.round(drop/4.5));for(let j=1;j<=n;j++){const t=j/(n+.4),u=1-t,q=[0,1,2].map(k=>u*u*p0[k]+2*u*t*p1[k]+t*t*p2[k]);const g=Grp(q[0],q[1],q[2],(j*1.7+vi)%6.28);const L=leafPlane(3.4-t*.8,4.2-t*.9,pothosT,g);L.position.set((j%2?1:-1)*1.3,-.6,0);L.rotation.z=(j%2?-1:1)*.9;L.rotation.x=.4}})};
+  // étagère blanche 1 (57 x 23,5 cm, Action) à gauche, au-dessus de l'écran vertical : 2 petits pots + plante retombante entre les écrans
+  {const wS=M(0xF4F3EF,{roughness:.45});RB(203,260,166,169.6,0,23.5,.5,wS);
+   bush(212,169.6,11,4,7,7,4.2);blades(228,169.6,11,4.2,8,7,13,potG);
+   trail(249,169.6,13,5.5,9,[[-1,.3,38],[-.6,.8,52],[.2,1,46],[.8,.6,30],[1,-.2,24],[-.9,-.3,20]])}
+  // étagère blanche 2, plus bas à droite, sur les tasseaux : plante en lames, petit pot, grande plante retombante au bout
+  {const wS=M(0xF4F3EF,{roughness:.45});RB(268,324,146,149.6,0,25.6,.5,wS);
+   blades(280,149.6,13,4.8,10,9,18);bush(296,149.6,13,3.6,6.5,6,3.8,potG);
+   trail(315,149.6,14,6,10,[[1,.4,14],[.7,.9,16],[-.3,1,15],[-1,.5,13],[.2,-.2,12]])}
+  // angle : 2 petites étagères bois foncé sur les tasseaux du mur de droite, réglette LED blanc chaud dessous (comme la photo 2)
+  {const dk=M(0x3b2a1f,{roughness:.55});
+   RB(339.5,357.9,160,162.4,2.1,27,.4,dk);RB(339.5,357.9,192,194.4,2.1,31,.4,dk);
+   strip(342,355.5,159.3,159.9,4,25,'shelf',2);strip(342,355.5,191.3,191.9,4,29,'shelf',2);
+   if(R.L.shelf){R.L.shelf.position.set(348,150,26)}
+   // étagère du bas : 2 livres + petit pot ; étagère du haut : plante retombante + petit buisson
+   RB(343,355,162.4,180.4,5,7.2,.3,M(0xC8652A,{roughness:.8}));RB(343,355,162.4,178.4,7.4,9.6,.3,M(0x1c1c1c,{roughness:.8}));RB(343,355,162.4,177,9.8,11.4,.3,M(0xE8DCC6,{roughness:.8}));
+   bush(349,162.4,20,3.6,6.5,6,3.8);
+   trail(348,194.4,14,5,8,[[-1,.2,30],[-.7,.8,40],[-.2,1,34],[-1,-.4,22]]);bush(349,194.4,26,3,5.5,5,3.2,potG)}
+  // poster inventé (coucher de soleil orange sur des immeubles, noir et crème) dans un cadre noir 30 x 40, sur le mur de droite
+  {const pT=T(256,340,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#f3e6cf');gr.addColorStop(.55,'#f1b06a');gr.addColorStop(1,'#d2622a');g.fillStyle=gr;g.fillRect(0,0,w,h);
+     g.fillStyle='#e0542a';g.beginPath();g.arc(w*.55,h*.5,w*.24,0,Math.PI*2);g.fill();g.fillStyle='rgba(243,230,207,.5)';for(let i=0;i<6;i++)g.fillRect(0,h*.47+i*9,w,3);
+     g.fillStyle='#161210';let x=0,s=7;while(x<w){s=(s*16807)%2147483647;const bw=18+s%22,bh=60+(s>>3)%110;g.fillRect(x,h-bh,bw,bh);g.fillStyle='#f6c27a';for(let yy=h-bh+8;yy<h-6;yy+=12)for(let xx=x+4;xx<x+bw-4;xx+=8)if(((xx*7+yy*3)>>2)%5==0)g.fillRect(xx,yy,3,5);g.fillStyle='#161210';x+=bw+2}
+     g.fillStyle='#161210';g.font='bold 22px sans-serif';g.fillText('SOIR',18,36);g.font='12px sans-serif';g.fillText('— 18:47 —',20,54)},1,1);
+   RB(356.2,357.9,145,187,34,66,.4,M(0x111111,{roughness:.5}));noShadow(P(29.4,39.4,M(0xffffff,{map:pT,roughness:.7}),356.1,166,50,-Math.PI/2,0))}
+  // lampe en tuyaux de fonte noire, ampoule filament tube (s'allume avec les ambiances, comme l'ancienne lampe du bureau)
+  {const ir=M(0x1d1b1a,{roughness:.45,metalness:.6}),br=M(0x8a6a3a,{roughness:.35,metalness:.7});
+   const hp=(x,y,z,len,ax,r)=>{const m=Cy(x,z,y-len/2,y+len/2,r||1.05,ir,r||1.05,12);if(ax==='x')m.rotation.z=Math.PI/2;if(ax==='z')m.rotation.x=Math.PI/2;return m};
+   hp(250,76.1,12,14,'x',1);hp(250,76.1,12,10,'z',1);[243,257].forEach(x=>S(x,76.1,12,1.5,ir));S(250,76.4,12,1.9,ir);
+   hp(250,92,12,30,'y');S(250,107,12,1.6,ir);hp(250,107,17.5,11,'z');S(250,107,23,1.6,ir);hp(250,103.5,23,5,'y',1.5);Cy(250,23,100.2,101.4,1.6,br,1.6,12);
+   const bl=S(250,95.6,23,1.9,R.dlBulb,1,2.3,1);bl.castShadow=false;S(250,95.6,23,2.1,M(0xffa040,{transparent:true,opacity:.3,roughness:.05}),1,2.4,1).castShadow=false;
+   if(R.L.desk)R.L.desk.position.set(250,93,26)}
   // écran vertical 27" QHD (36,8 x 61,4 cm) à gauche, tourné vers la chaise, sur son bras (pince à l'arrière gauche du bureau)
   {const g=Grp(221,113,24,.42);mon(g,36.8,61.4,scrT(23,'#0f1a2c','#2a1430'));
    RB(209,217,71,77,0,8,.6,blk,null,1);Cy(213,4,77,104,1.6,blk,1.6,14);tb([[213,102,4],[216,104,12],[219,108,19]],1.4,blk)}
-  // tour Fractal North (21,5 x 46,9 x 44,7 cm) au sol sous le bureau, à droite, façade en lattes noyer vers la chambre
-  {const wal=M(0x4a3324,{roughness:.55}),glass=M(0x0b0c0e,{roughness:.05,metalness:.3,transparent:true,opacity:.55});
-   const X0=328,X1=349.5,Y0=1,Y1=48,Z0=18,Z1=62.7;RB(X0,X1,Y0+1,Y1,Z0,Z1-1,1,M(0x1a1a1b,{roughness:.5,metalness:.4}),null,2);
-   for(let x=X0+1.5;x<X1-1.2;x+=1.6)B(x,x+1,Y0+3,Y1-3,Z1-1.2,Z1,wal);// façade lattes noyer
-   [X0+3,X1-3].forEach(x=>[Z0+3,Z1-4].forEach(z=>Cy(x,z,0,Y0+1,1.2,blk,1.2,8)));
-   B(X0-.3,X0,Y0+3,Y1-3,Z0+3,Z1-4,glass);// vitre côté gauche
-   R.G.pc=[noShadow(P(38,40,glow(0x000000,1),X0-.6,Y0+24,Z0+21,-Math.PI/2,0))];
-   if(R.L.pc){R.L.pc.position.set(X0-8,Y0+24,Z0+22);if(R.L.pc.userData)R.L.pc.userData.spot=null}}}
+  // tour NZXT H9 Flow blanche 2025 (31,5 x 50,6 x 48,1 cm, liste d'achat du 06/12/2026) SUR le bureau, dans l'angle (photo 2 d'Enzo) :
+  // vitres avant (vers la chambre) et côté gauche (vers la chaise), carte mère contre la cloison de droite, RX 9070 XT blanche,
+  // watercooling 360 en haut, 3 ventilateurs 140 mm sur le côté avant droit, 3 × 120 mm en bas, 1 × 120 mm à l'arrière
+  {const wh=M(0xf2f2ef,{roughness:.4,metalness:.05}),wh2=M(0xe4e4e0,{roughness:.55}),mb=M(0x26282b,{roughness:.6,metalness:.3}),
+    glass=M(0x0b0c0e,{roughness:.04,metalness:.3,transparent:true,opacity:.28}),meshW=M(0xdedede,{roughness:.8,transparent:true,opacity:.85});
+   const X0=325.6,X1=357.2,Y0=76,Y1=126.6,Z0=2.6,Z1=50.7,XT=X1-7.5;// XT : cloison carte mère (chambre arrière derrière, alimentation et câbles)
+   RB(X0,X1,Y1-1.6,Y1,Z0,Z1,.6,wh,null,2);B(X0+2,X1-2,Y1-1.7,Y1-1.5,Z0+2,Z1-2,meshW);// dessus ajouré
+   RB(X0,X1,Y0+1,Y0+3,Z0,Z1,.6,wh,null,2);// socle
+   RB(X0,X1,Y0+3,Y1-1.6,Z0,Z0+1.2,.4,wh,null,2);// dos
+   RB(X1-1.2,X1,Y0+3,Y1-1.6,Z0,Z1,.4,wh,null,2);// panneau droit plein
+   RB(XT-.4,XT,Y0+3,Y1-1.6,Z0+1.2,Z1-17,.2,wh2,null,1);// cloison carte mère
+   noShadow(B(X0,X0+.4,Y0+3,Y1-1.6,Z0+1.2,Z1,glass));noShadow(B(X0+.4,X1-1.2,Y0+3,Y1-1.6,Z1-.4,Z1,glass));// vitres côté + avant (sans montant)
+   [[X0+3,Z0+3],[X0+3,Z1-3],[X1-3,Z0+3],[X1-3,Z1-3]].forEach(p=>Cy(p[0],p[1],Y0-1,Y0+1,1.3,wh2,1.3,10));// pieds
+   // carte mère (Gigabyte B650 grise) + 2 barrettes blanches + pompe avec écran
+   B(XT-.9,XT-.4,Y1-35,Y1-4.5,Z0+2,Z0+26.4,mb);
+   [Z0+18.4,Z0+19.6].forEach(z=>B(XT-4.2,XT-.9,Y1-21,Y1-8,z,z+.7,wh));
+   RB(XT-6.4,XT-.9,Y1-17,Y1-10,Z0+8,Z0+15,.8,wh,null,2);
+   const pump=noShadow(P(5.2,5.2,glow(0x000000,1),XT-6.5,Y1-13.5,Z0+11.5,-Math.PI/2,0));
+   // RX 9070 XT blanche (32,5 x 15 x 6,5 cm) horizontale, ventilateurs vers le bas
+   RB(XT-15.9,XT-.9,Y1-32,Y1-25.5,Z0+1.6,Z0+34.1,.7,wh,null,2);
+   B(XT-15.6,XT-1.2,Y1-25.5,Y1-25.2,Z0+2,Z0+33.7,wh2);// plaque arrière
+   // radiateur 360 sous le dessus
+   RB(X0+2.5,XT-1,Y1-4.4,Y1-1.7,Z0+3,Z0+42.4,.4,wh2,null,1);
+   R.pcFans=[];
+   const fan=(x,y,z,r,ax)=>{const rot=m=>{if(ax==='x')m.rotation.z=Math.PI/2;else if(ax==='z')m.rotation.x=Math.PI/2;return m};
+    const fr=ax==='x'?RB(x-.6,x+.6,y-r-.8,y+r+.8,z-r-.8,z+r+.8,.6,wh,null,2):ax==='z'?RB(x-r-.8,x+r+.8,y-r-.8,y+r+.8,z-.6,z+.6,.6,wh,null,2):RB(x-r-.8,x+r+.8,y-.6,y+.6,z-r-.8,z+r+.8,.6,wh,null,2);
+    const o=ax==='x'?[-.8,0,0]:ax==='z'?[0,0,.8]:[0,.8,0];if(ax==='y'&&y>Y1-10)o[1]=-.8;
+    const bl=rot(noShadow(Cy(x+o[0]*.9,z+o[2]*.9,y+o[1]*.9-.15,y+o[1]*.9+.15,r-.4,M(0xd9d9d6,{roughness:.6,transparent:true,opacity:.75}),r-.4,24)));
+    const hub=rot(Cy(x+o[0],z+o[2],y+o[1]-.3,y+o[1]+.3,r*.3,wh,r*.3,16));
+    const ring=noShadow(new THREE.Mesh(new THREE.CylinderGeometry(r,r,.7,28,1,true),MB(0x000000)));rot(ring);ring.position.set(x+o[0],y+o[1],z+o[2]);sc.add(ring);R.pcFans.push(ring)};
+   [Y0+10.4,Y0+24.6,Y0+38.8].forEach(y=>{if(y<Y1-8)fan(X1-2.6,y,Z1-9.4,6.4,'x')});// 3 × 140 mm côté avant droit (fournis)
+   [Z0+7.6,Z0+20.4,Z0+33.2].forEach(z=>fan((X0+XT)/2,Y0+4.4,z,5.4,'y'));// 3 × 120 mm en bas (à ajouter)
+   [Z0+7.6,Z0+20.4,Z0+33.2].forEach(z=>fan((X0+XT)/2-.5,Y1-5.6,z,5.4,'y'));// 3 × 120 mm du watercooling
+   fan((X0+XT)/2-2,Y1-12,Z0+2,5.4,'z');// 120 mm à l'arrière (fourni)
+   // liseré lumineux intérieur (suit la couleur des ventilateurs)
+   R.pcIn=noShadow(B(X0+.6,XT-1,Y1-1.9,Y1-1.75,Z1-1.4,Z1-.8,MB(0x000000)));
+   R.G.pc=[noShadow(P(44,46,glow(0x000000,.55),X0-.6,Y0+25,Z0+24,-Math.PI/2,0)),noShadow(P(26,44,glow(0x000000,.22),(X0+X1)/2,Y0+25,Z1+.6,0,0)),pump];
+   if(R.L.pc){R.L.pc.position.set(X0-8,Y0+26,Z0+30);if(R.L.pc.userData)R.L.pc.userData.spot=null}}}
  // fiches cliquables : seulement celles du setup choisi (articles marqués « pc » ou « ps5 » dans la liste)
  {const W=typeof window!=='undefined'?window:null;if(W&&W.CATALOG&&W.ITEMS){const tag={};W.ITEMS.forEach(d=>{if(d[12])tag[d[0]]=d[12]});W.CATALOG=W.CATALOG.filter(c=>!tag[c[1][0]]||tag[c[1][0]]===R.setup)}}
  R.plan=6}
