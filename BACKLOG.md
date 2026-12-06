@@ -18,6 +18,7 @@
 - Reflets légers sur le parquet et l'écran de TV.
 
 ## Liste d'achat
+- PC : Enzo attend le dernier trimestre 2027 (garde ~450 € + argent d'août). Refaire le point en été 2027 : prix RX 9070 XT (acheter si < 1 050 €), SSD, et vérifier s'il existe mieux pour le même budget (~2 070 € la tour).
 - Sansevière : vérifier la hauteur en magasin (viser 60-80 cm). Écran AG326UD : 643,75 € Amazon le 27/11 (TopAchat épuisé) → surveiller un retour sous 600 €. Tour DH FitLife : prix Amazon.fr à confirmer (illisible par robot ; deal à 74 € vu sur Dealabs il y a 2 semaines).
 - Vérifier à la réception que les spots des plantes se rallument seuls quand la prise Tapo remet le courant.
 - Revérifier chaque semaine : écran 32". PC « plus tard » (RTX 5070 Ti, SSD 2 To) : un coup d'œil par mois suffit. Prochaine fois : juste après le Black Friday (27/11) ; le code VISIONBF de l'écran et le 359 € Amazon du processeur peuvent disparaître.
