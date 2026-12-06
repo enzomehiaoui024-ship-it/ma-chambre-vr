@@ -578,3 +578,7 @@ Anciennes vues (pièce 3,60 × 3,60, gardées pour comparer ; la n° 6 montre le
 - Bouton « Setup PC 2028 » → « Setup PC » ; message : prix relevés le 06/12/2026.
 - Tour : 2 004,18 € ; total setup PC 7 354,70 → **6 921,88 €**. Setup PS5 inchangé (4 523,72 €). VR 0 erreur.
 - À faire : la 3D montre encore la tour Fractal North en bois → la remplacer par un NZXT H9 Flow blanc (50,6 x 31,5 x 48,1 cm) si Enzo est d'accord.
+
+## 2026-12-06 — Demande d'Enzo : carte graphique RX 9070 XT
+- `gpu` : RX 9070 GRE ~740 € → **XFX Swift RX 9070 XT 16 Go blanche, 774 €** (prix le plus bas en Europe le 06/12, gpuprix.com ; ~1 050 € en France). Tour ≈ 2 038 € (avec les prix de la liste) ; ≈ 1 910 € avec les meilleures offres européennes trouvées (boîtier Amazon.de ~105 €, CPU 219 € DE, CM 129,90 €, SSD PNY CS1030 124,90 €) — non reportées dans la liste, à proposer.
+- Rendu 3D du PC (artifact 1062dde3…) mis à jour avec la RX 9070 XT.
