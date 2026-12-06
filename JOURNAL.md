@@ -598,3 +598,7 @@ Anciennes vues (pièce 3,60 × 3,60, gardées pour comparer ; la n° 6 montre le
   - `ssd` : PNY CS1030 1 To (124,90 €) → Fanxiang S880 2 To, 299,99 € chez Cdiscount (LaBonneConfig, 02/12/2026).
 - Totaux : tour 1 922,78 € (≈ 77 € de marge) ; setup PC 6 840,48 € ; setup PS5 inchangé.
 - Page 3D du PC : liste des pièces, sous-titre et total mis à jour.
+
+## 2026-12-06 — Setup PC : retour au Ryzen 5 7500X3D
+- Après la comparaison 7500X3D/9800X3D, Enzo garde le 7500X3D (219 €). Il garde aussi la RAM offerte (0 €) et le SSD de 2 To (Fanxiang S880, 299,99 €).
+- Totaux : tour 1 756,78 € ; setup PC 6 674,48 €.
