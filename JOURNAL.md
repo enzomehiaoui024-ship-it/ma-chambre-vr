@@ -590,3 +590,11 @@ Anciennes vues (pièce 3,60 × 3,60, gardées pour comparer ; la n° 6 montre le
 - Ligne `ram` : Corsair Vengeance RGB 32 Go DDR5-6000 CL38, 611,90 € (602 € + 9,90 € de port chez Alternate, LaBonneConfig du 06/12/2026). Piste moins chère à surveiller : Patriot Viper Venom 32 Go (~490-500 € sur Geizhals en octobre).
 - Totaux : tour 1 923,68 € → 2 193,59 € ; setup PC 6 841,38 € → 7 111,29 € ; setup PS5 inchangé (4 523,72 €).
 - Page 3D du PC : liste des pièces et total mis à jour (≈ 2 194 €).
+
+## 2026-12-06 — Setup PC : config à 2 000 € avec la RAM donnée par un ami
+- Enzo peut avoir 32 Go de DDR5 gratuitement : ligne `ram` à 0 € (note : vérifier DDR5, 2 barrettes identiques ; sinon Corsair 611,90 €).
+- Budget libéré réinvesti, cible 2 000 € pour la tour :
+  - `cpu` : Ryzen 5 7500X3D (219 €) → Ryzen 7 9800X3D tray, 385 € chez Darty (LaBonneConfig, 05/12/2026).
+  - `ssd` : PNY CS1030 1 To (124,90 €) → Fanxiang S880 2 To, 299,99 € chez Cdiscount (LaBonneConfig, 02/12/2026).
+- Totaux : tour 1 922,78 € (≈ 77 € de marge) ; setup PC 6 840,48 € ; setup PS5 inchangé.
+- Page 3D du PC : liste des pièces, sous-titre et total mis à jour.
