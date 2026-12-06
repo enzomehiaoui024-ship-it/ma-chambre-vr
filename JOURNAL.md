@@ -602,3 +602,10 @@ Anciennes vues (pièce 3,60 × 3,60, gardées pour comparer ; la n° 6 montre le
 ## 2026-12-06 — Setup PC : retour au Ryzen 5 7500X3D
 - Après la comparaison 7500X3D/9800X3D, Enzo garde le 7500X3D (219 €). Il garde aussi la RAM offerte (0 €) et le SSD de 2 To (Fanxiang S880, 299,99 €).
 - Totaux : tour 1 756,78 € ; setup PC 6 674,48 €.
+
+## 2026-12-06 — Setup PC : améliorations conseillées validées
+- `cpu` : retour au Ryzen 7 9800X3D tray, 385 € chez Darty (LaBonneConfig, 05/12/2026).
+- `alim` : Cooler Master 750 W (75 €) → Thermaltake Toughpower GT 850 W Snow, ATX 3.1, câble 12V-2x6, dès 89,80 € (prix.net). Prévue pour la future carte graphique de 2028.
+- Nouvelle ligne `routeurvr` : TP-Link Archer AX55 Wi-Fi 6, 89,95 € chez Grosbill, réseau dédié au Quest 2 sans fil.
+- Noms de magasins `ami` et `prixnet` ajoutés à la table S.
+- Totaux : tour 1 937,58 € ; setup PC 6 945,23 € ; setup PS5 inchangé.
