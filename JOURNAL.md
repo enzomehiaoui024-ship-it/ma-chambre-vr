@@ -582,3 +582,4 @@ Anciennes vues (pièce 3,60 × 3,60, gardées pour comparer ; la n° 6 montre le
 ## 2026-12-06 — Demande d'Enzo : carte graphique RX 9070 XT
 - `gpu` : RX 9070 GRE ~740 € → **XFX Swift RX 9070 XT 16 Go blanche, 774 €** (prix le plus bas en Europe le 06/12, gpuprix.com ; ~1 050 € en France). Tour ≈ 2 038 € (avec les prix de la liste) ; ≈ 1 910 € avec les meilleures offres européennes trouvées (boîtier Amazon.de ~105 €, CPU 219 € DE, CM 129,90 €, SSD PNY CS1030 124,90 €) — non reportées dans la liste, à proposer.
 - Rendu 3D du PC (artifact 1062dde3…) mis à jour avec la RX 9070 XT.
+- Puis, à la demande d'Enzo, meilleures offres reportées dans la liste : CPU 219 € (electronic4you.de), CM 129,90 €, RAM G.Skill 2x8 DDR5-6000 341,99 € (PC Componentes, noire), SSD PNY CS1030 124,90 €, boîtier 104,66 € (Amazon.de). Tour **1 923,68 €** ; total setup PC **6 841,38 €**. Prix étrangers à revérifier avant commande.
