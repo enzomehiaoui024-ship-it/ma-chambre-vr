@@ -903,7 +903,8 @@ if(R.setTvSize)R.setTvSize(R.tvSize);
   P.t.position.z=lz(366);P.t.scale.x=.8;P.b.position.y=(48-gy)/k;P.b.scale.y=.4;R.G.tvLed[0].scale.x=.75;
   if(R.L.tv)R.L.tv.position.set(5,98,gz);if(R.L.tvs)R.L.tvs.position.set(45,98,gz);
   [-62,62].forEach(dz=>{RB(7,31,39,41,gz+dz-2.5,gz+dz+2.5,.8,blk,null,1);RB(15,17.5,39,gy+4,gz+dz-1.5,gz+dz+1.5,.5,blk,null,1)});// pieds
-  const top=gy+83.2*k;RB(15.5,21,top,top+3.2,gz-3.5,gz+3.5,.8,blk,null,1);B(21,21.2,top+.8,top+2.4,gz-1,gz+1,M(0x2a3440,{roughness:.1,metalness:.6}));// caméra Govee
+  // Ambilight Govee retiré (économie choisie par Enzo le 06/12/2026) : plus de caméra ni de halos Ambilight
+  [P.l,P.r,P.t,P.b].forEach(o=>o&&hideAll(o));
   // barre de son Sony Bravia Theatre Bar 6 (95 x 6,5 x 11,5 cm) devant la TV, caisson (19 x 39 x 40 cm) au sol côté fenêtre
   const fab=M(0x1b1b1c,{roughness:.92}),gr=M(0x0d0d0e,{roughness:1});
   RB(27,38.5,39,45.5,gz-47.5,gz+47.5,2.2,fab,null,2);B(38.5,38.7,40.2,44.4,gz-45,gz+45,gr);B(30,36,45.5,45.6,gz-3,gz+3,M(0x3a3a3c,{roughness:.4}));
@@ -926,7 +927,7 @@ if(R.setTvSize)R.setTvSize(R.tvSize);
   strip(154,155,4,4.8,297,435,'bedLed');strip(156,350,4,4.8,293,294,'bedLed');strip(156,350,4,4.8,438,439,'bedLed')}
  // Echo Show 5 (3e gén.) remis sur le chevet MALM (05/12/2026), contre le mur est, écran tourné vers l'oreiller : réveil + boutons des ambiances
  if(R.echoScreen){const g=R.echoScreen.parent;if(g.parent)g.parent.remove(g);sc.add(g);g.position.set(351,55,281);g.rotation.x=0;g.rotation.y=-1.13;g.rotation.z=0;
-  (function sh(o){if(o.isMesh){o.visible=true;o.userData.removed=false}(o.children||[]).forEach(sh)})(g)}
+  hideAll(g)}// Echo Show 5 retiré (économie choisie par Enzo le 06/12/2026) : les lumières se pilotent avec le téléphone
  // barre de traction murale pliable DOMYOS 57 cm sur le mur nord, entre la porte et le bureau (x 106-171), barre à 2,15 m, à 58 cm du mur
  {const st=sportSt,foam=M(0x141414,{roughness:.95});
   [113,164].forEach(x=>{RB(x-4,x+4,180,232,0,3,.8,st,null,1);tb([[x,226,2],[x,216,42],[x,215,58]],1.8,st);tb([[x,186,2],[x,206,30]],1.4,st)});

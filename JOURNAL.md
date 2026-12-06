@@ -631,3 +631,7 @@ Anciennes vues (pièce 3,60 × 3,60, gardées pour comparer ; la n° 6 montre le
 
 ## 2026-12-06 — Demande d'Enzo : pas de VR dans la chambre pour l'instant
 - `routeurvr` mis de côté (L). Setup PC 6 368,14 €.
+
+## 2026-12-06 — Demande d'Enzo : autres économies (choix : pas de Govee ni d'Echo Show)
+- Liste : `govee` et `echo` mis de côté (L). Modèle : halos Ambilight et caméra Govee retirés, Echo Show caché sur le chevet.
+- Setup PC 6 181,16 € ; setup PS5 4 096,65 €. VR sans erreur.
