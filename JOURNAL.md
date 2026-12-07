@@ -658,3 +658,8 @@ Anciennes vues (pièce 3,60 × 3,60, gardées pour comparer ; la n° 6 montre le
 - Plan 3D : vue « POV assis ». VR : « S'asseoir au bureau » place la tête à 1,22 m face à l'écran (setup PC) ; zone bloquée du bureau 176-360.
 - Dimensions vérifiées : LG 921,4 x 405 x 118,7 mm ; NZXT H9 Flow 315 x 506 x 481 mm ; bureau 180 x 80 x 75.
 - Tests VR : PC 73 k tris, PS5 64 k tris, pas d'erreur JS. Scores : réalisme 7→8, ergonomie 6→8, ambiance 8→8.
+
+## 2026-12-07 — Demande d'Enzo : chaise ergonomique avec repose-pieds
+- Liste : `chaise2` IKEA FLINTAN (89,99 €) → **HBADA P3 avec repose-pieds** 159,99 € (hbada.eu, 07/12/2026, réapprovisionnement imminent) ; magasin `hbada` ajouté. Totaux +70 € (setups PC et PS5).
+- Alternatives vues : Sihoo M18JT (~180-200 €), Sihoo Doro C300 + repose-pieds (250-320 €), Corsair TC100 Relaxed (195-265 €).
+- Modèle 3D inchangé (chaise maille noire proche) → à remodéliser : HBADA P3 avec repose-pieds sorti (mode film).
